@@ -3,46 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unfoldr — الذكاء التحليلي للمحتوى</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <title>Unfoldr</title>
   <style>
     :root {
       --bg-dark: #070a13;
       --bg-card: #0e1426;
-      --bg-soft: #141c33;
+      --bg-soft: #151e36;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --accent-teal: #18d2a8;
       --accent-purple: #7c5cff;
-      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border: rgba(148, 163, 184, 0.18);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 50% 12%, rgba(124, 92, 255, 0.2), transparent 55%),
+        radial-gradient(circle at 50% 10%, rgba(124, 92, 255, 0.2), transparent 55%),
         linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
       background-size: 100% 100%, 36px 36px, 36px 36px;
       color: var(--text-main);
-      font-family: "Cairo", "Inter", sans-serif;
-      padding-bottom: 32px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      padding: 16px;
     }
 
-    .app-wrap {
-      width: 100%;
-      max-width: 500px;
+    .wrap {
+      max-width: 480px;
       margin: 0 auto;
-      padding: 16px 16px 24px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -55,557 +46,330 @@
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand-title { font-size: 1.15rem; font-weight: 800; }
+    .brand-sub { font-size: 0.78rem; color: var(--accent-teal); font-weight: 600; }
 
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #2b1d6e, #151b33);
-      border: 1px solid rgba(124, 92, 255, 0.45);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
-    }
+    .top-actions { display: flex; gap: 8px; }
 
-    .brand-name {
-      font-size: 1.05rem;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: var(--accent-teal);
-      font-weight: 600;
-    }
-
-    .top-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .pill-btn {
-      background: rgba(15, 23, 42, 0.92);
+    .btn-pill {
+      background: var(--bg-soft);
       color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 12px;
-      font-family: inherit;
-      font-size: 0.78rem;
+      padding: 8px 14px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .stepper {
+    .progress-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
     }
 
-    .step-bar {
+    .bar {
       height: 5px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
-      overflow: hidden;
-      transition: background 0.25s ease;
+      background: rgba(148, 163, 184, 0.2);
     }
 
-    .step-bar.active {
+    .bar.on {
       background: linear-gradient(90deg, var(--accent-purple), var(--accent-teal));
     }
 
-    .step-meta {
+    .meta-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
     }
 
-    .step-panel {
+    .panel {
       display: none;
-      background: rgba(14, 20, 38, 0.94);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
       border-radius: 18px;
       padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
       flex-direction: column;
       gap: 14px;
     }
 
-    .step-panel.active {
-      display: flex;
-    }
+    .panel.active { display: flex; }
 
-    .hero-head {
-      text-align: center;
-    }
+    .hero { text-align: center; }
+    h1 { font-size: 1.45rem; font-weight: 800; line-height: 1.3; }
+    .sub-teal { color: var(--accent-teal); font-size: 1.15rem; font-weight: 800; margin-top: 4px; display: block; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(20, 24, 48, 0.95);
-      border: 1px solid rgba(124, 92, 255, 0.35);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.75rem;
-      color: #cbd5e1;
-      margin-bottom: 10px;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-teal);
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      font-weight: 800;
-      line-height: 1.3;
-    }
-
-    .headline-teal {
-      display: block;
-      color: var(--accent-teal);
-      font-size: 1.2rem;
-      font-weight: 800;
-      margin-top: 4px;
-    }
-
-    .step-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .auth-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .step-heading { font-size: 1rem; font-weight: 800; }
 
     .auth-btn {
       width: 100%;
       border-radius: 14px;
-      padding: 13px 16px;
-      font-family: inherit;
-      font-weight: 700;
+      padding: 14px;
+      font-size: 0.95rem;
+      font-weight: 800;
       cursor: pointer;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      border: 1px solid var(--border-subtle);
     }
 
-    .auth-apple {
-      background: #ffffff;
-      color: #090d16;
-    }
+    .apple-btn { background: #ffffff; color: #090d16; }
+    .google-btn { background: var(--bg-soft); color: #ffffff; }
 
-    .auth-google {
-      background: var(--bg-soft);
-      color: #ffffff;
-    }
-
-    .auth-btn small {
+    .upload-label {
       display: block;
-      font-size: 0.7rem;
-      opacity: 0.75;
-    }
-
-    .auth-btn strong {
-      display: block;
-      font-size: 0.95rem;
-    }
-
-    .upload-box {
-      border: 1.5px dashed rgba(124, 92, 255, 0.45);
-      background: rgba(10, 15, 30, 0.85);
+      border: 1.5px dashed rgba(124, 92, 255, 0.5);
       border-radius: 14px;
       padding: 16px;
       text-align: center;
       cursor: pointer;
+      background: rgba(9, 14, 28, 0.7);
+      font-size: 0.9rem;
     }
 
-    .upload-box input[type="file"] {
+    input[type="file"] { display: none; }
+
+    .preview-img {
       display: none;
-    }
-
-    .upload-preview {
-      margin-top: 12px;
-      max-height: 210px;
+      margin-top: 10px;
+      max-height: 200px;
       width: 100%;
       object-fit: contain;
       border-radius: 10px;
-      display: none;
-      border: 1px solid var(--border-subtle);
     }
 
     textarea, input[type="password"], select {
       width: 100%;
       background: #090e1c;
       color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
       font-family: inherit;
-      font-size: 0.88rem;
     }
 
-    textarea {
-      min-height: 88px;
-      resize: vertical;
-    }
+    textarea { min-height: 86px; resize: vertical; }
 
-    .primary-btn {
+    .main-btn {
       width: 100%;
       background: linear-gradient(90deg, #4f37c9, #18a589);
       color: #ffffff;
       border: none;
       border-radius: 13px;
-      padding: 12px 16px;
-      font-family: inherit;
+      padding: 13px;
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    .primary-btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
     }
 
     .sec-btn {
       width: 100%;
       background: var(--bg-soft);
       color: var(--text-main);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 14px;
-      font-family: inherit;
+      padding: 11px;
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .nav-row {
-      display: grid;
-      grid-template-columns: 1fr 1.6fr;
-      gap: 10px;
-    }
+    .row-2 { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; }
 
-    .smart-card {
-      background: linear-gradient(160deg, #10172e, #090e1c);
-      border: 1px solid rgba(124, 92, 255, 0.45);
-      border-radius: 16px;
+    .card-box {
+      background: #090e1c;
+      border: 1px solid rgba(124, 92, 255, 0.4);
+      border-radius: 14px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 8px;
-    }
-
-    .tag-teal {
-      background: rgba(24, 210, 168, 0.14);
-      color: var(--accent-teal);
-      border: 1px solid rgba(24, 210, 168, 0.35);
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-    }
-
-    .metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .metric-box {
-      background: rgba(7, 11, 22, 0.9);
-      border: 1px solid var(--border-subtle);
-      border-radius: 12px;
-      padding: 9px 6px;
+    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .m-item {
+      background: #0e1529;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
       text-align: center;
     }
+    .m-val { color: var(--accent-teal); font-weight: 800; font-size: 0.92rem; }
+    .m-lbl { color: var(--text-muted); font-size: 0.72rem; margin-top: 2px; }
 
-    .metric-val {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--accent-teal);
-    }
-
-    .metric-lbl {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .verdict-box {
-      background: rgba(124, 92, 255, 0.12);
-      border-inline-start: 3px solid var(--accent-purple);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      line-height: 1.5;
-    }
-
-    .blind-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .blind-list li {
-      background: rgba(7, 11, 22, 0.88);
-      border: 1px solid var(--border-subtle);
+    .blind-ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .blind-ul li {
+      background: #0e1529;
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 8px 10px;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
 
     .reply-box {
-      background: #080c18;
+      background: #090e1c;
       border: 1px solid rgba(24, 210, 168, 0.35);
-      border-radius: 14px;
+      border-radius: 12px;
       padding: 14px;
       font-size: 0.92rem;
       line-height: 1.6;
     }
 
-    .settings-panel {
+    .ai-box {
       display: none;
-      margin-top: 8px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-subtle);
       flex-direction: column;
       gap: 8px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
     }
+    .ai-box.open { display: flex; }
 
-    .settings-panel.open {
-      display: flex;
-    }
-
-    .hint {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #14223d;
-      color: #ffffff;
-      border: 1px solid var(--accent-teal);
-      padding: 9px 16px;
-      border-radius: 999px;
+    .notice {
+      background: rgba(24, 210, 168, 0.14);
+      border: 1px solid rgba(24, 210, 168, 0.4);
+      color: var(--text-main);
+      border-radius: 12px;
+      padding: 9px 12px;
       font-size: 0.82rem;
-      font-weight: 700;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 99;
+      text-align: center;
+      display: none;
     }
-
-    .toast.show {
-      opacity: 1;
-    }
+    .notice.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="app-wrap">
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 3v18"></path>
-            <path d="M5 7c4 0 10 2 14 0"></path>
-            <path d="M5 17c4 0 10-2 14 0"></path>
-          </svg>
-        </div>
-        <div>
-          <div class="brand-name">Unfoldr</div>
-          <div class="brand-sub" id="t_brandSub">الذكاء التحليلي للمحتوى</div>
-        </div>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <div class="brand-title">Unfoldr</div>
+        <div class="brand-sub" id="l_sub">الذكاء التحليلي للمحتوى</div>
       </div>
-
-      <div class="top-controls">
-        <button type="button" class="pill-btn" id="settingsToggle">⚙️ AI</button>
-        <button type="button" class="pill-btn" id="langBtn">🌐 English</button>
+      <div class="top-actions">
+        <button type="button" class="btn-pill" onclick="toggleAiBox()">⚙️ AI</button>
+        <button type="button" class="btn-pill" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
       </div>
-    </header>
-
-    <div class="stepper">
-      <div class="step-bar active" id="bar1"></div>
-      <div class="step-bar" id="bar2"></div>
-      <div class="step-bar" id="bar3"></div>
-      <div class="step-bar" id="bar4"></div>
-    </div>
-    <div class="step-meta">
-      <span id="stepIndicator">المرحلة 1 من 4</span>
-      <span id="authBadge">غير مسجل</span>
     </div>
 
-    <!-- المرحلة 1: تسجيل الدخول السريع -->
-    <section class="step-panel active" id="step1">
-      <div class="hero-head">
-        <div class="badge">
-          <span class="dot"></span>
-          <span id="t_badge">مدعوم بالذكاء الاصطناعي لكشف ما وراء السطور</span>
-        </div>
-        <h1 id="t_h1">اكتشف الحمض النووي لأي منشور</h1>
-        <span class="headline-teal" id="t_h2">واكشف ما تحجبه الخوارزميات</span>
+    <div class="progress-grid">
+      <div class="bar on" id="b1"></div>
+      <div class="bar" id="b2"></div>
+      <div class="bar" id="b3"></div>
+      <div class="bar" id="b4"></div>
+    </div>
+
+    <div class="meta-row">
+      <span id="stepText">المرحلة 1 من 4</span>
+      <span id="authText">غير مسجل</span>
+    </div>
+
+    <div class="notice" id="noticeBox"></div>
+
+    <!-- المرحلة 1: تسجيل الدخول -->
+    <div class="panel active" id="p1">
+      <div class="hero">
+        <h1 id="l_h1">اكتشف الحمض النووي لأي منشور</h1>
+        <span class="sub-teal" id="l_h2">واكشف ما تحجبه الخوارزميات</span>
       </div>
 
-      <div class="step-title" id="t_s1Title">1. تسجيل دخول سريع</div>
-      <div class="auth-stack">
-        <button type="button" class="auth-btn auth-apple" id="loginApple">
-          <span></span>
-          <span>
-            <small id="t_appleSmall">تسجيل سريع عبر</small>
-            <strong>App Store</strong>
-          </span>
-        </button>
+      <div class="step-heading" id="l_s1">1. تسجيل دخول سريع</div>
 
-        <button type="button" class="auth-btn auth-google" id="loginGoogle">
-          <span>▶</span>
-          <span>
-            <small id="t_googleSmall">تسجيل سريع عبر</small>
-            <strong>Google Play</strong>
-          </span>
-        </button>
-      </div>
+      <button type="button" class="auth-btn apple-btn" onclick="quickLogin('App Store')">
+        <span></span>
+        <span id="l_apple">دخول عبر App Store</span>
+      </button>
 
-      <div class="settings-panel" id="settingsPanel">
-        <label class="hint" for="providerSelect" id="t_provLbl">محرك التحليل (MVP فوري أو OpenAI):</label>
-        <select id="providerSelect">
-          <option value="mvp">MVP Smart Engine (جاهز فوراً بدون مفتاح)</option>
-          <option value="openai">OpenAI API (Chat Completions)</option>
+      <button type="button" class="auth-btn google-btn" onclick="quickLogin('Google Play')">
+        <span>▶</span>
+        <span id="l_google">دخول عبر Google Play</span>
+      </button>
+
+      <div class="ai-box" id="aiBox">
+        <select id="aiMode">
+          <option value="mvp">MVP Smart Engine (فوري بدون مفتاح)</option>
+          <option value="openai">OpenAI API</option>
         </select>
-        <input type="password" id="apiKeyInput" placeholder="sk-... (اختياري لوضع OpenAI)" />
-        <p class="hint" id="t_promptNote">برومبتا PostDNA وBlindSpot مدمجان بالكامل في الكود.</p>
+        <input type="password" id="aiKey" placeholder="sk-... (اختياري)" />
       </div>
-    </section>
+    </div>
 
     <!-- المرحلة 2: رفع الصورة والتحليل -->
-    <section class="step-panel" id="step2">
-      <div class="step-title" id="t_s2Title">2. رفع صورة المنشور والتحليل</div>
+    <div class="panel" id="p2">
+      <div class="step-heading" id="l_s2">2. رفع صورة المنشور والتحليل</div>
 
-      <label class="upload-box" for="postImageInput">
-        <input type="file" id="postImageInput" accept="image/*" />
-        <div id="t_uploadHint">اضغط لرفع صورة المنشور</div>
-        <p class="hint" id="t_uploadSub">يمكنك إضافة أو تعديل نص المنشور أدناه قبل التحليل</p>
-        <img id="imagePreview" class="upload-preview" alt="Preview" />
+      <label class="upload-label" for="imgInput">
+        <span id="l_upload">اضغط لرفع صورة المنشور</span>
+        <input type="file" id="imgInput" accept="image/*" onchange="handleImage(event)" />
+        <img id="imgPrev" class="preview-img" alt="Preview" />
       </label>
 
-      <textarea id="postTextInput" placeholder="اكتب أو الصق نص المنشور هنا للتحليل..."></textarea>
+      <textarea id="postInput" placeholder="اكتب أو الصق نص المنشور هنا..."></textarea>
 
-      <button type="button" class="primary-btn" id="analyzeBtn">
-        <span id="t_analyzeBtn">تحليل المنشور وإخراج البطاقة</span>
-      </button>
-
-      <button type="button" class="sec-btn" id="backTo1">
-        <span id="t_back1">← رجوع لتسجيل الدخول</span>
-      </button>
-    </section>
+      <button type="button" class="main-btn" id="l_analyze" onclick="runAnalysis()">تحليل المنشور وإخراج البطاقة</button>
+      <button type="button" class="sec-btn" id="l_back1" onclick="goStep(1)">← رجوع</button>
+    </div>
 
     <!-- المرحلة 3: البطاقة الذكية -->
-    <section class="step-panel" id="step3">
-      <div class="step-title" id="t_s3Title">3. البطاقة الذكية (DNA + النقطة العمياء)</div>
+    <div class="panel" id="p3">
+      <div class="step-heading" id="l_s3">3. البطاقة الذكية (DNA + النقطة العمياء)</div>
 
-      <div class="smart-card">
-        <div class="card-top">
+      <div class="card-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong>Unfoldr Card</strong>
-          <span class="tag-teal" id="resTone">—</span>
+          <span style="color:#18d2a8; font-weight:700;" id="rTone">—</span>
         </div>
 
-        <div class="metrics-row">
-          <div class="metric-box">
-            <div class="metric-val" id="resEmotion">0/100</div>
-            <div class="metric-lbl" id="t_mEmotion">مؤشر الانفعال</div>
+        <div class="metrics">
+          <div class="m-item">
+            <div class="m-val" id="rEmotion">0/100</div>
+            <div class="m-lbl" id="l_m1">الانفعال</div>
           </div>
-          <div class="metric-box">
-            <div class="metric-val" id="resSource">0/10</div>
-            <div class="metric-lbl" id="t_mSource">قوة المصدر</div>
+          <div class="m-item">
+            <div class="m-val" id="rSource">0/10</div>
+            <div class="m-lbl" id="l_m2">المصدر</div>
           </div>
-          <div class="metric-box">
-            <div class="metric-val" id="resArg">—</div>
-            <div class="metric-lbl" id="t_mArg">نمط الحجة</div>
+          <div class="m-item">
+            <div class="m-val" id="rArg">—</div>
+            <div class="m-lbl" id="l_m3">الحجة</div>
           </div>
         </div>
 
-        <div class="verdict-box">
-          <div><strong id="t_intentLbl">الهدف:</strong> <span id="resIntent">—</span></div>
-          <div style="margin-top:4px;"><strong id="t_verdictLbl">الخلاصة:</strong> <span id="resVerdict">—</span></div>
+        <div style="font-size:0.86rem; line-height:1.5;">
+          <div><strong id="l_intentLbl">الهدف:</strong> <span id="rIntent">—</span></div>
+          <div style="margin-top:4px;"><strong id="l_verdictLbl">الخلاصة:</strong> <span id="rVerdict">—</span></div>
         </div>
 
-        <div>
-          <p class="hint" style="margin-bottom:6px; color:#cbd5e1;" id="t_blindLbl">النقطة العمياء (BlindSpot):</p>
-          <ul class="blind-list" id="resBlindList"></ul>
-        </div>
-
-        <p class="hint" id="resCounter">—</p>
+        <ul class="blind-ul" id="rBlind"></ul>
       </div>
 
-      <button type="button" class="sec-btn" id="saveCardBtn">
-        💾 <span id="t_saveBtn">حفظ البطاقة في المعرض</span>
-      </button>
+      <button type="button" class="sec-btn" id="l_save" onclick="saveCard()">💾 حفظ البطاقة في المعرض</button>
 
-      <div class="nav-row">
-        <button type="button" class="sec-btn" id="backTo2">
-          <span id="t_back2">← تعديل المنشور</span>
-        </button>
-        <button type="button" class="primary-btn" style="margin-top:0;" id="toStep4">
-          <span id="t_toReply">الانتقال للرد الذكي ←</span>
-        </button>
+      <div class="row-2">
+        <button type="button" class="sec-btn" id="l_back2" onclick="goStep(2)">← تعديل</button>
+        <button type="button" class="main-btn" id="l_next4" onclick="goStep(4)">الرد الذكي ←</button>
       </div>
-    </section>
+    </div>
 
     <!-- المرحلة 4: الرد الذكي -->
-    <section class="step-panel" id="step4">
-      <div class="step-title" id="t_s4Title">4. الرد الذكي المولد للمنشور</div>
+    <div class="panel" id="p4">
+      <div class="step-heading" id="l_s4">4. الرد الذكي للمنشور</div>
 
-      <div class="reply-box" id="resReply">—</div>
+      <div class="reply-box" id="rReply">—</div>
 
-      <button type="button" class="primary-btn" style="margin-top:0;" id="copyReplyBtn">
-        📋 <span id="t_copyBtn">نسخ الرد الذكي</span>
-      </button>
+      <button type="button" class="main-btn" id="l_copy" onclick="copyReply()">📋 نسخ الرد الذكي</button>
 
-      <div class="nav-row">
-        <button type="button" class="sec-btn" id="backTo3">
-          <span id="t_back3">← رجوع للبطاقة</span>
-        </button>
-        <button type="button" class="sec-btn" id="newPostBtn">
-          <span id="t_newPost">تحليل منشور جديد</span>
-        </button>
+      <div class="row-2">
+        <button type="button" class="sec-btn" id="l_back3" onclick="goStep(3)">← البطاقة</button>
+        <button type="button" class="sec-btn" id="l_new" onclick="resetPost()">منشور جديد</button>
       </div>
-    </section>
+    </div>
   </div>
 
-  <div class="toast" id="toast"></div>
-
   <script>
-    // البرومبت الأول: PostDNA
     const POST_DNA_PROMPT = `You are an objective, sharp, and independent social media discourse analyst built for adults. Analyze the post below deeply and extract its unique "PostDNA" strictly as valid JSON with no extra text, markdown wrappers, or commentary.
 
 Post:
@@ -631,7 +395,6 @@ Return ONLY valid JSON matching this exact schema:
   "one_line_verdict": ""
 }`;
 
-    // البرومبت الثاني: BlindSpot
     const BLIND_SPOT_PROMPT = `You are a sharp, non-partisan critical analyst built for adults. Examine the post below and uncover its "BlindSpot"—exposing what is left unsaid, overlooked, or simplified, including missing context, hidden trade-offs, practical risks, real-world constraints, or strong counterarguments.
 
 Post:
@@ -659,73 +422,278 @@ Return ONLY valid JSON matching this exact schema:
   "reply_draft": ""
 }`;
 
-    const UI_TEXT = {
+    const LANG = {
       ar: {
-        dir: "rtl", lang: "ar", toggle: "English",
-        brandSub: "الذكاء التحليلي للمحتوى",
-        badge: "مدعوم بالذكاء الاصطناعي لكشف ما وراء السطور",
+        dir: "rtl", lang: "ar", toggle: "🌐 English",
+        sub: "الذكاء التحليلي للمحتوى",
         h1: "اكتشف الحمض النووي لأي منشور",
         h2: "واكشف ما تحجبه الخوارزميات",
-        s1Title: "1. تسجيل دخول سريع",
-        appleSmall: "تسجيل سريع عبر", googleSmall: "تسجيل سريع عبر",
-        s2Title: "2. رفع صورة المنشور والتحليل",
-        uploadHint: "اضغط لرفع صورة المنشور",
-        uploadSub: "يمكنك إضافة أو تعديل نص المنشور أدناه قبل التحليل",
-        analyzeBtn: "تحليل المنشور وإخراج البطاقة",
-        back1: "← رجوع لتسجيل الدخول",
-        s3Title: "3. البطاقة الذكية (DNA + النقطة العمياء)",
-        mEmotion: "مؤشر الانفعال", mSource: "قوة المصدر", mArg: "نمط الحجة",
+        s1: "1. تسجيل دخول سريع",
+        apple: "دخول عبر App Store",
+        google: "دخول عبر Google Play",
+        s2: "2. رفع صورة المنشور والتحليل",
+        upload: "اضغط لرفع صورة المنشور",
+        analyze: "تحليل المنشور وإخراج البطاقة",
+        back1: "← رجوع",
+        s3: "3. البطاقة الذكية (DNA + النقطة العمياء)",
+        m1: "الانفعال", m2: "المصدر", m3: "الحجة",
         intentLbl: "الهدف:", verdictLbl: "الخلاصة:",
-        blindLbl: "النقطة العمياء (BlindSpot):",
-        saveBtn: "حفظ البطاقة في المعرض",
-        back2: "← تعديل المنشور", toReply: "الانتقال للرد الذكي ←",
-        s4Title: "4. الرد الذكي المولد للمنشور",
-        copyBtn: "نسخ الرد الذكي",
-        back3: "← رجوع للبطاقة", newPost: "تحليل منشور جديد",
-        stepPrefix: "المرحلة", ofWord: "من",
-        toastLogin: "تم تسجيل الدخول عبر ",
-        toastCopied: "تم نسخ الرد الذكي",
-        toastSaved: "تم حفظ البطاقة كصورة في المعرض"
+        save: "💾 حفظ البطاقة في المعرض",
+        back2: "← تعديل", next4: "الرد الذكي ←",
+        s4: "4. الرد الذكي للمنشور",
+        copy: "📋 نسخ الرد الذكي",
+        back3: "← البطاقة", newPost: "منشور جديد",
+        stepFmt: (n) => `المرحلة ${n} من 4`,
+        unauth: "غير مسجل"
       },
       en: {
-        dir: "ltr", lang: "en", toggle: "العربية",
-        brandSub: "Analytical Content Intelligence",
-        badge: "AI-powered to uncover what lies beneath the lines",
+        dir: "ltr", lang: "en", toggle: "🌐 العربية",
+        sub: "Analytical Content Intelligence",
         h1: "Discover the DNA of Any Post",
         h2: "And Expose What Algorithms Hide",
-        s1Title: "1. Quick Sign-In",
-        appleSmall: "Quick sign-in via", googleSmall: "Quick sign-in via",
-        s2Title: "2. Upload Post Image & Analyze",
-        uploadHint: "Tap to upload a post screenshot",
-        uploadSub: "You can add or edit the post text below before analysis",
-        analyzeBtn: "Analyze Post & Generate Card",
-        back1: "← Back to Sign-In",
-        s3Title: "3. Smart Card (DNA + BlindSpot)",
-        mEmotion: "Emotion", mSource: "Source", mArg: "Argument",
+        s1: "1. Quick Sign-In",
+        apple: "Continue with App Store",
+        google: "Continue with Google Play",
+        s2: "2. Upload Post Image & Analyze",
+        upload: "Tap to upload a post image",
+        analyze: "Analyze Post & Create Card",
+        back1: "← Back",
+        s3: "3. Smart Card (DNA + BlindSpot)",
+        m1: "Emotion", m2: "Source", m3: "Argument",
         intentLbl: "Intent:", verdictLbl: "Verdict:",
-        blindLbl: "BlindSpot:",
-        saveBtn: "Save Card to Gallery",
-        back2: "← Edit Post", toReply: "Go to Smart Reply →",
-        s4Title: "4. Smart AI Reply Draft",
-        copyBtn: "Copy Smart Reply",
-        back3: "← Back to Card", newPost: "Analyze New Post",
-        stepPrefix: "Step", ofWord: "of",
-        toastLogin: "Signed in via ",
-        toastCopied: "Smart reply copied",
-        toastSaved: "Card saved as image to gallery"
+        save: "💾 Save Card to Gallery",
+        back2: "← Edit", next4: "Smart Reply →",
+        s4: "4. Smart Reply Draft",
+        copy: "📋 Copy Smart Reply",
+        back3: "← Card", newPost: "New Post",
+        stepFmt: (n) => `Step ${n} of 4`,
+        unauth: "Guest"
       }
     };
 
-    let currentLang = (navigator.language || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
-    let currentStep = 1;
-    let uploadedImageName = "";
-    let latestAnalysis = null;
+    let lang = (navigator.language || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
+    let step = 1;
+    let imgName = "";
+    let lastData = null;
 
-    const toastEl = document.getElementById("toast");
-    function showToast(msg) {
-      toastEl.textContent = msg;
-      toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 2300);
+    function notify(msg) {
+      const box = document.getElementById("noticeBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.add("show");
+      setTimeout(() => box.classList.remove("show"), 2400);
     }
 
-    function goToStep(
+    function renderLang() {
+      const d = LANG[lang];
+      document.documentElement.dir = d.dir;
+      document.documentElement.lang = d.lang;
+      document.getElementById("langToggleBtn").textContent = d.toggle;
+      document.getElementById("l_sub").textContent = d.sub;
+      document.getElementById("l_h1").textContent = d.h1;
+      document.getElementById("l_h2").textContent = d.h2;
+      document.getElementById("l_s1").textContent = d.s1;
+      document.getElementById("l_apple").textContent = d.apple;
+      document.getElementById("l_google").textContent = d.google;
+      document.getElementById("l_s2").textContent = d.s2;
+      document.getElementById("l_upload").textContent = d.upload;
+      document.getElementById("l_analyze").textContent = d.analyze;
+      document.getElementById("l_back1").textContent = d.back1;
+      document.getElementById("l_s3").textContent = d.s3;
+      document.getElementById("l_m1").textContent = d.m1;
+      document.getElementById("l_m2").textContent = d.m2;
+      document.getElementById("l_m3").textContent = d.m3;
+      document.getElementById("l_intentLbl").textContent = d.intentLbl;
+      document.getElementById("l_verdictLbl").textContent = d.verdictLbl;
+      document.getElementById("l_save").textContent = d.save;
+      document.getElementById("l_back2").textContent = d.back2;
+      document.getElementById("l_next4").textContent = d.next4;
+      document.getElementById("l_s4").textContent = d.s4;
+      document.getElementById("l_copy").textContent = d.copy;
+      document.getElementById("l_back3").textContent = d.back3;
+      document.getElementById("l_new").textContent = d.newPost;
+      document.getElementById("stepText").textContent = d.stepFmt(step);
+      if (!localStorage.getItem("unfoldr_user")) {
+        document.getElementById("authText").textContent = d.unauth;
+      }
+    }
+
+    function toggleLang() {
+      lang = lang === "ar" ? "en" : "ar";
+      renderLang();
+      notify(lang === "ar" ? "تم التبديل إلى العربية" : "Switched to English");
+    }
+
+    function toggleAiBox() {
+      document.getElementById("aiBox").classList.toggle("open");
+    }
+
+    function goStep(n) {
+      step = n;
+      for (let i = 1; i <= 4; i++) {
+        document.getElementById("p" + i).classList.toggle("active", i === n);
+        document.getElementById("b" + i).classList.toggle("on", i <= n);
+      }
+      document.getElementById("stepText").textContent = LANG[lang].stepFmt(n);
+    }
+
+    function quickLogin(provider) {
+      try { localStorage.setItem("unfoldr_user", provider); } catch (e) {}
+      document.getElementById("authText").textContent = provider;
+      notify((lang === "ar" ? "تم الدخول عبر " : "Signed in via ") + provider);
+      goStep(2);
+    }
+
+    function handleImage(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      imgName = file.name;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const img = document.getElementById("imgPrev");
+        img.src = reader.result;
+        img.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function mvpAnalyze(txt) {
+      const clean = (txt || "").trim() || ("صورة منشور: " + (imgName || "مرفق"));
+      const emo = Math.min(90, Math.max(30, clean.length % 50 + 32));
+      return {
+        dna: {
+          emotion_index: emo,
+          dominant_tone: emo > 60 ? "حماس مباشر" : "طرح تحليلي",
+          argument_type: "تأطير سريع",
+          source_score: 3,
+          primary_intent: "لفت الانتباه وتوجيه الرأي",
+          one_line_verdict: "يختصر المشهد في زاوية واحدة واضحة لسرعة التأثير على القارئ."
+        },
+        blind: {
+          blind_spots: [
+            "يغفل الشروط والظروف التي تغيّر النتيجة عملياً",
+            "يتجاهل التكلفة والمقايضة في المدى الأطول",
+            "يستبعد الاستثناءات والسياقات المختلفة"
+          ],
+          reply_draft: "زاوية لافتة، لكن التقييم الدقيق يحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
+        }
+      };
+    }
+
+    async function runAnalysis() {
+      const txt = document.getElementById("postInput").value;
+      if (!txt.trim() && !imgName) {
+        notify(lang === "ar" ? "اكتب نص المنشور أو ارفع صورة" : "Enter text or upload an image");
+        return;
+      }
+
+      const mode = document.getElementById("aiMode").value;
+      const key = document.getElementById("aiKey").value.trim();
+      let data = mvpAnalyze(txt);
+
+      if (mode === "openai" && key) {
+        try {
+          const content = txt.trim() || ("Image: " + imgName);
+          const ask = async (prompt) => {
+            const r = await fetch("https://api.openai.com/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+              body: JSON.stringify({
+                model: "gpt-4o-mini",
+                temperature: 0.4,
+                response_format: { type: "json_object" },
+                messages: [{ role: "user", content: prompt.replace("{{POST_TEXT}}", content) }]
+              })
+            });
+            const j = await r.json();
+            return JSON.parse(j.choices[0].message.content);
+          };
+          const [dna, blind] = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
+          data = { dna, blind };
+        } catch (e) {
+          data = mvpAnalyze(txt);
+        }
+      }
+
+      lastData = data;
+      document.getElementById("rTone").textContent = data.dna.dominant_tone;
+      document.getElementById("rEmotion").textContent = data.dna.emotion_index + "/100";
+      document.getElementById("rSource").textContent = data.dna.source_score + "/10";
+      document.getElementById("rArg").textContent = data.dna.argument_type;
+      document.getElementById("rIntent").textContent = data.dna.primary_intent;
+      document.getElementById("rVerdict").textContent = data.dna.one_line_verdict;
+
+      const ul = document.getElementById("rBlind");
+      ul.innerHTML = "";
+      (data.blind.blind_spots || []).slice(0, 3).forEach((b) => {
+        const li = document.createElement("li");
+        li.textContent = "• " + b;
+        ul.appendChild(li);
+      });
+
+      document.getElementById("rReply").textContent = data.blind.reply_draft;
+      goStep(3);
+    }
+
+    function saveCard() {
+      const d = lastData || mvpAnalyze(document.getElementById("postInput").value || "Unfoldr");
+      const c = document.createElement("canvas");
+      c.width = 800;
+      c.height = 900;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#080c18";
+      ctx.fillRect(0, 0, 800, 900);
+      ctx.strokeStyle = "#7c5cff";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(24, 24, 752, 852);
+      ctx.fillStyle = "#18d2a8";
+      ctx.font = "bold 32px sans-serif";
+      ctx.fillText("Unfoldr — DNA & BlindSpot", 56, 86);
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "24px sans-serif";
+      ctx.fillText("Tone: " + d.dna.dominant_tone + " (" + d.dna.emotion_index + "/100)", 56, 150, 680);
+      ctx.fillText("Intent: " + d.dna.primary_intent, 56, 200, 680);
+      ctx.fillText("Verdict: " + d.dna.one_line_verdict, 56, 250, 680);
+      (d.blind.blind_spots || []).forEach((b, idx) => {
+        ctx.fillText("• " + b, 56, 330 + idx * 50, 680);
+      });
+      const a = document.createElement("a");
+      a.download = "unfoldr-card.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      notify(lang === "ar" ? "تم حفظ البطاقة" : "Card saved");
+    }
+
+    async function copyReply() {
+      const txt = document.getElementById("rReply").textContent;
+      if (!txt || txt === "—") return;
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      notify(lang === "ar" ? "تم نسخ الرد الذكي" : "Reply copied");
+    }
+
+    function resetPost() {
+      document.getElementById("postInput").value = "";
+      imgName = "";
+      const img = document.getElementById("imgPrev");
+      img.src = "";
+      img.style.display = "none";
+      goStep(2);
+    }
+
+    try {
+      const savedUser = localStorage.getItem("unfoldr_user");
+      if (savedUser) document.getElementById("authText").textContent = savedUser;
+    } catch (e) {}
+    renderLang();
+  </script>
+</body>
+</html>
