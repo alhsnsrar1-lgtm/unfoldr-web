@@ -1,154 +1,496 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>UNFOLDR — LAB 2046</title>
+<meta name="theme-color" content="#080b13">
+<title>UNFOLDR — See Beyond The Post</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--bg:#04060e;--teal:#18e2b2;--violet:#8b5cf6;--sky:#38bdf8;--muted:#94a3b8;--line:rgba(148,163,184,.18)}
-body{min-height:100vh;background:var(--bg);color:#f8fafc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:16px 16px 90px;background-image:radial-gradient(600px 300px at 50% -80px,rgba(139,92,246,.28),transparent 60%),radial-gradient(400px 250px at 90% 20%,rgba(24,226,178,.14),transparent 60%)}
-.app{max-width:520px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
-.top{display:flex;align-items:center;justify-content:space-between;background:rgba(15,22,41,.8);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
-.logo{font-size:1.2rem;font-weight:900;letter-spacing:.5px;background:linear-gradient(90deg,#fff,var(--teal));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.sub{font-size:.72rem;color:var(--muted);font-weight:700}
-.lang{background:rgba(24,226,178,.1);color:var(--teal);border:1px solid rgba(24,226,178,.35);border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer}
-.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.seg{height:5px;border-radius:999px;background:rgba(148,163,184,.18)}
-.seg.on{background:linear-gradient(90deg,var(--violet),var(--teal));box-shadow:0 0 12px rgba(24,226,178,.4)}
-.row{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);padding:0 4px}
-.row b{color:var(--teal)}
-.stage{display:none;background:rgba(15,22,41,.78);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:22px;padding:18px;flex-direction:column;gap:14px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
-.stage.show{display:flex;animation:up .22s ease}
-@keyframes up{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-h1{font-size:1.55rem;line-height:1.35;text-align:center}
-h1 span{color:var(--teal)}
-.hero-p{text-align:center;color:var(--muted);font-size:.9rem;line-height:1.6}
-.x-card{background:#000;border:1px solid #2f3336;border-radius:16px;padding:16px;display:flex;gap:12px;text-align:start}
-.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--violet),var(--teal));display:grid;place-items:center;font-weight:900;font-size:1.1rem;flex-shrink:0}
-.x-name{font-weight:800}
-.x-handle{color:#71767b;font-size:.82rem}
-.x-text{font-size:.9rem;line-height:1.6;margin-top:4px;color:#e7e9ea}
-.btn{width:100%;border-radius:999px;padding:14px;font-weight:900;font-size:.95rem;cursor:pointer;border:1px solid transparent;display:flex;align-items:center;justify-content:center;gap:8px}
-.btn:active{transform:scale(.98)}
-.btn-white{background:#fff;color:#000}
-.btn-dark{background:#000;color:#fff;border-color:#2f3336}
-.btn-grad{background:linear-gradient(135deg,var(--violet),#0d9488);color:#fff;box-shadow:0 8px 24px rgba(13,148,136,.3)}
-.btn-ghost{background:rgba(15,23,42,.85);color:#e2e8f0;border-color:var(--line);border-radius:14px}
-.divider{display:flex;align-items:center;gap:10px;color:#71767b;font-size:.8rem}
-.divider:before,.divider:after{content:"";height:1px;background:#2f3336;flex:1}
-.field,.area{width:100%;background:rgba(6,10,20,.85);color:#fff;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:.9rem;outline:none;font-family:inherit}
-.field:focus,.area:focus{border-color:rgba(24,226,178,.5)}
-.area{min-height:90px;resize:vertical;line-height:1.6}
-.drop{border:1.8px dashed rgba(139,92,246,.55);background:rgba(7,11,22,.7);border-radius:16px;padding:0;overflow:hidden;cursor:pointer;text-align:center}
-.drop-inner{padding:18px}
-.drop.drag{border-color:var(--teal);background:rgba(24,226,178,.08)}
-.drop img{width:100%;display:none;max-height:240px;object-fit:cover}
-.drop.has-img img{display:block}
-.drop.has-img .drop-inner{display:none}
-.drop-hint{font-size:.82rem;color:#cbd5e1;line-height:1.6}
-.drop-hint b{color:var(--teal)}
-.chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{background:rgba(24,226,178,.1);border:1px solid rgba(24,226,178,.3);color:var(--teal);border-radius:999px;padding:7px 12px;font-size:.78rem;font-weight:800;cursor:pointer}
-.lab{border:1px solid rgba(24,226,178,.35);border-radius:22px;overflow:hidden;background:#060a16;position:relative}
-.lab-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:linear-gradient(90deg,rgba(139,92,246,.25),rgba(24,226,178,.18));border-bottom:1px solid rgba(24,226,178,.25);font-size:.72rem;font-weight:900;letter-spacing:1px}
-.lab-head span:last-child{color:var(--teal)}
-.scan{position:relative;overflow:hidden;background:#000;min-height:180px;display:grid;place-items:center}
-.scan img{width:100%;display:none;max-height:380px;object-fit:contain;background:#000}
-.scan.has-img img{display:block}
-.scan-placeholder{padding:22px;text-align:center;color:var(--muted);font-size:.85rem;line-height:1.6}
-.scan-line{position:absolute;left:0;right:0;height:2px;background:var(--teal);box-shadow:0 0 18px var(--teal);top:0;animation:scan 2.4s ease-in-out infinite;display:none}
-.scan.has-img .scan-line{display:block}
-@keyframes scan{0%,100%{top:6%}50%{top:92%}}
-.corner{position:absolute;width:18px;height:18px;border:2px solid var(--teal)}
-.c1{top:8px;left:8px;border-right:0;border-bottom:0}.c2{top:8px;right:8px;border-left:0;border-bottom:0}.c3{bottom:8px;left:8px;border-right:0;border-top:0}.c4{bottom:8px;right:8px;border-left:0;border-top:0}
-.post-box{margin:12px;background:rgba(255,255,255,.98);color:#0f172a;border-radius:16px;padding:14px}
-.post-box .pa{font-weight:900;color:#0f172a}
-.post-box .pt{font-size:.92rem;line-height:1.7;margin-top:6px;white-space:pre-wrap;word-break:break-word}
-.dna{margin:0 12px 12px;background:rgba(10,16,32,.95);border:1px solid var(--line);border-radius:16px;padding:12px}
-.dna h3{font-size:.9rem;margin-bottom:10px}
-.dna-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:10px;align-items:center}
-.dna-stats{display:flex;flex-direction:column;gap:8px;font-size:.82rem;color:#cbd5e1}
-.dna-stats b{color:#fff}
-.radar{background:rgba(6,10,20,.85);border:1px solid var(--line);border-radius:13px;padding:6px;display:grid;place-items:center}
-.reply{margin:0 12px 12px;background:rgba(24,226,178,.12);border:1px solid rgba(24,226,178,.4);border-radius:14px;padding:13px;font-size:.9rem;line-height:1.7;cursor:pointer;user-select:all}
-.toast{display:none;background:rgba(24,226,178,.12);border:1px solid rgba(24,226,178,.35);border-radius:12px;padding:10px;text-align:center;font-weight:800;font-size:.82rem}
-.toast.show{display:block}
-.dock{position:fixed;left:0;right:0;bottom:0;background:rgba(5,7,15,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 16px;z-index:10}
-.dock-in{max-width:520px;margin:0 auto}
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#080b13;--panel:#101725;--panel2:#0c1320;
+  --line:rgba(143,177,208,.16);--text:#edf5ff;
+  --muted:#8394aa;--cyan:#68e4ed;--mint:#9af3d0;
+  --purple:#a995ff;--danger:#ff8194;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:
+  radial-gradient(ellipse at 15% 5%,rgba(53,114,155,.18),transparent 35%),
+  radial-gradient(ellipse at 90% 80%,rgba(111,75,180,.13),transparent 35%),
+  var(--bg);color:var(--text);
+  font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh;
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.13;
+  background-image:linear-gradient(rgba(130,180,210,.08) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(130,180,210,.08) 1px,transparent 1px);
+  background-size:42px 42px;
+}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.shell{width:min(1120px,92%);margin:auto;position:relative}
+nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+.logo{font:700 25px 'Space Grotesk';letter-spacing:3px;color:white}
+.logo span{color:var(--cyan)}
+.navtag{font-size:11px;color:var(--muted);letter-spacing:2px}
+.pill{border:1px solid var(--line);border-radius:30px;padding:8px 14px;color:var(--muted);font-size:11px}
+.hero{text-align:center;padding:70px 0 42px}
+.eyebrow{color:var(--cyan);font:600 11px 'Space Grotesk';letter-spacing:3px}
+h1{font-size:clamp(34px,6vw,65px);line-height:1.15;margin:18px 0 12px;font-weight:700}
+h1 em{font-style:normal;color:var(--cyan)}
+.sub{color:var(--muted);line-height:2;max-width:620px;margin:0 auto}
+.panel{background:linear-gradient(145deg,rgba(17,27,42,.96),rgba(10,16,27,.96));border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 20px 70px #0005}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.section-head h2{font-size:17px;margin:0}
+.kicker{font:11px 'Space Grotesk';color:var(--cyan);letter-spacing:2px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin:15px 0}
+label{display:block;color:#aabbd0;font-size:12px;margin-bottom:9px}
+input,textarea{
+ width:100%;background:#080f1b;border:1px solid var(--line);
+ border-radius:12px;color:var(--text);padding:13px 14px;outline:none;
+}
+input:focus,textarea:focus{border-color:var(--cyan)}
+textarea{min-height:125px;resize:vertical;line-height:1.8}
+.drop{
+ border:1px dashed rgba(104,228,237,.45);border-radius:16px;
+ min-height:170px;display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:10px;background:rgba(104,228,237,.035);
+ text-align:center;padding:18px;cursor:pointer;overflow:hidden;
+}
+.drop:hover{background:rgba(104,228,237,.08)}
+.drop strong{font-size:14px}
+.drop small{color:var(--muted)}
+.drop img{max-width:100%;max-height:260px;object-fit:contain;border-radius:10px}
+.upload-icon{font-size:30px;color:var(--cyan)}
+.btn{
+ border:0;border-radius:12px;padding:14px 20px;font-weight:700;
+ background:linear-gradient(100deg,var(--cyan),var(--mint));color:#07121a;
+}
+.btn:disabled{opacity:.5;cursor:wait}
+.btn-secondary{background:#172438;color:#d7e8f6;border:1px solid var(--line)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.status{color:var(--muted);font-size:12px;line-height:1.8;margin-top:12px}
+.hidden{display:none!important}
+.results{margin-top:24px}
+.results-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.results-top h2{margin:0;font-size:21px}
+.original{
+ border:1px solid rgba(104,228,237,.3);background:rgba(104,228,237,.045);
+ border-radius:16px;padding:18px;margin-bottom:18px;
+}
+.original-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.original-label{color:var(--cyan);font-size:11px;letter-spacing:1px;font-weight:700}
+.author{font-size:13px;color:#d9e8f7}
+.original-text{white-space:pre-wrap;line-height:1.9;color:#e5edf7;font-size:14px}
+.original img{display:block;max-width:100%;max-height:360px;object-fit:contain;margin:14px auto 0;border-radius:12px}
+.grid-results{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px;min-height:125px}
+.metric small{color:var(--muted);font-size:11px}
+.metric strong{display:block;font-size:23px;margin-top:12px;color:var(--cyan);overflow-wrap:anywhere}
+.metric p{color:#dce7f2;font-size:13px;line-height:1.7;margin:8px 0 0}
+.wide{grid-column:span 3}
+.wide h3{margin:0 0 14px;font-size:14px}
+.blind-list{margin:0;padding-right:20px;color:#dce7f2;line-height:2}
+.reply{line-height:1.9;color:#e6f4f4;background:#0a1a22;padding:15px;border-radius:12px;border:1px solid rgba(104,228,237,.15)}
+.loader{display:inline-block;width:15px;height:15px;border:2px solid #ffffff44;border-top-color:var(--cyan);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-left:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+footer{text-align:center;color:#607186;font:10px 'Space Grotesk';letter-spacing:2px;padding:38px 0}
+@media(max-width:760px){
+ .layout{grid-template-columns:1fr}.grid-results{grid-template-columns:1fr 1fr}
+ .wide{grid-column:span 2}.hero{padding:48px 0 30px}
+ .panel{padding:17px}.navtag{display:none}
+}
+@media(max-width:430px){.grid-results{grid-template-columns:1fr}.wide{grid-column:span 1}}
 </style>
 </head>
 <body>
-<main class="app">
-<header class="top"><div><div class="logo">UNFOLDR</div><div class="sub" data-t="tagline">مختبر تحليل المحتوى</div></div><button class="lang" id="langBtn">English</button></header>
-<div class="bar"><div class="seg on" id="seg1"></div><div class="seg" id="seg2"></div><div class="seg" id="seg3"></div></div>
-<div class="row"><span id="stepTxt">المرحلة 1 من 3</span><b id="userBadge">غير مسجل</b></div>
-<div class="toast" id="toast"></div>
+<div class="shell">
+<nav>
+  <div class="logo">UNFOL<span>DR</span></div>
+  <div class="navtag">INTELLIGENCE INTERFACE / 01</div>
+  <div class="pill">POST ANALYSIS SYSTEM</div>
+</nav>
 
-<section class="stage show" id="stage1">
-<h1 data-t="hero">شوف الحقيقة<br><span>ورا الضجيج</span></h1>
-<p class="hero-p" data-t="heroP">ارفع أي منشور، ونفكك لك بصمته في ثواني — مثل المختبر، بس للمحتوى.</p>
-<div class="x-card"><div class="avatar">U</div><div><div><span class="x-name">Unfoldr Lab</span> <span class="x-handle">@unfoldr • الآن</span></div><div class="x-text" data-t="xText">هذا مثال حي لشكل المنشور داخل البطاقة. بيكون واضح وكامل، عشان صاحب المنشور يبان ولا يضيع حقه.</div></div></div>
-<button class="btn btn-white" id="appleBtn"><span data-t="apple">متابعة باستخدام Apple</span></button>
-<button class="btn btn-dark" id="googleBtn"><span data-t="google">متابعة باستخدام Google</span></button>
-<div class="divider"><span data-t="or">أو</span></div>
-<button class="btn btn-ghost" id="guestBtn" data-t="guestBtn">دخول كضيف وجرّب الآن</button>
-<p style="text-align:center;font-size:.72rem;color:#71767b" data-t="terms">بالمتابعة أنت توافق على الشروط وسياسة الخصوصية</p>
+<header class="hero">
+  <div class="eyebrow">BEYOND THE SURFACE</div>
+  <h1>لا تقرأ المنشور فقط.<br><em>افهم ما وراءه.</em></h1>
+  <p class="sub">منصة تفكك بنية المنشورات، تحلل نبرتها وحججها، وتكشف الزوايا التي قد لا تكون واضحة من النظرة الأولى.</p>
+</header>
+
+<section class="panel">
+  <div class="section-head">
+    <h2>مختبر تحليل المنشورات</h2>
+    <span class="kicker">INPUT / 01</span>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="field">
+        <label for="author">صاحب المنشور / الحساب</label>
+        <input id="author" placeholder="مثال: @username">
+      </div>
+      <div class="field">
+        <label for="postText">نص المنشور الأصلي</label>
+        <textarea id="postText" placeholder="الصق نص المنشور هنا كما هو..."></textarea>
+      </div>
+      <div class="status">لأفضل نتيجة، أدخل النص كاملًا كما ظهر في المنشور. لا نحتاج إلى معلومات شخصية عن الكاتب.</div>
+    </div>
+
+    <div>
+      <label>صورة المنشور (اختياري)</label>
+      <label class="drop" for="imageInput" id="dropArea">
+        <span class="upload-icon">⌁</span>
+        <strong>اضغط لرفع صورة المنشور</strong>
+        <small>PNG / JPG / WEBP</small>
+        <img id="preview" class="hidden" alt="معاينة المنشور">
+      </label>
+      <input id="imageInput" type="file" accept="image/*" class="hidden">
+      <div class="status">الصورة للمعاينة والتوثيق البصري فقط. أدخل النص يدويًا ما لم تكن قد أعددت OCR في الخادم.</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" id="analyzeBtn" onclick="analyze()">ابدأ التحليل ↗</button>
+    <button class="btn btn-secondary" onclick="resetForm()">مسح وإعادة ضبط</button>
+  </div>
+  <div id="status" class="status" role="status">النظام جاهز لاستقبال المنشور.</div>
 </section>
 
-<section class="stage" id="stage2">
-<div style="font-weight:900" data-t="s2">2. ارفع المنشور وافحصه</div>
-<input class="field" id="authorField" placeholder="اسم الحساب أو المنشور (اختياري)...">
-<label class="drop" id="dropZone">
-<div class="drop-inner"><div style="font-size:1.6rem">🧬</div><div class="drop-hint"><b data-t="up1">اسحب الصورة هنا أو اضغط للرفع</b><br><span data-t="up2">بتظهر كاملة داخل المختبر — PNG / JPG</span></div></div>
-<img id="thumbImg" alt="">
-<input type="file" id="fileField" accept="image/*" hidden>
-</label>
-<div class="chips"><span class="chip" data-ex="هذا كلام غير صحيح 100% ولا يوجد أي دليل عليه">🧪 جرب مثال انفعالي</span><span class="chip" data-ex="دراسة تقول 78% من الناس يصدقون أول منشور يقرأونه بدون تحقق">📊 جرب مثال رقمي</span></div>
-<textarea class="area" id="postField" placeholder="اكتب أو الصق نص المنشور هنا..."></textarea>
-<button class="btn btn-grad" id="analyzeBtn" data-t="analyze">🔬 بدء الفحص المختبري</button>
-<button class="btn btn-ghost" id="clearImgBtn" data-t="clearImg">حذف الصورة</button>
+<section id="results" class="results hidden">
+  <div class="results-top">
+    <h2>ملف التحليل</h2>
+    <span class="kicker">INTELLIGENCE / OUTPUT</span>
+  </div>
+
+  <div class="original" id="originalCard">
+    <div class="original-head">
+      <span class="original-label">المنشور الأصلي — SOURCE POST</span>
+      <span class="author" id="resultAuthor"></span>
+    </div>
+    <div class="original-text" id="resultText"></div>
+    <img id="resultImage" class="hidden" alt="صورة المنشور الأصلي">
+  </div>
+
+  <div class="grid-results" id="metrics"></div>
+
+  <div class="grid-results" style="margin-top:13px">
+    <div class="metric wide">
+      <h3>BlindSpot / النقاط غير الملحوظة</h3>
+      <ol class="blind-list" id="blindSpots"></ol>
+    </div>
+    <div class="metric wide">
+      <h3>وجهة نظر مضادة</h3>
+      <p id="counterPerspective" class="reply"></p>
+    </div>
+    <div class="metric wide">
+      <h3>مسودة رد مقترحة على X</h3>
+      <p id="replyDraft" class="reply"></p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-secondary" onclick="exportResult()">تصدير النتيجة PNG</button>
+  </div>
 </section>
 
-<section class="stage" id="stage3">
-<div style="font-weight:900" data-t="s3">3. نتيجة المختبر</div>
-<div class="lab" id="labCard">
-<div class="lab-head"><span>UNFOLDR LAB • 2046</span><span id="labStatus">● SCANNING</span></div>
-<div class="scan" id="scanBox"><div class="scan-placeholder" data-t="noImg">لا توجد صورة مرفوعة<br>النتيجة تعتمد على النص فقط</div><img id="scanImg" alt=""><div class="scan-line"></div><div class="corner c1"></div><div class="corner c2"></div><div class="corner c3"></div><div class="corner c4"></div></div>
-<div class="post-box"><div class="pa" id="cardAuthor">@post</div><div class="pt" id="cardBody">-</div></div>
-<div class="dna"><h3 data-t="dna">🧬 بصمة المنشور - تقرير مختبري</h3><div class="dna-grid"><div class="dna-stats"><div><b data-t="emo">مؤشر العاطفة:</b> <span id="emoVal">0%</span></div><div><b data-t="arg">نوع الحجة:</b> <span id="argVal">-</span></div><div><b data-t="src">مقياس المصدرية:</b> <span id="srcVal">0/10</span></div></div><div class="radar"><svg width="90" height="90" viewBox="0 0 100 100"><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(148,163,184,.28)" stroke-width="1.5"/><polygon id="radarShape" points="50,22 75,36 68,68 50,78 27,64 32,35" fill="rgba(24,226,178,.34)" stroke="#18e2b2" stroke-width="2"/></svg></div></div></div>
-<div class="reply" id="replyBox">-</div>
+<footer>UNFOLDR — SEE BEYOND THE POST</footer>
 </div>
-<button class="btn btn-grad" id="saveBtn" data-t="save">💾 حفظ نتيجة المختبر للمشاركة</button>
-<button class="btn btn-ghost" id="resetBtn" data-t="reset">تحليل منشور جديد</button>
-</section>
-</main>
-<div class="dock"><div class="dock-in"><button class="btn btn-ghost" id="backBtn" data-t="back">رجوع</button></div></div>
+
 <script>
-const I18N={ar:{dir:"rtl",langBtn:"English",tagline:"مختبر تحليل المحتوى",hero:"شوف الحقيقة<br><span>ورا الضجيج</span>",heroP:"ارفع أي منشور، ونفكك لك بصمته في ثواني — مثل المختبر، بس للمحتوى.",xText:"هذا مثال حي لشكل المنشور داخل البطاقة. بيكون واضح وكامل، عشان صاحب المنشور يبان ولا يضيع حقه.",apple:"متابعة باستخدام Apple",google:"متابعة باستخدام Google",or:"أو",guestBtn:"دخول كضيف وجرّب الآن",terms:"بالمتابعة أنت توافق على الشروط وسياسة الخصوصية",s2:"2. ارفع المنشور وافحصه",up1:"اسحب الصورة هنا أو اضغط للرفع",up2:"بتظهر كاملة داخل المختبر — PNG / JPG",analyze:"🔬 بدء الفحص المختبري",clearImg:"حذف الصورة",s3:"3. نتيجة المختبر",noImg:"لا توجد صورة مرفوعة<br>النتيجة تعتمد على النص فقط",dna:"🧬 بصمة المنشور - تقرير مختبري",emo:"مؤشر العاطفة:",arg:"نوع الحجة:",src:"مقياس المصدرية:",save:"💾 حفظ نتيجة المختبر للمشاركة",reset:"تحليل منشور جديد",back:"رجوع",step:n=>`المرحلة ${n} من 3`,guest:"غير مسجل",toastLang:"تم التبديل إلى العربية"},en:{dir:"ltr",langBtn:"العربية",tagline:"Content Analysis Lab",hero:"See the truth<br><span>behind the noise</span>",heroP:"Upload any post, we decode its DNA in seconds — like a lab, but for content.",xText:"This is a live preview of how the post looks inside the card. Clear and complete, so the author is always visible.",apple:"Continue with Apple",google:"Continue with Google",or:"or",guestBtn:"Continue as Guest",terms:"By continuing you agree to Terms & Privacy",s2:"2. Upload post & scan",up1:"Drag image here or tap to upload",up2:"Shows fully inside the lab — PNG / JPG",analyze:"🔬 Start Lab Scan",clearImg:"Remove image",s3:"3. Lab Result",noImg:"No image uploaded<br>Result based on text only",dna:"🧬 Post DNA - Lab Report",emo:"Emotion Index:",arg:"Argument Type:",src:"Source Score:",save:"💾 Save Lab Result to Share",reset:"Analyze New Post",back:"Back",step:n=>`Step ${n} of 3`,guest:"Guest",toastLang:"Switched to English"}};
-const state={lang:"ar",step:1,user:"",imgData:"",imgEl:null,author:"@post",body:"",analysis:null};
-const $=id=>document.getElementById(id);
-function toast(m){const b=$("toast");b.innerHTML=m;b.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>b.classList.remove("show"),2200)}
-function applyLang(){const d=I18N[state.lang];document.documentElement.dir=d.dir;document.documentElement.lang=state.lang;document.querySelectorAll("[data-t]").forEach(el=>{const k=el.getAttribute("data-t");if(d[k])el.innerHTML=d[k]});$("langBtn").textContent=d.langBtn;$("userBadge").textContent=state.user||d.guest;$("stepTxt").textContent=d.step(state.step);$("authorField").placeholder=state.lang==="en"?"Account or post name (optional)...":"اسم الحساب أو المنشور (اختياري)...";$("postField").placeholder=state.lang==="en"?"Write or paste post text here...":"اكتب أو الصق نص المنشور هنا...";if(state.analysis){state.analysis=analyzePost(state.body);paint();}}
-function go(n){state.step=Math.min(3,Math.max(1,n));[1,2,3].forEach(i=>{$("stage"+i).classList.toggle("show",i===state.step);$("seg"+i).classList.toggle("on",i<=state.step)});applyLang();}
-function analyzePost(t){const clean=(t||"").trim()||(state.lang==="en"?"Attached post":"منشور مرفق");const hasNum=/[0-9٪%]/.test(clean);const emo=Math.min(92,Math.max(24,((clean.length*7+29)%68)+20));const src=hasNum?5:2;const en=state.lang==="en";const arg=hasNum?(en?"Numbers without context":"مؤشرات رقمية بلا سياق"):(en?"Emotional unsubstantiated claim":"طرح انفعالي غير موثق");const reply=en?"The angle is clear, but accurate reading needs full context and trade-offs before judging.":"الزاوية واضحة، لكن قراءتها بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم.";return{emo,src,arg,reply};}
-function paint(){if(!$("emoVal"))return;$("emoVal").textContent=state.analysis.emo+"%";$("argVal").textContent=state.analysis.arg;$("srcVal").textContent=state.analysis.src+"/10";$("replyBox").textContent=state.analysis.reply;$("cardAuthor").textContent=state.author;$("cardBody").textContent=state.body;const s=Math.min(1,Math.max(.25,state.analysis.emo/100));const pts=[`50,${Math.round(50-38*s)}`,`${Math.round(50+32*s)},${Math.round(50-18*s)}`,`${Math.round(50+28*s)},${Math.round(50+24*s)}`,`50,${Math.round(50+36*s)}`,`${Math.round(50-28*s)},${Math.round(50+24*s)}`,`${Math.round(50-32*s)},${Math.round(50-18*s)}`];$("radarShape").setAttribute("points",pts.join(" "));}
-function loadFile(f){if(!f)return;const r=new FileReader();r.onload=()=>{state.imgData=r.result;$("thumbImg").src=state.imgData;$("dropZone").classList.add("has-img");const img=new Image();img.onload=()=>state.imgEl=img;img.src=state.imgData;toast(state.lang==="en"?"Image ready":"الصورة جاهزة")};r.readAsDataURL(f);}
-$("langBtn").onclick=()=>{state.lang=state.lang==="ar"?"en":"ar";applyLang();toast(I18N[state.lang].toastLang)};
-$("appleBtn").onclick=()=>{state.user="Apple";go(2)};$("googleBtn").onclick=()=>{state.user="Google";go(2)};$("guestBtn").onclick=()=>{state.user=I18N[state.lang].guest;go(2)};
-$("fileField").onchange=e=>loadFile(e.target.files[0]);
-$("dropZone").addEventListener("dragover",e=>{e.preventDefault();$("dropZone").classList.add("drag")});
-$("dropZone").addEventListener("dragleave",()=>$("dropZone").classList.remove("drag"));
-$("dropZone").addEventListener("drop",e=>{e.preventDefault();$("dropZone").classList.remove("drag");loadFile(e.dataTransfer.files[0])});
-$("clearImgBtn").onclick=()=>{state.imgData="";state.imgEl=null;$("fileField").value="";$("dropZone").classList.remove("has-img")};
-document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("postField").value=c.dataset.ex});
-$("analyzeBtn").onclick=()=>{const raw=$("postField").value.trim();if(!raw&&!state.imgData){toast(state.lang==="en"?"Enter text or upload image":"اكتب نص المنشور أو ارفع صورة");return}state.author=$("authorField").value.trim()||"@post";state.body=raw||(state.lang==="en"?"Image post":"منشور مصوّر");state.analysis=analyzePost(state.body);paint();const scan=$("scanBox");if(state.imgData){scan.classList.add("has-img");$("scanImg").src=state.imgData;$("labStatus").textContent="● VERIFIED SCAN"}else{scan.classList.remove("has-img");$("labStatus").textContent="● TEXT ONLY"};go(3)};
-$("replyBox").onclick=()=>{navigator.clipboard?.writeText($("replyBox").textContent);toast(state.lang==="en"?"Copied":"تم النسخ")};
-$("resetBtn").onclick=()=>{$("postField").value="";$("authorField").value="";$("fileField").value="";$("dropZone").classList.remove("has-img");state.imgData="";state.imgEl=null;go(2)};
-$("backBtn").onclick=()=>{if(state.step>1)go(state.step-1);else toast(state.lang==="en"?"At start":"أنت في البداية")};
-function wrap(ctx,text,max){const w=text.split(" ");const lines=[];let l="";w.forEach(word=>{const t=l?l+" "+word:word;if(ctx.measureText(t).width>max&&l){lines.push(l);l=word}else l=t});if(l)lines.push(l);return lines}
-$("saveBtn").onclick=()=>{const d=state.analysis||analyzePost(state.body);const en=state.lang==="en";const c=document.createElement("canvas");c.width=1080;c.height=1350;const ctx=c.getContext("2d");ctx.fillStyle="#04060E";ctx.fillRect(0,0,1080,1350);if(state.imgEl){ctx.save();ctx.globalAlpha=.28;const s=Math.max(1080/state.imgEl.width,1350/state.imgEl.height);const w=state.imgEl.width*s,h=state.imgEl.height*s;ctx.drawImage(state.imgEl,(1080-w)/2,(1350-h)/2,w,h);ctx.restore();}const g=ctx.createLinearGradient(0,0,0,1350);g.addColorStop(0,"rgba(4,6,14,.55)");g.addColorStop(.5,"rgba(4,6,14,.9)");g.addColorStop(1,"rgba(4,6,14,.98)");ctx.fillStyle=g;ctx.fillRect(0,0,1080,1350);ctx.strokeStyle="#18E2B2";ctx.lineWidth=4;ctx.strokeRect(32,32,1016,1286);ctx.textAlign="center";ctx.fillStyle="#18E2B2";ctx.font="900 36px sans-serif";ctx.fillText("UNFOLDR LAB • 2046",540,105);ctx.fillStyle="#fff";ctx.font="800 26px sans-serif";ctx.fillText(en?"LAB REPORT • VERIFIED SCAN":"تقرير مختبري • فحص موثّق",540,145);ctx.fillStyle="rgba(255,255,255,.97)";ctx.beginPath();ctx.roundRect(70,180,940,520,26);ctx.fill();ctx.textAlign=en?"left":"right";ctx.fillStyle="#0F172A";ctx.font="800 34px sans-serif";ctx.fillText(state.author,en?110:970,240);ctx.fillStyle="#334155";ctx.font="500 30px sans-serif";wrap(ctx,state.body,860).slice(0,6).forEach((ln,i)=>ctx.fillText(ln,en?110:970,300+i*48));ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 36px sans-serif";ctx.fillText(en?"POST DNA":"بصمة المنشور",540,800);ctx.fillStyle="#18E2B2";ctx.font="800 32px sans-serif";ctx.fillText(en?`Emotion ${d.emo}% • Source ${d.src}/10`:`عاطفة ${d.emo}% • مصدرية ${d.src}/10`,540,855);ctx.fillStyle="#E2E8F0";ctx.font="600 28px sans-serif";ctx.fillText(d.arg,540,905);ctx.fillStyle="rgba(24,226,178,.16)";ctx.beginPath();ctx.roundRect(70,960,940,240,22);ctx.fill();ctx.fillStyle="#F8FAFC";ctx.font="600 27px sans-serif";wrap(ctx,d.reply,840).slice(0,4).forEach((ln,i)=>ctx.fillText(ln,540,1020+i*44));ctx.fillStyle="#94A3B8";ctx.font="700 22px sans-serif";ctx.fillText("Made with UNFOLDR",540,1270);const a=document.createElement("a");a.download="unfoldr-lab.png";a.href=c.toDataURL("image/png");a.click();toast(en?"Saved - ready to share":"تم الحفظ - جاهزة للمشاركة")};
-applyLang();
+const POSTDNA_PROMPT = `
+أنت محرك PostDNA لتحليل المنشورات.
+حلل الحجة والنص فقط، ولا تستنتج شخصية الكاتب أو هويته.
+لا تختلق إحصاءات أو حقائق أو مصادر.
+أعد JSON صالحًا فقط، دون Markdown أو شرح خارجي، وفق البنية:
+{
+ "emotion_index": 0,
+ "dominant_tone": "وسم عربي من 1 إلى 3 كلمات",
+ "argument_type": "نوع الحجة",
+ "source_score": 0,
+ "primary_intent": "النية في 5 كلمات كحد أقصى",
+ "one_line_verdict": "خلاصة تحليلية بجملة واحدة لا تتجاوز 15 كلمة"
+}
+emotion_index عدد من 0 إلى 100.
+source_score عدد من 0 إلى 10، ويقيس مدى استناد النص إلى مصادر أو أدلة ظاهرة داخله، لا حقيقة الادعاء.
+`;
+
+const BLINDSPOT_PROMPT = `
+أنت محرك BlindSpot. حلل نقاط الضعف والزوايا غير الملحوظة في الحجة.
+لا تختلق حقائق أو إحصاءات أو مصادر، ولا تهاجم الكاتب.
+أعد JSON صالحًا فقط دون Markdown أو شرح خارجي:
+{
+ "blind_spots": ["...", "...", "..."],
+ "counter_perspective": "...",
+ "reply_draft": "..."
+}
+الشروط:
+- blind_spots: بالضبط 3 نقاط، كل نقطة من 6 إلى 11 كلمة.
+- counter_perspective: جملة من 10 إلى 18 كلمة.
+- reply_draft: رد مناسب لمنصة X من 12 إلى 25 كلمة.
+- ركز على منطق الحجة والافتراضات والأدلة والسياق.
+`;
+
+let uploadedImageData = null;
+
+const imageInput = document.getElementById('imageInput');
+const preview = document.getElementById('preview');
+
+imageInput.addEventListener('change', () => {
+  const file = imageInput.files && imageInput.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) {
+    setStatus('الملف المحدد ليس صورة صالحة.');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    uploadedImageData = reader.result;
+    preview.src = uploadedImageData;
+    preview.classList.remove('hidden');
+    document.querySelector('.upload-icon').classList.add('hidden');
+    document.querySelector('#dropArea strong').classList.add('hidden');
+    document.querySelector('#dropArea small').classList.add('hidden');
+  };
+  reader.readAsDataURL(file);
+});
+
+function setStatus(message) {
+  document.getElementById('status').textContent = message;
+}
+
+function resetForm() {
+  document.getElementById('author').value = '';
+  document.getElementById('postText').value = '';
+  imageInput.value = '';
+  uploadedImageData = null;
+  preview.src = '';
+  preview.classList.add('hidden');
+  document.querySelector('.upload-icon').classList.remove('hidden');
+  document.querySelector('#dropArea strong').classList.remove('hidden');
+  document.querySelector('#dropArea small').classList.remove('hidden');
+  document.getElementById('results').classList.add('hidden');
+  setStatus('تمت إعادة ضبط المختبر. النظام جاهز.');
+}
+
+function safeText(value, fallback='—') {
+  return typeof value === 'string' && value.trim() ? value.trim() : fallback;
+}
+
+function validNumber(value, min, max) {
+  const n = Number(value);
+  return Number.isFinite(n) && n >= min && n <= max;
+}
+
+function validateResponse(data) {
+  if (!data || !data.postdna || !data.blindspot) {
+    throw new Error('استجابة الخادم لا تطابق البنية المطلوبة.');
+  }
+  const p = data.postdna;
+  const b = data.blindspot;
+
+  if (!validNumber(p.emotion_index, 0, 100)) throw new Error('قيمة emotion_index غير صالحة.');
+  if (!validNumber(p.source_score, 0, 10)) throw new Error('قيمة source_score غير صالحة.');
+  if (!Array.isArray(b.blind_spots) || b.blind_spots.length !== 3) {
+    throw new Error('يجب أن يحتوي BlindSpot على ثلاث نقاط بالضبط.');
+  }
+  return data;
+}
+
+async function analyze() {
+  const postText = document.getElementById('postText').value.trim();
+  const author = document.getElementById('author').value.trim() || 'غير محدد';
+
+  if (!postText) {
+    setStatus('أدخل نص المنشور أولًا حتى نتمكن من تحليله.');
+    document.getElementById('postText').focus();
+    return;
+  }
+
+  const btn = document.getElementById('analyzeBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span> جارٍ التحليل';
+  setStatus('يتم إرسال المنشور إلى محرك التحليل...');
+
+  try {
+    const response = await fetch('/api/analyze', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({
+        post_text: postText,
+        author: author,
+        postdna_prompt: POSTDNA_PROMPT,
+        blindspot_prompt: BLINDSPOT_PROMPT
+      })
+    });
+
+    if (!response.ok) {
+      throw new Error('محرك التحليل غير متاح. تحقق من إعداد API الخلفي.');
+    }
+
+    const data = validateResponse(await response.json());
+    renderResults(data, author, postText);
+    setStatus('اكتمل التحليل بنجاح.');
+  } catch (error) {
+    setStatus(error.message || 'تعذر إكمال التحليل. تحقق من اتصال الخادم.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'ابدأ التحليل ↗';
+  }
+}
+
+function renderResults(data, author, postText) {
+  const p = data.postdna;
+  const b = data.blindspot;
+
+  document.getElementById('resultAuthor').textContent = author;
+  document.getElementById('resultText').textContent = postText;
+
+  const resultImage = document.getElementById('resultImage');
+  if (uploadedImageData) {
+    resultImage.src = uploadedImageData;
+    resultImage.classList.remove('hidden');
+  } else {
+    resultImage.classList.add('hidden');
+  }
+
+  const cards = [
+    ['مؤشر العاطفة', `${p.emotion_index}/100`, 'مؤشر لغوي تقريبي لشحنة العاطفة في النص.'],
+    ['النبرة الغالبة', safeText(p.dominant_tone), 'الوصف الأقرب لنبرة المنشور.'],
+    ['نوع الحجة', safeText(p.argument_type), 'الأسلوب الاستدلالي المستخدم.'],
+    ['درجة المصادر', `${p.source_score}/10`, 'مدى ظهور مصادر أو أدلة داخل النص.'],
+    ['النية الأساسية', safeText(p.primary_intent), 'الهدف الظاهر من صياغة المنشور.'],
+    ['الخلاصة التحليلية', safeText(p.one_line_verdict), 'قراءة مركزة لبنية المنشور.']
+  ];
+
+  const metrics = document.getElementById('metrics');
+  metrics.innerHTML = '';
+  cards.forEach(([label, value, description]) => {
+    const card = document.createElement('div');
+    card.className = 'metric';
+    const small = document.createElement('small');
+    small.textContent = label;
+    const strong = document.createElement('strong');
+    strong.textContent = value;
+    const p = document.createElement('p');
+    p.textContent = description;
+    card.append(small, strong, p);
+    metrics.appendChild(card);
+  });
+
+  const list = document.getElementById('blindSpots');
+  list.innerHTML = '';
+  b.blind_spots.forEach(point => {
+    const li = document.createElement('li');
+    li.textContent = point;
+    list.appendChild(li);
+  });
+
+  document.getElementById('counterPerspective').textContent =
+    safeText(b.counter_perspective);
+  document.getElementById('replyDraft').textContent =
+    safeText(b.reply_draft);
+
+  document.getElementById('results').classList.remove('hidden');
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+}
+
+function exportResult() {
+  const area = document.getElementById('results');
+  if (area.classList.contains('hidden')) {
+    setStatus('نفّذ التحليل أولًا قبل التصدير.');
+    return;
+  }
+
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const width = 1100;
+  const padding = 55;
+  const text = document.getElementById('resultText').textContent;
+  const author = document.getElementById('resultAuthor').textContent;
+  const metricCards = [...document.querySelectorAll('#metrics .metric')];
+
+  ctx.font = 'bold 36px Arial';
+  const wrap = (str, maxWidth, font) => {
+    ctx.font = font;
+    const words = String(str).split(/\s+/);
+    const lines = [];
+    let line = '';
+    for (const word of words) {
+      const test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && line) {
+        lines.push(line);
+        line = word;
+      } else line = test;
+    }
+    if (line) lines.push(line);
+    return lines;
+  };
+
+  let y = 90;
+  const contentWidth = width - padding * 2;
+  const allText = [];
+
+  allText.push({title:'UNFOLDR', value:'POST INTELLIGENCE REPORT'});
+  allText.push({title:'المنشور الأصلي', value:author + '\n' + text});
+
+  metricCards.forEach(card => {
+    allText.push({
+      title:card.querySelector('small').textContent,
+      value:card.querySelector('strong').textContent
+    });
+  });
+
+  allText.push({
+    title:'النقاط غير الملحوظة',
+    value:[...document.querySelectorAll('#blindSpots li')].map(x=>'• '+x.textContent).join('\n')
+  });
+  allText.push({title:'وجهة نظر مضادة',value:document.getElementById('counterPerspective').textContent});
+  allText.push({title:'مسودة رد X',value:document.getElementById('replyDraft').textContent});
+
+  let totalHeight = 100;
+  allText.forEach(item => {
+    totalHeight += 45;
+    totalHeight += wrap(item.value, contentWidth - 35, '22px Arial').length * 34 + 35;
+  });
+  canvas.width = width;
+  canvas.height = totalHeight + 50;
+
+  ctx.fillStyle = '#080d17';
+  ctx.fillRect(0,0,width,canvas.height);
+  ctx.strokeStyle = '#244252';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(20,20,width-40,canvas.height-40);
+
+  allText.forEach((item,index) => {
+    ctx.fillStyle = '#68e4ed';
+    ctx.font = 'bold 25px Arial';
+    ctx.textAlign = 'right';
+    ctx.fillText(item.title, width-padding, y);
+    y += 38;
+    ctx.fillStyle = '#e8f1fa';
+    ctx.font = '22px Arial';
+    const lines = wrap(item.value, contentWidth - 35, '22px Arial');
+    lines.forEach(line => {
+      ctx.fillText(line, width-padding, y);
+      y += 34;
+    });
+    y += 28;
+    ctx.strokeStyle = '#243345';
+    ctx.beginPath();
+    ctx.moveTo(padding,y-10);
+    ctx.lineTo(width-padding,y-10);
+    ctx.stroke();
+  });
+
+  const link = document.createElement('a');
+  link.download = 'UNFOLDR-analysis.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
 </script>
 </body>
 </html>
