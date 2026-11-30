@@ -5,775 +5,292 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Unfoldr</title>
   <style>
-    :root {
-      --bg-dark: #050811;
-      --bg-card: #0c1222;
-      --bg-soft: #131c34;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent-teal: #18e2b2;
-      --accent-purple: #8b5cf6;
-      --border: rgba(148, 163, 184, 0.16);
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      min-height: 100vh;
-      background-color: var(--bg-dark);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.2), transparent 52%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 34px 34px, 34px 34px;
-      color: var(--text-main);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      padding: 14px 14px 86px;
+      background: #060913;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 14px 14px 80px;
     }
-
-    .wrap {
-      max-width: 490px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand-title { font-size: 1.15rem; font-weight: 800; }
-    .brand-sub { font-size: 0.75rem; color: var(--accent-teal); font-weight: 700; }
-
-    .top-actions { display: flex; gap: 8px; }
-
-    .btn-pill {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .progress-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    .bar {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
-    }
-
-    .bar.on {
-      background: linear-gradient(90deg, var(--accent-purple), var(--accent-teal));
-    }
-
-    .meta-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-    }
-
-    .panel {
-      display: none;
-      background: rgba(12, 18, 34, 0.95);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 15px;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .panel.active { display: flex; }
-
-    .hero { text-align: center; }
-    h1 { font-size: 1.4rem; font-weight: 800; line-height: 1.3; }
-    .sub-teal { color: var(--accent-teal); font-size: 1.08rem; font-weight: 800; margin-top: 4px; display: block; }
-
-    .step-heading { font-size: 0.96rem; font-weight: 800; }
-
-    .auth-btn {
-      width: 100%;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 0.94rem;
-      font-weight: 800;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .apple-btn { background: #ffffff; color: #090d16; }
-    .google-btn { background: var(--bg-soft); color: #ffffff; }
-
-    .upload-label {
-      display: block;
-      border: 1.5px dashed rgba(139, 92, 246, 0.5);
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
-      cursor: pointer;
-      background: rgba(8, 13, 26, 0.8);
-      font-size: 0.88rem;
-    }
-
-    input[type="file"] { display: none; }
-
-    .preview-img {
-      display: none;
-      margin-top: 10px;
-      max-height: 180px;
-      width: 100%;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    textarea, input[type="text"], input[type="password"], select {
-      width: 100%;
-      background: #080d1a;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.88rem;
-      font-family: inherit;
-    }
-
-    textarea { min-height: 82px; resize: vertical; }
-
-    .main-btn {
-      width: 100%;
-      background: linear-gradient(90deg, #6d28d9, #0d9488);
-      color: #ffffff;
-      border: none;
-      border-radius: 13px;
-      padding: 12px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .sec-btn {
-      width: 100%;
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .unfoldr-card {
+    .box { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .top { display: flex; justify-content: space-between; align-items: center; }
+    .pill { background: #151f38; color: #fff; border: 1px solid #334155; padding: 7px 14px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .bar { height: 5px; background: #1e293b; border-radius: 99px; }
+    .bar.on { background: #18e2b2; }
+    .meta { display: flex; justify-content: space-between; font-size: 13px; color: #94a3b8; }
+    .step-panel { display: none; background: #0c1324; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; flex-direction: column; gap: 12px; }
+    .step-panel.active { display: flex; }
+    .btn { width: 100%; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 800; border: none; cursor: pointer; }
+    .btn-light { background: #fff; color: #090d16; }
+    .btn-dark { background: #151f38; color: #fff; border: 1px solid #334155; }
+    .btn-grad { background: linear-gradient(90deg, #7c3aed, #0d9488); color: #fff; }
+    input, textarea { width: 100%; background: #070b16; color: #fff; border: 1px solid #334155; border-radius: 10px; padding: 10px; font-size: 14px; font-family: inherit; }
+    textarea { min-height: 80px; }
+    .card {
       position: relative;
       overflow: hidden;
-      background-color: #070b16;
+      background-color: #070c18;
       background-size: cover;
       background-position: center;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      border-radius: 20px;
+      border: 1px solid #334155;
+      border-radius: 16px;
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-
-    .unfoldr-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(6, 10, 20, 0.78) 0%, rgba(6, 10, 20, 0.88) 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .card-content-wrap {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .card-header-brand {
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.7px;
-      color: #e2e8f0;
-    }
-
-    .top-post-banner {
-      background: rgba(13, 20, 38, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .post-author-line {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--accent-teal);
-    }
-
-    .post-body-line {
-      font-size: 0.82rem;
-      line-height: 1.5;
-      color: #f8fafc;
-    }
-
-    .dna-card-box {
-      background: rgba(11, 17, 34, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 15px;
-      padding: 12px;
-    }
-
-    .dna-title {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .dna-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
       gap: 10px;
-      align-items: center;
     }
-
-    .dna-metrics {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    .dna-metrics strong { color: #ffffff; }
-
-    .chart-box {
-      display: grid;
-      place-items: center;
-      background: rgba(7, 11, 22, 0.9);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 12px;
-      padding: 8px;
-    }
-
-    .plain-reply-slot {
-      background: #090e1c;
-      border: 1px solid rgba(24, 226, 178, 0.35);
-      border-radius: 14px;
-      padding: 13px 14px;
-      font-size: 0.9rem;
-      line-height: 1.6;
-      color: #f8fafc;
-      cursor: pointer;
-      user-select: all;
-    }
-
-    .fixed-back-bar {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(6, 10, 20, 0.95);
-      border-top: 1px solid var(--border);
-      padding: 10px 14px;
-      z-index: 50;
-    }
-
-    .fixed-back-inner {
-      max-width: 490px;
-      margin: 0 auto;
-    }
-
-    .fixed-back-btn {
-      width: 100%;
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .ai-box {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      border-top: 1px dashed var(--border);
-      padding-top: 10px;
-    }
-    .ai-box.open { display: flex; }
-
-    .notice {
-      background: rgba(24, 226, 178, 0.14);
-      border: 1px solid rgba(24, 226, 178, 0.45);
-      color: var(--text-main);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
-      text-align: center;
-      display: none;
-    }
-    .notice.show { display: block; }
+    .card-inner { position: relative; z-index: 2; display: flex; flex-direction: column; gap: 10px; }
+    .card-overlay { position: absolute; inset: 0; background: rgba(6, 10, 20, 0.82); z-index: 1; }
+    .banner { background: rgba(15, 23, 42, 0.9); border: 1px solid #334155; border-radius: 12px; padding: 10px; }
+    .author { color: #18e2b2; font-weight: 800; font-size: 14px; }
+    .ptext { color: #fff; font-size: 13px; margin-top: 4px; }
+    .dna { background: rgba(15, 23, 42, 0.92); border: 1px solid #334155; border-radius: 12px; padding: 12px; }
+    .dna-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .reply-box { background: #080d1a; border: 1px solid #18e2b2; border-radius: 12px; padding: 12px; font-size: 14px; line-height: 1.6; cursor: pointer; }
+    .back-fixed { position: fixed; left: 0; right: 0; bottom: 0; background: #060913; border-top: 1px solid #1e293b; padding: 10px 14px; z-index: 99; }
+    .back-wrap { max-width: 480px; margin: 0 auto; }
+    .msg { text-align: center; font-size: 13px; color: #18e2b2; min-height: 18px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="topbar">
+  <div class="box">
+    <div class="top">
       <div>
-        <div class="brand-title">Unfoldr</div>
-        <div class="brand-sub" data-i18n="sub">الذكاء التحليلي للمحتوى</div>
+        <div style="font-size:19px;font-weight:800;">Unfoldr</div>
+        <div id="t_sub" style="font-size:12px;color:#18e2b2;">الذكاء التحليلي للمحتوى</div>
       </div>
-      <div class="top-actions">
-        <button type="button" class="btn-pill" data-action="ai">AI</button>
-        <button type="button" class="btn-pill" data-action="lang" data-i18n="langBtn">English</button>
-      </div>
+      <button type="button" class="pill" id="btnLang">English</button>
     </div>
 
-    <div class="progress-grid">
-      <div class="bar on" id="b1"></div>
-      <div class="bar" id="b2"></div>
-      <div class="bar" id="b3"></div>
+    <div class="bars">
+      <div class="bar on" id="bar1"></div>
+      <div class="bar" id="bar2"></div>
+      <div class="bar" id="bar3"></div>
     </div>
 
-    <div class="meta-row">
-      <span id="stepText">المرحلة 1 من 3</span>
-      <span id="authText" data-i18n="guest">غير مسجل</span>
+    <div class="meta">
+      <span id="t_step">المرحلة 1 من 3</span>
+      <span id="t_user">غير مسجل</span>
     </div>
 
-    <div class="notice" id="noticeBox"></div>
+    <div class="msg" id="msgBox"></div>
 
-    <div class="panel active" id="p1">
-      <div class="hero">
-        <h1 data-i18n="h1">اكتشف ما وراء الضجيج في ثوانٍ</h1>
-        <span class="sub-teal" data-i18n="h2">بصمة المنشور والرسم التحليلي</span>
-      </div>
-
-      <div class="step-heading" data-i18n="s1">1. تسجيل دخول سريع</div>
-
-      <button type="button" class="auth-btn apple-btn" data-action="login" data-provider="App Store">
-        <span data-i18n="apple">دخول عبر App Store</span>
-      </button>
-
-      <button type="button" class="auth-btn google-btn" data-action="login" data-provider="Google Play">
-        <span data-i18n="google">دخول عبر Google Play</span>
-      </button>
-
-      <div class="ai-box" id="aiBox">
-        <select id="aiMode">
-          <option value="mvp">MVP Smart Engine</option>
-          <option value="openai">OpenAI API</option>
-        </select>
-        <input type="password" id="aiKey" placeholder="sk-..." />
-      </div>
+    <div class="step-panel active" id="s1">
+      <h2 id="t_h1" style="text-align:center;font-size:20px;">اكتشف ما وراء الضجيج</h2>
+      <button type="button" class="btn btn-light" id="btnApple">App Store</button>
+      <button type="button" class="btn btn-dark" id="btnGoogle">Google Play</button>
     </div>
 
-    <div class="panel" id="p2">
-      <div class="step-heading" data-i18n="s2">2. رفع صورة المنشور والتحليل</div>
-
-      <input type="text" id="authorInput" placeholder="اسم صاحب المنشور أو الحساب (اختياري)..." />
-
-      <label class="upload-label" for="imgInput">
-        <span data-i18n="upload">اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)</span>
-        <input type="file" id="imgInput" accept="image/*" />
-        <img id="imgPrev" class="preview-img" alt="Preview" />
-      </label>
-
-      <textarea id="postInput" placeholder="اكتب أو الصق نص المنشور هنا..."></textarea>
-
-      <button type="button" class="main-btn" data-action="analyze" data-i18n="analyze">تحليل المنشور وإخراج البطاقة</button>
+    <div class="step-panel" id="s2">
+      <input type="text" id="inAuthor" placeholder="اسم الحساب أو المنشور (اختياري)" />
+      <input type="file" id="inFile" accept="image/*" />
+      <textarea id="inPost" placeholder="اكتب نص المنشور هنا..."></textarea>
+      <button type="button" class="btn btn-grad" id="btnAnalyze">تحليل المنشور</button>
     </div>
 
-    <div class="panel" id="p3">
-      <div class="step-heading" data-i18n="s3">3. البطاقة الذكية</div>
-
-      <div class="unfoldr-card" id="smartCardEl">
-        <div class="card-content-wrap">
-          <div class="card-header-brand">UNFOLDR</div>
-
-          <div class="top-post-banner">
-            <div class="post-author-line" id="cardAuthorName">@post</div>
-            <div class="post-body-line" id="cardPostBody">-</div>
+    <div class="step-panel" id="s3">
+      <div class="card" id="cardBox">
+        <div class="card-overlay"></div>
+        <div class="card-inner">
+          <div style="text-align:center;font-weight:800;font-size:13px;">UNFOLDR</div>
+          <div class="banner">
+            <div class="author" id="outAuthor">@post</div>
+            <div class="ptext" id="outPost">-</div>
           </div>
-
-          <div class="dna-card-box">
-            <div class="dna-title" data-i18n="dnaTitle">بصمة المنشور</div>
-            <div class="dna-grid">
-              <div class="dna-metrics">
-                <div><strong data-i18n="emo">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
-                <div><strong data-i18n="arg">نوع الحجة:</strong> <span id="rArg">-</span></div>
-                <div><strong data-i18n="src">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
+          <div class="dna">
+            <div id="t_dna" style="font-weight:800;margin-bottom:8px;">بصمة المنشور</div>
+            <div class="dna-row">
+              <div style="font-size:13px;line-height:1.8;">
+                <div><span id="t_emo">الانفعال:</span> <strong id="outEmo">0%</strong></div>
+                <div><span id="t_arg">الحجة:</span> <strong id="outArg">-</strong></div>
+                <div><span id="t_src">المصدر:</span> <strong id="outSrc">0/10</strong></div>
               </div>
-              <div class="chart-box">
-                <svg width="92" height="92" viewBox="0 0 100 100">
-                  <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5"/>
-                  <polygon points="50,26 70,38 70,62 50,74 30,62 30,38" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
-                  <polygon id="radarPoly" points="50,22 76,36 68,68 50,78 26,64 32,35" fill="rgba(24,226,178,0.35)" stroke="#18e2b2" stroke-width="2"/>
-                </svg>
-              </div>
+              <svg width="84" height="84" viewBox="0 0 100 100">
+                <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="#475569" stroke-width="2" />
+                <polygon id="polyChart" points="50,20 75,35 70,68 50,80 28,65 30,36" fill="rgba(24,226,178,0.35)" stroke="#18e2b2" stroke-width="2" />
+              </svg>
             </div>
           </div>
         </div>
       </div>
 
-      <button type="button" class="sec-btn" data-action="save" data-i18n="save">حفظ البطاقة في المعرض</button>
-
-      <div class="plain-reply-slot" id="rReply" data-action="copy">-</div>
-
-      <button type="button" class="sec-btn" data-action="reset" data-i18n="newPost">تحليل منشور جديد</button>
+      <button type="button" class="btn btn-dark" id="btnSave">حفظ البطاقة في المعرض</button>
+      <div class="reply-box" id="outReply">-</div>
+      <button type="button" class="btn btn-dark" id="btnNew">منشور جديد</button>
     </div>
   </div>
 
-  <div class="fixed-back-bar">
-    <div class="fixed-back-inner">
-      <button type="button" class="fixed-back-btn" data-action="back" data-i18n="back">رجوع</button>
+  <div class="back-fixed">
+    <div class="back-wrap">
+      <button type="button" class="btn btn-dark" id="btnBack">رجوع</button>
     </div>
   </div>
 
   <script>
-    (function () {
-      var texts = {
-        ar: {
-          dir: "rtl", lang: "ar", langBtn: "English",
-          sub: "الذكاء التحليلي للمحتوى",
-          h1: "اكتشف ما وراء الضجيج في ثوانٍ",
-          h2: "بصمة المنشور والرسم التحليلي",
-          s1: "1. تسجيل دخول سريع",
-          apple: "دخول عبر App Store",
-          google: "دخول عبر Google Play",
-          s2: "2. رفع صورة المنشور والتحليل",
-          upload: "اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)",
-          analyze: "تحليل المنشور وإخراج البطاقة",
-          s3: "3. البطاقة الذكية",
-          dnaTitle: "بصمة المنشور",
-          emo: "مؤشر العاطفة:",
-          arg: "نوع الحجة:",
-          src: "مقياس المصدرية:",
-          save: "حفظ البطاقة في المعرض",
-          newPost: "تحليل منشور جديد",
-          back: "رجوع",
-          guest: "غير مسجل",
-          toastLang: "تم التبديل إلى العربية"
-        },
-        en: {
-          dir: "ltr", lang: "en", langBtn: "العربية",
-          sub: "Analytical Content Intelligence",
-          h1: "Uncover What Lies Beneath the Noise",
-          h2: "Post DNA & Visual Chart",
-          s1: "1. Quick Sign-In",
-          apple: "Continue with App Store",
-          google: "Continue with Google Play",
-          s2: "2. Upload Post Image & Analyze",
-          upload: "Tap to upload post image (becomes card background)",
-          analyze: "Analyze Post & Generate Card",
-          s3: "3. Smart Card",
-          dnaTitle: "Post DNA",
-          emo: "Emotion Index:",
-          arg: "Argument Type:",
-          src: "Source Score:",
-          save: "Save Card to Gallery",
-          newPost: "Analyze New Post",
-          back: "Back",
-          guest: "Guest",
-          toastLang: "Switched to English"
-        }
+    var curLang = "ar";
+    var curStep = 1;
+    var imgData = "";
+    var imgEl = null;
+    var authorVal = "@post";
+    var postVal = "";
+    var resultObj = null;
+
+    function say(m) {
+      var b = document.getElementById("msgBox");
+      b.textContent = m;
+      setTimeout(function () { b.textContent = ""; }, 2000);
+    }
+
+    function go(n, push) {
+      curStep = n;
+      document.getElementById("s1").className = "step-panel" + (n === 1 ? " active" : "");
+      document.getElementById("s2").className = "step-panel" + (n === 2 ? " active" : "");
+      document.getElementById("s3").className = "step-panel" + (n === 3 ? " active" : "");
+      document.getElementById("bar1").className = "bar" + (n >= 1 ? " on" : "");
+      document.getElementById("bar2").className = "bar" + (n >= 2 ? " on" : "");
+      document.getElementById("bar3").className = "bar" + (n >= 3 ? " on" : "");
+      document.getElementById("t_step").textContent = curLang === "ar" ? ("المرحلة " + n + " من 3") : ("Step " + n + " of 3");
+      if (push !== false) {
+        try { history.pushState({ n: n }, "", "#s" + n); } catch (e) {}
+      }
+    }
+
+    document.getElementById("btnLang").onclick = function () {
+      curLang = curLang === "ar" ? "en" : "ar";
+      var ar = curLang === "ar";
+      document.documentElement.dir = ar ? "rtl" : "ltr";
+      document.documentElement.lang = ar ? "ar" : "en";
+      this.textContent = ar ? "English" : "العربية";
+      document.getElementById("t_sub").textContent = ar ? "الذكاء التحليلي للمحتوى" : "Analytical Content Intelligence";
+      document.getElementById("t_h1").textContent = ar ? "اكتشف ما وراء الضجيج" : "Uncover What Lies Beneath";
+      document.getElementById("btnBack").textContent = ar ? "رجوع" : "Back";
+      document.getElementById("btnAnalyze").textContent = ar ? "تحليل المنشور" : "Analyze Post";
+      document.getElementById("btnSave").textContent = ar ? "حفظ البطاقة في المعرض" : "Save Card to Gallery";
+      document.getElementById("btnNew").textContent = ar ? "منشور جديد" : "New Post";
+      document.getElementById("t_dna").textContent = ar ? "بصمة المنشور" : "Post DNA";
+      document.getElementById("t_emo").textContent = ar ? "الانفعال:" : "Emotion:";
+      document.getElementById("t_arg").textContent = ar ? "الحجة:" : "Argument:";
+      document.getElementById("t_src").textContent = ar ? "المصدر:" : "Source:";
+      go(curStep, false);
+      say(ar ? "العربية" : "English");
+    };
+
+    document.getElementById("btnApple").onclick = function () {
+      document.getElementById("t_user").textContent = "App Store";
+      go(2);
+    };
+
+    document.getElementById("btnGoogle").onclick = function () {
+      document.getElementById("t_user").textContent = "Google Play";
+      go(2);
+    };
+
+    document.getElementById("btnBack").onclick = function () {
+      if (curStep > 1) go(curStep - 1, false);
+      else say(curLang === "ar" ? "أنت في البداية" : "At start");
+    };
+
+    window.onpopstate = function (ev) {
+      if (ev.state && ev.state.n) go(ev.state.n, false);
+      else if (curStep > 1) go(curStep - 1, false);
+    };
+
+    document.getElementById("inFile").onchange = function (ev) {
+      var f = ev.target.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        imgData = rd.result;
+        var im = new Image();
+        im.onload = function () { imgEl = im; };
+        im.src = imgData;
       };
+      rd.readAsDataURL(f);
+    };
 
-      var state = {
-        lang: "ar",
-        step: 1,
-        loggedIn: false,
-        userLabel: "",
-        imgUrl: "",
-        imgName: "",
-        imgObj: null,
-        author: "@post",
-        body: "",
-        dna: null,
-        reply: ""
-      };
-
-      function el(id) { return document.getElementById(id); }
-
-      function toast(msg) {
-        var n = el("noticeBox");
-        if (!n) return;
-        n.textContent = msg;
-        n.classList.add("show");
-        setTimeout(function () { n.classList.remove("show"); }, 2000);
+    document.getElementById("btnAnalyze").onclick = function () {
+      var txt = document.getElementById("inPost").value.trim();
+      if (!txt && !imgData) {
+        say(curLang === "ar" ? "اكتب نصاً أو ارفع صورة" : "Enter text or upload image");
+        return;
       }
+      authorVal = document.getElementById("inAuthor").value.trim() || "@post";
+      postVal = txt || "منشور مصوّر";
+      var emo = Math.min(90, Math.max(25, (postVal.length * 4 + 30) % 65 + 22));
+      var src = /[0-9٪%]/.test(postVal) ? 5 : 2;
+      var arg = /[0-9٪%]/.test(postVal) ? "أرقام بلا سياق" : "طرح انفعالي غير موثق";
+      var rep = "الزاوية واضحة، لكن قراءتها بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم.";
 
-      function syncStepLabel() {
-        var st = el("stepText");
-        if (!st) return;
-        st.textContent = state.lang === "ar"
-          ? ("المرحلة " + state.step + " من 3")
-          : ("Step " + state.step + " of 3");
+      resultObj = { emo: emo, src: src, arg: arg, rep: rep };
+      document.getElementById("cardBox").style.backgroundImage = imgData ? ("url('" + imgData + "')") : "none";
+      document.getElementById("outAuthor").textContent = authorVal;
+      document.getElementById("outPost").textContent = postVal;
+      document.getElementById("outEmo").textContent = emo + "%";
+      document.getElementById("outArg").textContent = arg;
+      document.getElementById("outSrc").textContent = src + "/10";
+      document.getElementById("outReply").textContent = rep;
+      go(3);
+    };
+
+    document.getElementById("btnSave").onclick = function () {
+      var d = resultObj || { emo: 45, src: 3, arg: "تحليل", rep: "" };
+      var c = document.createElement("canvas");
+      c.width = 900;
+      c.height = 900;
+      var ctx = c.getContext("2d");
+      ctx.fillStyle = "#060913";
+      ctx.fillRect(0, 0, 900, 900);
+      if (imgEl) {
+        ctx.save();
+        ctx.globalAlpha = 0.22;
+        ctx.drawImage(imgEl, 0, 0, 900, 900);
+        ctx.restore();
       }
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 28px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("UNFOLDR", 450, 70);
 
-      function syncLang() {
-        var dict = texts[state.lang] || texts.ar;
-        document.documentElement.dir = dict.dir;
-        document.documentElement.lang = dict.lang;
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#18e2b2";
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText(authorVal, 830, 140);
 
-        var nodes = document.querySelectorAll("[data-i18n]");
-        for (var i = 0; i < nodes.length; i++) {
-          var key = nodes[i].getAttribute("data-i18n");
-          if (key === "guest" && state.loggedIn && state.userLabel) {
-            nodes[i].textContent = state.userLabel;
-          } else if (dict[key]) {
-            nodes[i].textContent = dict[key];
-          }
-        }
-        syncStepLabel();
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "24px sans-serif";
+      ctx.fillText(postVal.slice(0, 90), 830, 185);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "26px sans-serif";
+      ctx.fillText("بصمة المنشور", 830, 290);
+      ctx.fillText("الانفعال: " + d.emo + "%", 830, 350);
+      ctx.fillText("الحجة: " + d.arg, 830, 405);
+      ctx.fillText("المصدر: " + d.src + "/10", 830, 460);
+
+      var a = document.createElement("a");
+      a.download = "unfoldr.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      say(curLang === "ar" ? "تم الحفظ" : "Saved");
+    };
+
+    document.getElementById("outReply").onclick = function () {
+      var t = this.textContent;
+      if (!t || t === "-") return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(t).catch(function () {});
       }
+      say(curLang === "ar" ? "تم النسخ" : "Copied");
+    };
 
-      function goToStep(num, push) {
-        if (push === undefined) push = true;
-        state.step = Math.min(3, Math.max(1, num));
-        for (var i = 1; i <= 3; i++) {
-          var panel = el("p" + i);
-          var bar = el("b" + i);
-          if (panel) panel.classList.toggle("active", i === state.step);
-          if (bar) bar.classList.toggle("on", i <= state.step);
-        }
-        syncStepLabel();
-        if (push) {
-          try { history.pushState({ step: state.step }, "", "#step-" + state.step); } catch (e) {}
-        }
-      }
-
-      function buildDna(txt) {
-        var clean = (txt || "").trim() || (state.imgName || "منشور");
-        var hasNum = /[0-9٪%]/.test(clean);
-        var emo = Math.min(92, Math.max(25, (clean.length * 5 + 24) % 68 + 20));
-        var src = hasNum ? 5 : 2;
-        return {
-          emotion_index: emo,
-          argument_type: hasNum ? "بيانات بلا سياق" : "استنتاج انفعالي غير موثق",
-          source_score: src,
-          reply: "الطرح لافت، لكن قراءته بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
-        };
-      }
-
-      function updateRadar(emo) {
-        var poly = el("radarPoly");
-        if (!poly) return;
-        var sc = Math.min(1, Math.max(0.25, (Number(emo) || 40) / 100));
-        var pts = [
-          "50," + Math.round(50 - 38 * sc),
-          Math.round(50 + 32 * sc) + "," + Math.round(50 - 18 * sc),
-          Math.round(50 + 28 * sc) + "," + Math.round(50 + 24 * sc),
-          "50," + Math.round(50 + 36 * sc),
-          Math.round(50 - 28 * sc) + "," + Math.round(50 + 24 * sc),
-          Math.round(50 - 32 * sc) + "," + Math.round(50 - 18 * sc)
-        ];
-        poly.setAttribute("points", pts.join(" "));
-      }
-
-      async function runAnalyze() {
-        var postInput = el("postInput");
-        var authorInput = el("authorInput");
-        var raw = postInput ? postInput.value.trim() : "";
-        if (!raw && !state.imgUrl) {
-          toast(state.lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter text");
-          return;
-        }
-
-        state.author = (authorInput && authorInput.value.trim()) ? authorInput.value.trim() : "@post";
-        state.body = raw || (state.imgName || "صورة منشور");
-
-        var modeEl = el("aiMode");
-        var keyEl = el("aiKey");
-        var mode = modeEl ? modeEl.value : "mvp";
-        var apiKey = keyEl ? keyEl.value.trim() : "";
-        var res = buildDna(state.body);
-
-        if (mode === "openai" && apiKey) {
-          try {
-            var r = await fetch("https://api.openai.com/v1/chat/completions", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                "Authorization": "Bearer " + apiKey
-              },
-              body: JSON.stringify({
-                model: "gpt-4o-mini",
-                temperature: 0.4,
-                response_format: { type: "json_object" },
-                messages: [{
-                  role: "user",
-                  content: 'Analyze this post and return JSON {"emotion_index":0,"argument_type":"","source_score":0,"reply":""} in Arabic: ' + state.body
-                }]
-              })
-            });
-            var j = await r.json();
-            var parsed = JSON.parse(j.choices[0].message.content);
-            res = {
-              emotion_index: parsed.emotion_index || res.emotion_index,
-              argument_type: parsed.argument_type || res.argument_type,
-              source_score: parsed.source_score || res.source_score,
-              reply: parsed.reply || res.reply
-            };
-          } catch (err) {}
-        }
-
-        state.dna = res;
-        state.reply = res.reply;
-
-        var card = el("smartCardEl");
-        if (card) card.style.backgroundImage = state.imgUrl ? ('url("' + state.imgUrl + '")') : "none";
-        if (el("cardAuthorName")) el("cardAuthorName").textContent = state.author;
-        if (el("cardPostBody")) el("cardPostBody").textContent = state.body;
-        if (el("rEmotion")) el("rEmotion").textContent = res.emotion_index + "%";
-        if (el("rArg")) el("rArg").textContent = res.argument_type;
-        if (el("rSource")) el("rSource").textContent = res.source_score + "/10";
-        if (el("rReply")) el("rReply").textContent = state.reply;
-
-        updateRadar(res.emotion_index);
-        goToStep(3);
-      }
-
-      function drawLines(ctx, text, x, y, maxW, lh) {
-        var words = String(text || "").split(/\s+/);
-        var line = "";
-        var cy = y;
-        for (var i = 0; i < words.length; i++) {
-          var test = line ? line + " " + words[i] : words[i];
-          if (ctx.measureText(test).width > maxW && line) {
-            ctx.fillText(line, x, cy);
-            line = words[i];
-            cy += lh;
-          } else {
-            line = test;
-          }
-        }
-        if (line) {
-          ctx.fillText(line, x, cy);
-          cy += lh;
-        }
-        return cy;
-      }
-
-      function saveCard() {
-        var d = state.dna || buildDna(state.body || "Unfoldr");
-        var c = document.createElement("canvas");
-        c.width = 1080;
-        c.height = 1080;
-        var ctx = c.getContext("2d");
-
-        ctx.fillStyle = "#060913";
-        ctx.fillRect(0, 0, 1080, 1080);
-
-        if (state.imgObj) {
-          ctx.save();
-          ctx.globalAlpha = 0.22;
-          ctx.drawImage(state.imgObj, 0, 0, 1080, 1080);
-          ctx.restore();
-        }
-
-        ctx.fillStyle = "rgba(6, 10, 20, 0.72)";
-        ctx.fillRect(0, 0, 1080, 1080);
-
-        ctx.strokeStyle = "rgba(139, 92, 246, 0.55)";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(36, 36, 1008, 1008);
-
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "bold 32px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("UNFOLDR", 540, 96);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "rgba(13, 20, 38, 0.92)";
-        ctx.fillRect(72, 130, 936, 220);
-
-        ctx.fillStyle = "#18e2b2";
-        ctx.font = "bold 28px sans-serif";
-        ctx.fillText(state.author || "@post", 972, 178);
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "27px sans-serif";
-        drawLines(ctx, state.body || "-", 972, 226, 870, 40);
-
-        ctx.fillStyle = "rgba(11, 17, 34, 0.94)";
-        ctx.fillRect(72, 385, 936, 610);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 34px sans-serif";
-        ctx.fillText("بصمة المنشور", 972, 442);
-
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "30px sans-serif";
-        ctx.fillText("مؤشر العاطفة: " + d.emotion_index + "%", 972, 520);
-        ctx.fillText("نوع الحجة: " + d.argument_type, 972, 585);
-        ctx.fillText("مقياس المصدرية: " + d.source_score + "/10", 972, 650);
-
-        var cx = 540, cy = 825, r = 135;
-        var sc = Math.min(1, Math.max(0.25, (Number(d.emotion_index) || 40) / 100));
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (var k = 0; k < 6; k++) {
-          var ang = (Math.PI / 3) * k - Math.PI / 2;
-          var px = cx + r * Math.cos(ang);
-          var py = cy + r * Math.sin(ang);
-          if (k === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-
-        ctx.fillStyle = "rgba(24, 226, 178, 0.35)";
-        ctx.strokeStyle = "#18e2b2";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        for (var m = 0; m < 6; m++) {
-          var ang2 = (Math.PI / 3) * m - Math.PI / 2;
-          var rad = r * (0.35 + 0.65 * sc) * (m % 2 === 0 ? 1 : 0.78);
-          var vx = cx + rad * Math.cos(ang2);
-          var vy = cy + rad * Math.sin(ang2);
-          if (m === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        var a = document.createElement("a");
-        a.download = "unfoldr-card.png";
-        a.href = c.toDataURL("image/png");
-        a.click();
-        toast(state.lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
-      }
-
-      async function copyText() {
-        var txt = state.reply || (el("rReply") ? el("rReply").textContent : "");
-        if (!txt || txt === "-") return;
-        try {
-          await navigator.
+    document.getElementById("btnNew").onclick = function () {
+      document.getElementById("inPost").value = "";
+      document.getElementById("inAuthor").value = "";
+      imgData = "";
+      imgEl = null;
+      go(2);
+    };
+  </script>
+</body>
+</html>
