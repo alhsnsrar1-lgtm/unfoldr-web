@@ -28,7 +28,7 @@
       background-size: 100% 100%, 34px 34px, 34px 34px;
       color: var(--text-main);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      padding: 14px 14px 84px;
+      padding: 14px 14px 86px;
     }
 
     .wrap {
@@ -56,8 +56,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 7px 13px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -179,7 +179,6 @@
       cursor: pointer;
     }
 
-    /* البطاقة الذكية المضغوطة: التحليل أولاً ثم المنشور بارز تحته مع لمسة خلفية خفيفة */
     .unfoldr-card {
       position: relative;
       overflow: hidden;
@@ -268,7 +267,6 @@
 
     .critique-text strong { color: #ffffff; }
 
-    /* المنشور بارز تحت التحليل */
     .featured-post-box {
       background: rgba(17, 26, 48, 0.96);
       border: 1px solid rgba(24, 226, 178, 0.35);
@@ -304,7 +302,6 @@
       font-weight: 600;
     }
 
-    /* خانة الرد أسفل البطاقة بدون زر أو كلمة "الرد الذكي" */
     .plain-reply-slot {
       background: #090e1c;
       border: 1px solid rgba(24, 226, 178, 0.35);
@@ -317,7 +314,6 @@
       user-select: all;
     }
 
-    /* شريط رجوع ثابت بالأسفل */
     .fixed-back-bar {
       position: fixed;
       bottom: 0;
@@ -376,8 +372,8 @@
         <div class="brand-sub" id="l_sub">الذكاء التحليلي للمحتوى</div>
       </div>
       <div class="top-actions">
-        <button type="button" class="btn-pill" onclick="toggleAiBox()">⚙️ AI</button>
-        <button type="button" class="btn-pill" id="langToggleBtn" onclick="toggleLang()">🌐 English</button>
+        <button type="button" class="btn-pill" id="aiToggleBtn" onclick="toggleAiBox()">AI</button>
+        <button type="button" class="btn-pill" id="langToggleBtn" onclick="toggleLang()">English</button>
       </div>
     </div>
 
@@ -395,7 +391,6 @@
 
     <div class="notice" id="noticeBox"></div>
 
-    <!-- المرحلة 1: تسجيل الدخول -->
     <div class="panel active" id="p1">
       <div class="hero">
         <h1 id="l_h1">اكتشف ما وراء الضجيج في ثوانٍ</h1>
@@ -404,26 +399,23 @@
 
       <div class="step-heading" id="l_s1">1. تسجيل دخول سريع</div>
 
-      <button type="button" class="auth-btn apple-btn" onclick="quickLogin('App Store')">
-        <span></span>
+      <button type="button" class="auth-btn apple-btn" id="appleLoginBtn" onclick="quickLogin('App Store')">
         <span id="l_apple">دخول عبر App Store</span>
       </button>
 
-      <button type="button" class="auth-btn google-btn" onclick="quickLogin('Google Play')">
-        <span>▶</span>
+      <button type="button" class="auth-btn google-btn" id="googleLoginBtn" onclick="quickLogin('Google Play')">
         <span id="l_google">دخول عبر Google Play</span>
       </button>
 
       <div class="ai-box" id="aiBox">
         <select id="aiMode">
-          <option value="mvp">MVP Smart Engine (فوري بدون مفتاح)</option>
+          <option value="mvp">MVP Smart Engine</option>
           <option value="openai">OpenAI API</option>
         </select>
-        <input type="password" id="aiKey" placeholder="sk-... (اختياري)" />
+        <input type="password" id="aiKey" placeholder="sk-..." />
       </div>
     </div>
 
-    <!-- المرحلة 2: رفع الصورة والتحليل -->
     <div class="panel" id="p2">
       <div class="step-heading" id="l_s2">2. رفع صورة المنشور والتحليل</div>
 
@@ -438,7 +430,6 @@
       <button type="button" class="main-btn" id="l_analyze" onclick="runAnalysis()">تحليل المنشور وإخراج البطاقة</button>
     </div>
 
-    <!-- المرحلة 3: البطاقة الذكية المضغوطة -->
     <div class="panel" id="p3">
       <div class="step-heading" id="l_s3">3. البطاقة الذكية</div>
 
@@ -453,7 +444,7 @@
             <div class="dna-grid">
               <div class="dna-lines">
                 <div><strong id="l_emoLbl">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
-                <div><strong id="l_argLbl">نوع الحجة:</strong> <span id="rArg">—</span></div>
+                <div><strong id="l_argLbl">نوع الحجة:</strong> <span id="rArg">-</span></div>
                 <div><strong id="l_srcLbl">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
               </div>
               <div class="radar-box">
@@ -469,35 +460,32 @@
           <div class="card-block">
             <div class="block-head" id="l_critHead">الخلاصة النقدية</div>
             <div class="critique-text">
-              <div><strong id="l_blindLbl">الزاوية العمياء:</strong> <span id="rBlindText">—</span></div>
-              <div style="margin-top:4px;"><strong id="l_cntLbl">الحجة المقابلة:</strong> <span id="rCounter">—</span></div>
+              <div><strong id="l_blindLbl">الزاوية العمياء:</strong> <span id="rBlindText">-</span></div>
+              <div style="margin-top:4px;"><strong id="l_cntLbl">الحجة المقابلة:</strong> <span id="rCounter">-</span></div>
             </div>
           </div>
 
-          <!-- المنشور بارز أسفل التحليل -->
           <div class="featured-post-box">
             <div class="featured-post-label" id="l_postBadge">المنشور المرفق</div>
             <img id="featuredPostImg" class="featured-post-img" alt="Attached post" />
-            <div class="featured-post-text" id="featuredPostText">—</div>
+            <div class="featured-post-text" id="featuredPostText">-</div>
           </div>
         </div>
       </div>
 
-      <button type="button" class="sec-btn" id="l_save" onclick="saveCard()">💾 حفظ البطاقة في المعرض</button>
-      <button type="button" class="main-btn" id="l_next4" onclick="goStep(4)">متابعة ←</button>
+      <button type="button" class="sec-btn" id="l_save" onclick="saveCard()">حفظ البطاقة في المعرض</button>
+      <button type="button" class="main-btn" id="l_next4" onclick="goStep(4)">متابعة</button>
     </div>
 
-    <!-- المرحلة 4: خانة الرد أسفل البطاقة بدون زر أو كلمة "الرد الذكي" -->
     <div class="panel" id="p4">
-      <div class="plain-reply-slot" id="rReply" onclick="copyReply()" title="Copy">—</div>
+      <div class="plain-reply-slot" id="rReply" onclick="copyReply()" title="Copy">-</div>
       <button type="button" class="sec-btn" id="l_new" onclick="resetPost()">تحليل منشور جديد</button>
     </div>
   </div>
 
-  <!-- زر رجوع ثابت بالأسفل -->
   <div class="fixed-back-bar">
     <div class="fixed-back-inner">
-      <button type="button" class="fixed-back-btn" id="fixedBackBtn" onclick="goBack()">← رجوع</button>
+      <button type="button" class="fixed-back-btn" id="fixedBackBtn" onclick="goBack()">رجوع</button>
     </div>
   </div>
 
@@ -556,7 +544,7 @@ Return ONLY valid JSON matching this exact schema:
 
     const LANG = {
       ar: {
-        dir: "rtl", lang: "ar", toggle: "🌐 English",
+        dir: "rtl", lang: "ar", toggle: "English",
         sub: "الذكاء التحليلي للمحتوى",
         h1: "اكتشف ما وراء الضجيج في ثوانٍ",
         h2: "بصمة المنشور والزاوية العمياء",
@@ -575,15 +563,15 @@ Return ONLY valid JSON matching this exact schema:
         blindLbl: "الزاوية العمياء:",
         cntLbl: "الحجة المقابلة:",
         postBadge: "المنشور المرفق",
-        save: "💾 حفظ البطاقة في المعرض",
-        next4: "متابعة ←",
+        save: "حفظ البطاقة في المعرض",
+        next4: "متابعة",
         newPost: "تحليل منشور جديد",
-        backBtn: "← رجوع",
-        stepFmt: (n) => `المرحلة ${n} من 4`,
+        backBtn: "رجوع",
+        stepFmt: function (n) { return "المرحلة " + n + " من 4"; },
         unauth: "غير مسجل"
       },
       en: {
-        dir: "ltr", lang: "en", toggle: "🌐 العربية",
+        dir: "ltr", lang: "en", toggle: "العربية",
         sub: "Analytical Content Intelligence",
         h1: "Uncover What Lies Beneath the Noise",
         h2: "Post DNA & BlindSpot",
@@ -602,81 +590,95 @@ Return ONLY valid JSON matching this exact schema:
         blindLbl: "BlindSpot:",
         cntLbl: "Counter Perspective:",
         postBadge: "Attached Post",
-        save: "💾 Save Card to Gallery",
-        next4: "Continue →",
+        save: "Save Card to Gallery",
+        next4: "Continue",
         newPost: "Analyze New Post",
-        backBtn: "← Back",
-        stepFmt: (n) => `Step ${n} of 4`,
+        backBtn: "Back",
+        stepFmt: function (n) { return "Step " + n + " of 4"; },
         unauth: "Guest"
       }
     };
 
-    let lang = (navigator.language || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
-    let step = 1;
-    let imgDataUrl = "";
-    let imgName = "";
-    let sourceText = "";
-    let lastData = null;
+    var lang = "ar";
+    var step = 1;
+    var imgDataUrl = "";
+    var imgName = "";
+    var sourceText = "";
+    var lastData = null;
 
     function notify(msg) {
-      const box = document.getElementById("noticeBox");
+      var box = document.getElementById("noticeBox");
       if (!box) return;
       box.textContent = msg;
       box.classList.add("show");
-      setTimeout(() => box.classList.remove("show"), 2200);
+      setTimeout(function () { box.classList.remove("show"); }, 2200);
+    }
+
+    function setText(id, val) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = val;
     }
 
     function renderLang() {
-      const d = LANG[lang];
+      var d = LANG[lang] || LANG.ar;
       document.documentElement.dir = d.dir;
       document.documentElement.lang = d.lang;
-      document.getElementById("langToggleBtn").textContent = d.toggle;
-      document.getElementById("l_sub").textContent = d.sub;
-      document.getElementById("l_h1").textContent = d.h1;
-      document.getElementById("l_h2").textContent = d.h2;
-      document.getElementById("l_s1").textContent = d.s1;
-      document.getElementById("l_apple").textContent = d.apple;
-      document.getElementById("l_google").textContent = d.google;
-      document.getElementById("l_s2").textContent = d.s2;
-      document.getElementById("l_upload").textContent = d.upload;
-      document.getElementById("l_analyze").textContent = d.analyze;
-      document.getElementById("l_s3").textContent = d.s3;
-      document.getElementById("l_dnaHead").textContent = d.dnaHead;
-      document.getElementById("l_emoLbl").textContent = d.emoLbl;
-      document.getElementById("l_argLbl").textContent = d.argLbl;
-      document.getElementById("l_srcLbl").textContent = d.srcLbl;
-      document.getElementById("l_critHead").textContent = d.critHead;
-      document.getElementById("l_blindLbl").textContent = d.blindLbl;
-      document.getElementById("l_cntLbl").textContent = d.cntLbl;
-      document.getElementById("l_postBadge").textContent = d.postBadge;
-      document.getElementById("l_save").textContent = d.save;
-      document.getElementById("l_next4").textContent = d.next4;
-      document.getElementById("l_new").textContent = d.newPost;
-      document.getElementById("fixedBackBtn").textContent = d.backBtn;
-      document.getElementById("stepText").textContent = d.stepFmt(step);
-      if (!localStorage.getItem("unfoldr_user")) {
-        document.getElementById("authText").textContent = d.unauth;
+      setText("langToggleBtn", d.toggle);
+      setText("l_sub", d.sub);
+      setText("l_h1", d.h1);
+      setText("l_h2", d.h2);
+      setText("l_s1", d.s1);
+      setText("l_apple", d.apple);
+      setText("l_google", d.google);
+      setText("l_s2", d.s2);
+      setText("l_upload", d.upload);
+      setText("l_analyze", d.analyze);
+      setText("l_s3", d.s3);
+      setText("l_dnaHead", d.dnaHead);
+      setText("l_emoLbl", d.emoLbl);
+      setText("l_argLbl", d.argLbl);
+      setText("l_srcLbl", d.srcLbl);
+      setText("l_critHead", d.critHead);
+      setText("l_blindLbl", d.blindLbl);
+      setText("l_cntLbl", d.cntLbl);
+      setText("l_postBadge", d.postBadge);
+      setText("l_save", d.save);
+      setText("l_next4", d.next4);
+      setText("l_new", d.newPost);
+      setText("fixedBackBtn", d.backBtn);
+      setText("stepText", d.stepFmt(step));
+      try {
+        if (!localStorage.getItem("unfoldr_user")) {
+          setText("authText", d.unauth);
+        }
+      } catch (e) {
+        setText("authText", d.unauth);
       }
     }
 
     function toggleLang() {
       lang = lang === "ar" ? "en" : "ar";
       renderLang();
+      notify(lang === "ar" ? "تم التبديل إلى العربية" : "Switched to English");
     }
 
     function toggleAiBox() {
-      document.getElementById("aiBox").classList.toggle("open");
+      var box = document.getElementById("aiBox");
+      if (box) box.classList.toggle("open");
     }
 
-    function goStep(n, pushHist = true) {
+    function goStep(n, pushHist) {
+      if (pushHist === undefined) pushHist = true;
       step = Math.min(4, Math.max(1, n));
-      for (let i = 1; i <= 4; i++) {
-        document.getElementById("p" + i).classList.toggle("active", i === step);
-        document.getElementById("b" + i).classList.toggle("on", i <= step);
+      for (var i = 1; i <= 4; i++) {
+        var p = document.getElementById("p" + i);
+        var b = document.getElementById("b" + i);
+        if (p) p.classList.toggle("active", i === step);
+        if (b) b.classList.toggle("on", i <= step);
       }
-      document.getElementById("stepText").textContent = LANG[lang].stepFmt(step);
+      setText("stepText", LANG[lang].stepFmt(step));
       if (pushHist) {
-        try { history.pushState({ step }, "", "#step-" + step); } catch (e) {}
+        try { history.pushState({ step: step }, "", "#step-" + step); } catch (e) {}
       }
     }
 
@@ -698,29 +700,31 @@ Return ONLY valid JSON matching this exact schema:
 
     function quickLogin(provider) {
       try { localStorage.setItem("unfoldr_user", provider); } catch (e) {}
-      document.getElementById("authText").textContent = provider;
+      setText("authText", provider);
       goStep(2);
     }
 
     function handleImage(ev) {
-      const file = ev.target.files && ev.target.files[0];
+      var file = ev.target && ev.target.files && ev.target.files[0];
       if (!file) return;
       imgName = file.name;
-      const reader = new FileReader();
+      var reader = new FileReader();
       reader.onload = function () {
         imgDataUrl = reader.result;
-        const img = document.getElementById("imgPrev");
-        img.src = imgDataUrl;
-        img.style.display = "block";
+        var img = document.getElementById("imgPrev");
+        if (img) {
+          img.src = imgDataUrl;
+          img.style.display = "block";
+        }
       };
       reader.readAsDataURL(file);
     }
 
     function mvpAnalyze(txt) {
-      const clean = (txt || "").trim() || ("منشور مرفق بصورة: " + (imgName || "لقطة شاشة"));
-      const hasNums = /[0-9٪%]/.test(clean);
-      const emo = Math.min(92, Math.max(25, (clean.length * 4 + 28) % 68 + 20));
-      const src = hasNums ? 5 : 2;
+      var clean = (txt || "").trim() || ("منشور مرفق بصورة: " + (imgName || "لقطة شاشة"));
+      var hasNums = /[0-9٪%]/.test(clean);
+      var emo = Math.min(92, Math.max(25, (clean.length * 4 + 28) % 68 + 20));
+      var src = hasNums ? 5 : 2;
       return {
         dna: {
           emotion_index: emo,
@@ -743,21 +747,24 @@ Return ONLY valid JSON matching this exact schema:
     }
 
     async function runAnalysis() {
-      const txt = document.getElementById("postInput").value;
+      var txtEl = document.getElementById("postInput");
+      var txt = txtEl ? txtEl.value : "";
       if (!txt.trim() && !imgDataUrl) {
         notify(lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter post text");
         return;
       }
 
       sourceText = txt.trim() || ("صورة منشور موثقة: " + imgName);
-      const mode = document.getElementById("aiMode").value;
-      const key = document.getElementById("aiKey").value.trim();
-      let data = mvpAnalyze(sourceText);
+      var modeEl = document.getElementById("aiMode");
+      var keyEl = document.getElementById("aiKey");
+      var mode = modeEl ? modeEl.value : "mvp";
+      var key = keyEl ? keyEl.value.trim() : "";
+      var data = mvpAnalyze(sourceText);
 
       if (mode === "openai" && key) {
         try {
-          const ask = async (prompt) => {
-            const r = await fetch("https://api.openai.com/v1/chat/completions", {
+          var ask = async function (prompt) {
+            var r = await fetch("https://api.openai.com/v1/chat/completions", {
               method: "POST",
               headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
               body: JSON.stringify({
@@ -767,57 +774,62 @@ Return ONLY valid JSON matching this exact schema:
                 messages: [{ role: "user", content: prompt.replace("{{POST_TEXT}}", sourceText) }]
               })
             });
-            const j = await r.json();
+            var j = await r.json();
             return JSON.parse(j.choices[0].message.content);
           };
-          const [dna, blind] = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
-          data = { dna, blind };
+          var results = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
+          data = { dna: results[0], blind: results[1] };
         } catch (e) {
           data = mvpAnalyze(sourceText);
         }
       }
 
       lastData = data;
-      const wash = document.getElementById("cardBackdropWash");
-      const fImg = document.getElementById("featuredPostImg");
+      var wash = document.getElementById("cardBackdropWash");
+      var fImg = document.getElementById("featuredPostImg");
       if (imgDataUrl) {
-        wash.style.backgroundImage = `url("${imgDataUrl}")`;
-        fImg.src = imgDataUrl;
-        fImg.classList.add("has-img");
+        if (wash) wash.style.backgroundImage = 'url("' + imgDataUrl + '")';
+        if (fImg) {
+          fImg.src = imgDataUrl;
+          fImg.classList.add("has-img");
+        }
       } else {
-        wash.style.backgroundImage = "none";
-        fImg.removeAttribute("src");
-        fImg.classList.remove("has-img");
+        if (wash) wash.style.backgroundImage = "none";
+        if (fImg) {
+          fImg.removeAttribute("src");
+          fImg.classList.remove("has-img");
+        }
       }
 
-      document.getElementById("featuredPostText").textContent = sourceText;
-      document.getElementById("rEmotion").textContent = (data.dna.emotion_index || 0) + "%";
-      document.getElementById("rArg").textContent = data.dna.argument_type || "—";
-      document.getElementById("rSource").textContent = (data.dna.source_score || 0) + "/10";
+      setText("featuredPostText", sourceText);
+      setText("rEmotion", (data.dna.emotion_index || 0) + "%");
+      setText("rArg", data.dna.argument_type || "-");
+      setText("rSource", (data.dna.source_score || 0) + "/10");
 
-      const blindArr = data.blind.blind_spots || [];
-      document.getElementById("rBlindText").textContent = blindArr.join(" • ") || "—";
-      document.getElementById("rCounter").textContent = data.blind.counter_perspective || "—";
-      document.getElementById("rReply").textContent = data.blind.reply_draft || "—";
+      var blindArr = data.blind.blind_spots || [];
+      setText("rBlindText", blindArr.join(" • ") || "-");
+      setText("rCounter", data.blind.counter_perspective || "-");
+      setText("rReply", data.blind.reply_draft || "-");
 
-      const scale = Math.min(1, Math.max(0.25, (Number(data.dna.emotion_index) || 40) / 100));
-      const p1 = `${50},${Math.round(50 - 38 * scale)}`;
-      const p2 = `${Math.round(50 + 32 * scale)},${Math.round(50 - 18 * scale)}`;
-      const p3 = `${Math.round(50 + 28 * scale)},${Math.round(50 + 24 * scale)}`;
-      const p4 = `50,${Math.round(50 + 36 * scale)}`;
-      const p5 = `${Math.round(50 - 28 * scale)},${Math.round(50 + 24 * scale)}`;
-      const p6 = `${Math.round(50 - 32 * scale)},${Math.round(50 - 18 * scale)}`;
-      document.getElementById("radarPoly").setAttribute("points", `${p1} ${p2} ${p3} ${p4} ${p5} ${p6}`);
+      var scale = Math.min(1, Math.max(0.25, (Number(data.dna.emotion_index) || 40) / 100));
+      var p1 = "50," + Math.round(50 - 38 * scale);
+      var p2 = Math.round(50 + 32 * scale) + "," + Math.round(50 - 18 * scale);
+      var p3 = Math.round(50 + 28 * scale) + "," + Math.round(50 + 24 * scale);
+      var p4 = "50," + Math.round(50 + 36 * scale);
+      var p5 = Math.round(50 - 28 * scale) + "," + Math.round(50 + 24 * scale);
+      var p6 = Math.round(50 - 32 * scale) + "," + Math.round(50 - 18 * scale);
+      var poly = document.getElementById("radarPoly");
+      if (poly) poly.setAttribute("points", p1 + " " + p2 + " " + p3 + " " + p4 + " " + p5 + " " + p6);
 
       goStep(3);
     }
 
     function wrapText(ctx, text, x, y, maxW, lh) {
-      const words = String(text || "").split(/\s+/);
-      let line = "";
-      let cy = y;
-      for (let i = 0; i < words.length; i++) {
-        const test = line ? line + " " + words[i] : words[i];
+      var words = String(text || "").split(/\s+/);
+      var line = "";
+      var cy = y;
+      for (var i = 0; i < words.length; i++) {
+        var test = line ? line + " " + words[i] : words[i];
         if (ctx.measureText(test).width > maxW && line) {
           ctx.fillText(line, x, cy);
           line = words[i];
@@ -834,10 +846,10 @@ Return ONLY valid JSON matching this exact schema:
     }
 
     function drawCardCanvas(d, loadedImg) {
-      const c = document.createElement("canvas");
+      var c = document.createElement("canvas");
       c.width = 1080;
       c.height = 1220;
-      const ctx = c.getContext("2d");
+      var ctx = c.getContext("2d");
 
       ctx.fillStyle = "#060913";
       ctx.fillRect(0, 0, 1080, 1220);
@@ -881,7 +893,7 @@ Return ONLY valid JSON matching this exact schema:
 
       ctx.fillStyle = "#e2e8f0";
       ctx.font = "25px sans-serif";
-      let y = wrapText(ctx, "الزاوية العمياء: " + (d.blind.blind_spots || []).join(" • "), 976, 502, 870, 38);
+      var y = wrapText(ctx, "الزاوية العمياء: " + (d.blind.blind_spots || []).join(" • "), 976, 502, 870, 38);
       wrapText(ctx, "الحجة المقابلة: " + (d.blind.counter_perspective || ""), 976, y + 18, 870, 38);
 
       ctx.fillStyle = "rgba(17, 26, 48, 0.96)";
@@ -905,7 +917,7 @@ Return ONLY valid JSON matching this exact schema:
         wrapText(ctx, sourceText, 976, 845, 870, 42);
       }
 
-      const a = document.createElement("a");
+      var a = document.createElement("a");
       a.download = "unfoldr-card.png";
       a.href = c.toDataURL("image/png");
       a.click();
@@ -913,11 +925,12 @@ Return ONLY valid JSON matching this exact schema:
     }
 
     function saveCard() {
-      const d = lastData || mvpAnalyze(sourceText || document.getElementById("postInput").value || "Unfoldr");
+      var inputEl = document.getElementById("postInput");
+      var d = lastData || mvpAnalyze(sourceText || (inputEl ? inputEl.value : "") || "Unfoldr");
       if (imgDataUrl) {
-        const im = new Image();
-        im.onload = () => drawCardCanvas(d, im);
-        im.onerror = () => drawCardCanvas(d, null);
+        var im = new Image();
+        im.onload = function () { drawCardCanvas(d, im); };
+        im.onerror = function () { drawCardCanvas(d, null); };
         im.src = imgDataUrl;
       } else {
         drawCardCanvas(d, null);
@@ -925,12 +938,13 @@ Return ONLY valid JSON matching this exact schema:
     }
 
     async function copyReply() {
-      const txt = document.getElementById("rReply").textContent;
-      if (!txt || txt === "—") return;
+      var rEl = document.getElementById("rReply");
+      var txt = rEl ? rEl.textContent : "";
+      if (!txt || txt === "-") return;
       try {
         await navigator.clipboard.writeText(txt);
       } catch (e) {
-        const ta = document.createElement("textarea");
+        var ta = document.createElement("textarea");
         ta.value = txt;
         document.body.appendChild(ta);
         ta.select();
@@ -941,22 +955,37 @@ Return ONLY valid JSON matching this exact schema:
     }
 
     function resetPost() {
-      document.getElementById("postInput").value = "";
+      var inputEl = document.getElementById("postInput");
+      if (inputEl) inputEl.value = "";
       imgDataUrl = "";
       imgName = "";
       sourceText = "";
-      const img = document.getElementById("imgPrev");
-      img.src = "";
-      img.style.display = "none";
+      var img = document.getElementById("imgPrev");
+      if (img) {
+        img.src = "";
+        img.style.display = "none";
+      }
       goStep(2);
     }
 
-    try {
-      const savedUser = localStorage.getItem("unfoldr_user");
-      if (savedUser) document.getElementById("authText").textContent = savedUser;
-      history.replaceState({ step: 1 }, "", "#step-1");
-    } catch (e) {}
-    renderLang();
+    document.addEventListener("DOMContentLoaded", function () {
+      var langBtn = document.getElementById("langToggleBtn");
+      var appleBtn = document.getElementById("appleLoginBtn");
+      var googleBtn = document.getElementById("googleLoginBtn");
+      var backBtn = document.getElementById("fixedBackBtn");
+
+      if (langBtn) langBtn.addEventListener("click", toggleLang);
+      if (appleBtn) appleBtn.addEventListener("click", function () { quickLogin("App Store"); });
+      if (googleBtn) googleBtn.addEventListener("click", function () { quickLogin("Google Play"); });
+      if (backBtn) backBtn.addEventListener("click", goBack);
+
+      try {
+        var savedUser = localStorage.getItem("unfoldr_user");
+        if (savedUser) setText("authText", savedUser);
+        history.replaceState({ step: 1 }, "", "#step-1");
+      } catch (e) {}
+      renderLang();
+    });
   </script>
 </body>
 </html>
