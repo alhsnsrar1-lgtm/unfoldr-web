@@ -142,7 +142,7 @@
       border-radius: 10px;
     }
 
-    textarea, input[type="password"], select {
+    textarea, input[type="text"], input[type="password"], select {
       width: 100%;
       background: #080d1a;
       color: var(--text-main);
@@ -179,129 +179,109 @@
       cursor: pointer;
     }
 
+    /* البطاقة الذكية: خلفية المنشور + الجزء العلوي اسم المنشور ومنشوره + البصمة والرسم البياني */
     .unfoldr-card {
       position: relative;
       overflow: hidden;
-      background: #070b16;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 18px;
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      z-index: 1;
-    }
-
-    .card-backdrop-wash {
-      position: absolute;
-      inset: 0;
+      background-color: #070b16;
       background-size: cover;
       background-position: center;
-      opacity: 0.14;
-      filter: blur(2px);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .unfoldr-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 10, 20, 0.78) 0%, rgba(6, 10, 20, 0.88) 100%);
       pointer-events: none;
       z-index: 0;
     }
 
-    .card-layer {
+    .card-content-wrap {
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 11px;
     }
 
-    .card-top-badge {
+    .card-header-brand {
       text-align: center;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      color: #cbd5e1;
-    }
-
-    .card-block {
-      background: rgba(12, 19, 36, 0.88);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 12px;
-      padding: 9px 11px;
-    }
-
-    .block-head {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 6px;
-    }
-
-    .dna-grid {
-      display: grid;
-      grid-template-columns: 1.3fr 0.7fr;
-      gap: 8px;
-      align-items: center;
-    }
-
-    .dna-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      font-size: 0.75rem;
-      color: #cbd5e1;
-    }
-
-    .dna-lines strong { color: #ffffff; }
-
-    .radar-box {
-      display: grid;
-      place-items: center;
-      background: rgba(7, 11, 22, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 10px;
-      padding: 4px;
-    }
-
-    .critique-text {
       font-size: 0.76rem;
-      line-height: 1.45;
-      color: #cbd5e1;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      color: #e2e8f0;
     }
 
-    .critique-text strong { color: #ffffff; }
-
-    .featured-post-box {
-      background: rgba(17, 26, 48, 0.96);
-      border: 1px solid rgba(24, 226, 178, 0.35);
-      border-radius: 13px;
-      padding: 9px 10px;
+    .top-post-banner {
+      background: rgba(13, 20, 38, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 14px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      gap: 4px;
     }
 
-    .featured-post-label {
-      font-size: 0.72rem;
+    .post-author-line {
+      font-size: 0.84rem;
       font-weight: 800;
       color: var(--accent-teal);
     }
 
-    .featured-post-img {
-      display: none;
-      width: 100%;
-      max-height: 125px;
-      object-fit: cover;
-      border-radius: 9px;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+    .post-body-line {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #f8fafc;
     }
 
-    .featured-post-img.has-img { display: block; }
+    .dna-card-box {
+      background: rgba(11, 17, 34, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 15px;
+      padding: 12px;
+    }
 
-    .featured-post-text {
-      font-size: 0.78rem;
-      line-height: 1.45;
+    .dna-title {
+      font-size: 0.9rem;
+      font-weight: 800;
       color: #ffffff;
-      font-weight: 600;
+      margin-bottom: 10px;
     }
 
+    .dna-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .dna-metrics {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+    }
+
+    .dna-metrics strong { color: #ffffff; }
+
+    .chart-box {
+      display: grid;
+      place-items: center;
+      background: rgba(7, 11, 22, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    /* خانة الرد أسفل البطاقة بدون زر أو كلمة "الرد الذكي" */
     .plain-reply-slot {
       background: #090e1c;
       border: 1px solid rgba(24, 226, 178, 0.35);
@@ -372,8 +352,8 @@
         <div class="brand-sub" id="l_sub">الذكاء التحليلي للمحتوى</div>
       </div>
       <div class="top-actions">
-        <button type="button" class="btn-pill" id="aiToggleBtn" onclick="toggleAiBox()">AI</button>
-        <button type="button" class="btn-pill" id="langToggleBtn" onclick="toggleLang()">English</button>
+        <button type="button" class="btn-pill" id="aiToggleBtn">AI</button>
+        <button type="button" class="btn-pill" id="langBtn">English</button>
       </div>
     </div>
 
@@ -391,19 +371,20 @@
 
     <div class="notice" id="noticeBox"></div>
 
+    <!-- المرحلة 1 -->
     <div class="panel active" id="p1">
       <div class="hero">
         <h1 id="l_h1">اكتشف ما وراء الضجيج في ثوانٍ</h1>
-        <span class="sub-teal" id="l_h2">بصمة المنشور والزاوية العمياء</span>
+        <span class="sub-teal" id="l_h2">بصمة المنشور والرسم التحليلي</span>
       </div>
 
       <div class="step-heading" id="l_s1">1. تسجيل دخول سريع</div>
 
-      <button type="button" class="auth-btn apple-btn" id="appleLoginBtn" onclick="quickLogin('App Store')">
+      <button type="button" class="auth-btn apple-btn" id="appleBtn">
         <span id="l_apple">دخول عبر App Store</span>
       </button>
 
-      <button type="button" class="auth-btn google-btn" id="googleLoginBtn" onclick="quickLogin('Google Play')">
+      <button type="button" class="auth-btn google-btn" id="googleBtn">
         <span id="l_google">دخول عبر Google Play</span>
       </button>
 
@@ -416,39 +397,46 @@
       </div>
     </div>
 
+    <!-- المرحلة 2 -->
     <div class="panel" id="p2">
       <div class="step-heading" id="l_s2">2. رفع صورة المنشور والتحليل</div>
 
+      <input type="text" id="authorInput" placeholder="اسم صاحب المنشور أو الحساب (اختياري)..." />
+
       <label class="upload-label" for="imgInput">
-        <span id="l_upload">اضغط لرفع صورة المنشور</span>
-        <input type="file" id="imgInput" accept="image/*" onchange="handleImage(event)" />
+        <span id="l_upload">اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)</span>
+        <input type="file" id="imgInput" accept="image/*" />
         <img id="imgPrev" class="preview-img" alt="Preview" />
       </label>
 
-      <textarea id="postInput" placeholder="اكتب أو الصق نص المنشور هنا للتحليل..."></textarea>
+      <textarea id="postInput" placeholder="اكتب أو الصق نص المنشور هنا..."></textarea>
 
-      <button type="button" class="main-btn" id="l_analyze" onclick="runAnalysis()">تحليل المنشور وإخراج البطاقة</button>
+      <button type="button" class="main-btn" id="analyzeBtn">تحليل المنشور وإخراج البطاقة</button>
     </div>
 
+    <!-- المرحلة 3 -->
     <div class="panel" id="p3">
       <div class="step-heading" id="l_s3">3. البطاقة الذكية</div>
 
-      <div class="unfoldr-card">
-        <div class="card-backdrop-wash" id="cardBackdropWash"></div>
+      <div class="unfoldr-card" id="smartCardEl">
+        <div class="card-content-wrap">
+          <div class="card-header-brand">UNFOLDR</div>
 
-        <div class="card-layer">
-          <div class="card-top-badge">UNFOLDR</div>
+          <div class="top-post-banner">
+            <div class="post-author-line" id="cardAuthorName">@post</div>
+            <div class="post-body-line" id="cardPostBody">—</div>
+          </div>
 
-          <div class="card-block">
-            <div class="block-head" id="l_dnaHead">بصمة المنشور</div>
+          <div class="dna-card-box">
+            <div class="dna-title" id="l_dnaTitle">بصمة المنشور</div>
             <div class="dna-grid">
-              <div class="dna-lines">
-                <div><strong id="l_emoLbl">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
-                <div><strong id="l_argLbl">نوع الحجة:</strong> <span id="rArg">-</span></div>
-                <div><strong id="l_srcLbl">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
+              <div class="dna-metrics">
+                <div><strong id="l_emo">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
+                <div><strong id="l_arg">نوع الحجة:</strong> <span id="rArg">—</span></div>
+                <div><strong id="l_src">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
               </div>
-              <div class="radar-box">
-                <svg width="86" height="86" viewBox="0 0 100 100">
+              <div class="chart-box">
+                <svg width="92" height="92" viewBox="0 0 100 100">
                   <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5"/>
                   <polygon points="50,26 70,38 70,62 50,74 30,62 30,38" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
                   <polygon id="radarPoly" points="50,22 76,36 68,68 50,78 26,64 32,35" fill="rgba(24,226,178,0.35)" stroke="#18e2b2" stroke-width="2"/>
@@ -456,536 +444,464 @@
               </div>
             </div>
           </div>
-
-          <div class="card-block">
-            <div class="block-head" id="l_critHead">الخلاصة النقدية</div>
-            <div class="critique-text">
-              <div><strong id="l_blindLbl">الزاوية العمياء:</strong> <span id="rBlindText">-</span></div>
-              <div style="margin-top:4px;"><strong id="l_cntLbl">الحجة المقابلة:</strong> <span id="rCounter">-</span></div>
-            </div>
-          </div>
-
-          <div class="featured-post-box">
-            <div class="featured-post-label" id="l_postBadge">المنشور المرفق</div>
-            <img id="featuredPostImg" class="featured-post-img" alt="Attached post" />
-            <div class="featured-post-text" id="featuredPostText">-</div>
-          </div>
         </div>
       </div>
 
-      <button type="button" class="sec-btn" id="l_save" onclick="saveCard()">حفظ البطاقة في المعرض</button>
-      <button type="button" class="main-btn" id="l_next4" onclick="goStep(4)">متابعة</button>
+      <button type="button" class="sec-btn" id="saveCardBtn">حفظ البطاقة في المعرض</button>
+      <button type="button" class="main-btn" id="toStep4Btn">متابعة</button>
     </div>
 
+    <!-- المرحلة 4 -->
     <div class="panel" id="p4">
-      <div class="plain-reply-slot" id="rReply" onclick="copyReply()" title="Copy">-</div>
-      <button type="button" class="sec-btn" id="l_new" onclick="resetPost()">تحليل منشور جديد</button>
+      <div class="plain-reply-slot" id="rReply" title="Copy">—</div>
+      <button type="button" class="sec-btn" id="newPostBtn">تحليل منشور جديد</button>
     </div>
   </div>
 
   <div class="fixed-back-bar">
     <div class="fixed-back-inner">
-      <button type="button" class="fixed-back-btn" id="fixedBackBtn" onclick="goBack()">رجوع</button>
+      <button type="button" class="fixed-back-btn" id="fixedBackBtn">رجوع</button>
     </div>
   </div>
 
   <script>
-    const POST_DNA_PROMPT = `You are an objective, sharp, and independent social media discourse analyst built for adults. Analyze the post below deeply and extract its unique "PostDNA" strictly as valid JSON with no extra text, markdown wrappers, or commentary.
+    (function () {
+      var POST_DNA_PROMPT = 'You are an objective, sharp, and independent social media discourse analyst built for adults. Analyze the post below deeply and extract its unique "PostDNA" strictly as valid JSON with no extra text, markdown wrappers, or commentary.\n\nPost:\n"""\n{{POST_TEXT}}\n"""\n\nAnalysis & extraction rules (do not rely on generic templates; derive accurate, nuanced Arabic labels tailored specifically to this post):\n- emotion_index: integer from 0 to 100 accurately measuring the emotional intensity, psychological trigger, or hype level.\n- dominant_tone: concise, natural Arabic label (1 to 3 words) capturing the exact emotional or psychological tone of the writer.\n- argument_type: concise, precise Arabic phrase (1 to 4 words) identifying the core rhetorical device, logical structure, or persuasion tactic actually used in the text.\n- source_score: integer from 0 to 10 objectively rating the strength of verifiable evidence, concrete data, or credible references (0 = pure assertion/no evidence, 10 = solid verifiable facts/sources).\n- primary_intent: sharp, concise Arabic phrase (max 5 words) uncovering the underlying motive or goal behind publishing this post.\n- one_line_verdict: incisive, direct Arabic analytical insight in one sentence (max 15 words) exposing the hidden angle or exact mechanism the post uses to influence the reader.\n\nReturn ONLY valid JSON matching this exact schema:\n{\n  "emotion_index": 0,\n  "dominant_tone": "",\n  "argument_type": "",\n  "source_score": 0,\n  "primary_intent": "",\n  "one_line_verdict": ""\n}';
 
-Post:
-"""
-{{POST_TEXT}}
-"""
+      var BLIND_SPOT_PROMPT = 'You are a sharp, non-partisan critical analyst built for adults. Examine the post below and uncover its "BlindSpot"—exposing what is left unsaid, overlooked, or simplified, including missing context, hidden trade-offs, practical risks, real-world constraints, or strong counterarguments.\n\nPost:\n"""\n{{POST_TEXT}}\n"""\n\nAnalytical & length rules (adapt freely to the post\'s specific content without generic templates, and strictly respect length limits to fit a mobile card cleanly):\n- Stay strictly focused on the argument, claim, or framing—never flatter, mock, or attack the author personally.\n- Never invent fake statistics, numbers, or external facts; ground every critique in omitted conditions, real trade-offs, consequences, or opposing viewpoints.\n- Write all output values in sharp, natural, idiomatic Arabic suited to mature social media discourse.\n- Each item in "blind_spots" must be 3 distinct, non-overlapping angles, each strictly 6 to 11 words (roughly 45–75 characters) so it fits cleanly on a mobile card without crowding.\n- "counter_perspective" must be one concise, strong opposing sentence of 10 to 18 words (roughly 65–115 characters).\n- "reply_draft" must be a sharp, balanced X reply of 12 to 25 words (roughly 80–160 characters) that fits comfortably inside the card and reads naturally.\n- If the post is vague or short, briefly state what context is missing within the exact word limits above.\n\nReturn ONLY valid JSON matching this exact schema:\n{\n  "blind_spots": [\n    "",\n    "",\n    ""\n  ],\n  "counter_perspective": "",\n  "reply_draft": ""\n}';
 
-Analysis & extraction rules (do not rely on generic templates; derive accurate, nuanced Arabic labels tailored specifically to this post):
-- emotion_index: integer from 0 to 100 accurately measuring the emotional intensity, psychological trigger, or hype level.
-- dominant_tone: concise, natural Arabic label (1 to 3 words) capturing the exact emotional or psychological tone of the writer.
-- argument_type: concise, precise Arabic phrase (1 to 4 words) identifying the core rhetorical device, logical structure, or persuasion tactic actually used in the text.
-- source_score: integer from 0 to 10 objectively rating the strength of verifiable evidence, concrete data, or credible references (0 = pure assertion/no evidence, 10 = solid verifiable facts/sources).
-- primary_intent: sharp, concise Arabic phrase (max 5 words) uncovering the underlying motive or goal behind publishing this post.
-- one_line_verdict: incisive, direct Arabic analytical insight in one sentence (max 15 words) exposing the hidden angle or exact mechanism the post uses to influence the reader.
-
-Return ONLY valid JSON matching this exact schema:
-{
-  "emotion_index": 0,
-  "dominant_tone": "",
-  "argument_type": "",
-  "source_score": 0,
-  "primary_intent": "",
-  "one_line_verdict": ""
-}`;
-
-    const BLIND_SPOT_PROMPT = `You are a sharp, non-partisan critical analyst built for adults. Examine the post below and uncover its "BlindSpot"—exposing what is left unsaid, overlooked, or simplified, including missing context, hidden trade-offs, practical risks, real-world constraints, or strong counterarguments.
-
-Post:
-"""
-{{POST_TEXT}}
-"""
-
-Analytical & length rules (adapt freely to the post's specific content without generic templates, and strictly respect length limits to fit a mobile card cleanly):
-- Stay strictly focused on the argument, claim, or framing—never flatter, mock, or attack the author personally.
-- Never invent fake statistics, numbers, or external facts; ground every critique in omitted conditions, real trade-offs, consequences, or opposing viewpoints.
-- Write all output values in sharp, natural, idiomatic Arabic suited to mature social media discourse.
-- Each item in "blind_spots" must be 3 distinct, non-overlapping angles, each strictly 6 to 11 words (roughly 45–75 characters) so it fits cleanly on a mobile card without crowding.
-- "counter_perspective" must be one concise, strong opposing sentence of 10 to 18 words (roughly 65–115 characters).
-- "reply_draft" must be a sharp, balanced X reply of 12 to 25 words (roughly 80–160 characters) that fits comfortably inside the card and reads naturally.
-- If the post is vague or short, briefly state what context is missing within the exact word limits above.
-
-Return ONLY valid JSON matching this exact schema:
-{
-  "blind_spots": [
-    "",
-    "",
-    ""
-  ],
-  "counter_perspective": "",
-  "reply_draft": ""
-}`;
-
-    const LANG = {
-      ar: {
-        dir: "rtl", lang: "ar", toggle: "English",
-        sub: "الذكاء التحليلي للمحتوى",
-        h1: "اكتشف ما وراء الضجيج في ثوانٍ",
-        h2: "بصمة المنشور والزاوية العمياء",
-        s1: "1. تسجيل دخول سريع",
-        apple: "دخول عبر App Store",
-        google: "دخول عبر Google Play",
-        s2: "2. رفع صورة المنشور والتحليل",
-        upload: "اضغط لرفع صورة المنشور",
-        analyze: "تحليل المنشور وإخراج البطاقة",
-        s3: "3. البطاقة الذكية",
-        dnaHead: "بصمة المنشور",
-        emoLbl: "مؤشر العاطفة:",
-        argLbl: "نوع الحجة:",
-        srcLbl: "مقياس المصدرية:",
-        critHead: "الخلاصة النقدية",
-        blindLbl: "الزاوية العمياء:",
-        cntLbl: "الحجة المقابلة:",
-        postBadge: "المنشور المرفق",
-        save: "حفظ البطاقة في المعرض",
-        next4: "متابعة",
-        newPost: "تحليل منشور جديد",
-        backBtn: "رجوع",
-        stepFmt: function (n) { return "المرحلة " + n + " من 4"; },
-        unauth: "غير مسجل"
-      },
-      en: {
-        dir: "ltr", lang: "en", toggle: "العربية",
-        sub: "Analytical Content Intelligence",
-        h1: "Uncover What Lies Beneath the Noise",
-        h2: "Post DNA & BlindSpot",
-        s1: "1. Quick Sign-In",
-        apple: "Continue with App Store",
-        google: "Continue with Google Play",
-        s2: "2. Upload Post Image & Analyze",
-        upload: "Tap to upload post image",
-        analyze: "Analyze Post & Generate Card",
-        s3: "3. Smart Card",
-        dnaHead: "Post DNA",
-        emoLbl: "Emotion Index:",
-        argLbl: "Argument Type:",
-        srcLbl: "Source Score:",
-        critHead: "Critical Verdict",
-        blindLbl: "BlindSpot:",
-        cntLbl: "Counter Perspective:",
-        postBadge: "Attached Post",
-        save: "Save Card to Gallery",
-        next4: "Continue",
-        newPost: "Analyze New Post",
-        backBtn: "Back",
-        stepFmt: function (n) { return "Step " + n + " of 4"; },
-        unauth: "Guest"
-      }
-    };
-
-    var lang = "ar";
-    var step = 1;
-    var imgDataUrl = "";
-    var imgName = "";
-    var sourceText = "";
-    var lastData = null;
-
-    function notify(msg) {
-      var box = document.getElementById("noticeBox");
-      if (!box) return;
-      box.textContent = msg;
-      box.classList.add("show");
-      setTimeout(function () { box.classList.remove("show"); }, 2200);
-    }
-
-    function setText(id, val) {
-      var el = document.getElementById(id);
-      if (el) el.textContent = val;
-    }
-
-    function renderLang() {
-      var d = LANG[lang] || LANG.ar;
-      document.documentElement.dir = d.dir;
-      document.documentElement.lang = d.lang;
-      setText("langToggleBtn", d.toggle);
-      setText("l_sub", d.sub);
-      setText("l_h1", d.h1);
-      setText("l_h2", d.h2);
-      setText("l_s1", d.s1);
-      setText("l_apple", d.apple);
-      setText("l_google", d.google);
-      setText("l_s2", d.s2);
-      setText("l_upload", d.upload);
-      setText("l_analyze", d.analyze);
-      setText("l_s3", d.s3);
-      setText("l_dnaHead", d.dnaHead);
-      setText("l_emoLbl", d.emoLbl);
-      setText("l_argLbl", d.argLbl);
-      setText("l_srcLbl", d.srcLbl);
-      setText("l_critHead", d.critHead);
-      setText("l_blindLbl", d.blindLbl);
-      setText("l_cntLbl", d.cntLbl);
-      setText("l_postBadge", d.postBadge);
-      setText("l_save", d.save);
-      setText("l_next4", d.next4);
-      setText("l_new", d.newPost);
-      setText("fixedBackBtn", d.backBtn);
-      setText("stepText", d.stepFmt(step));
-      try {
-        if (!localStorage.getItem("unfoldr_user")) {
-          setText("authText", d.unauth);
-        }
-      } catch (e) {
-        setText("authText", d.unauth);
-      }
-    }
-
-    function toggleLang() {
-      lang = lang === "ar" ? "en" : "ar";
-      renderLang();
-      notify(lang === "ar" ? "تم التبديل إلى العربية" : "Switched to English");
-    }
-
-    function toggleAiBox() {
-      var box = document.getElementById("aiBox");
-      if (box) box.classList.toggle("open");
-    }
-
-    function goStep(n, pushHist) {
-      if (pushHist === undefined) pushHist = true;
-      step = Math.min(4, Math.max(1, n));
-      for (var i = 1; i <= 4; i++) {
-        var p = document.getElementById("p" + i);
-        var b = document.getElementById("b" + i);
-        if (p) p.classList.toggle("active", i === step);
-        if (b) b.classList.toggle("on", i <= step);
-      }
-      setText("stepText", LANG[lang].stepFmt(step));
-      if (pushHist) {
-        try { history.pushState({ step: step }, "", "#step-" + step); } catch (e) {}
-      }
-    }
-
-    function goBack() {
-      if (step > 1) {
-        goStep(step - 1, false);
-      } else {
-        notify(lang === "ar" ? "أنت في البداية" : "At start");
-      }
-    }
-
-    window.addEventListener("popstate", function (ev) {
-      if (ev.state && ev.state.step) {
-        goStep(ev.state.step, false);
-      } else if (step > 1) {
-        goStep(step - 1, false);
-      }
-    });
-
-    function quickLogin(provider) {
-      try { localStorage.setItem("unfoldr_user", provider); } catch (e) {}
-      setText("authText", provider);
-      goStep(2);
-    }
-
-    function handleImage(ev) {
-      var file = ev.target && ev.target.files && ev.target.files[0];
-      if (!file) return;
-      imgName = file.name;
-      var reader = new FileReader();
-      reader.onload = function () {
-        imgDataUrl = reader.result;
-        var img = document.getElementById("imgPrev");
-        if (img) {
-          img.src = imgDataUrl;
-          img.style.display = "block";
-        }
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function mvpAnalyze(txt) {
-      var clean = (txt || "").trim() || ("منشور مرفق بصورة: " + (imgName || "لقطة شاشة"));
-      var hasNums = /[0-9٪%]/.test(clean);
-      var emo = Math.min(92, Math.max(25, (clean.length * 4 + 28) % 68 + 20));
-      var src = hasNums ? 5 : 2;
-      return {
-        dna: {
-          emotion_index: emo,
-          dominant_tone: emo > 60 ? "حماس مرتفع" : "طرح مباشر",
-          argument_type: hasNums ? "بيانات بلا سياق" : "استنتاج انفعالي غير موثق",
-          source_score: src,
-          primary_intent: "توجيه الانطباع",
-          one_line_verdict: "يختصر المشهد في زاوية واحدة لسرعة التأثير."
+      var DICT = {
+        ar: {
+          dir: "rtl", lang: "ar", toggle: "English",
+          sub: "الذكاء التحليلي للمحتوى",
+          h1: "اكتشف ما وراء الضجيج في ثوانٍ",
+          h2: "بصمة المنشور والرسم التحليلي",
+          s1: "1. تسجيل دخول سريع",
+          apple: "دخول عبر App Store",
+          google: "دخول عبر Google Play",
+          s2: "2. رفع صورة المنشور والتحليل",
+          upload: "اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)",
+          analyze: "تحليل المنشور وإخراج البطاقة",
+          s3: "3. البطاقة الذكية",
+          dnaTitle: "بصمة المنشور",
+          emo: "مؤشر العاطفة:",
+          arg: "نوع الحجة:",
+          src: "مقياس المصدرية:",
+          save: "حفظ البطاقة في المعرض",
+          next4: "متابعة",
+          newPost: "تحليل منشور جديد",
+          backBtn: "رجوع",
+          unauth: "غير مسجل",
+          stepLabel: function (n) { return "المرحلة " + n + " من 4"; },
+          langToast: "تم التبديل إلى العربية"
         },
-        blind: {
-          blind_spots: [
-            "إغفال الشروط والسياق الفعلي وراء الطرح",
-            "تجاهل المقايضات والآثار غير المذكورة",
-            "تبسيط مفرط لنتيجة مرتبطة بعوامل متعددة"
-          ],
-          counter_perspective: "الحكم الدقيق يتطلب فحص السياق الكامل والمقايضات الفعلية قبل تعميم النتيجة.",
-          reply_draft: "الطرح لافت، لكن قراءته بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
+        en: {
+          dir: "ltr", lang: "en", toggle: "العربية",
+          sub: "Analytical Content Intelligence",
+          h1: "Uncover What Lies Beneath the Noise",
+          h2: "Post DNA & Visual Chart",
+          s1: "1. Quick Sign-In",
+          apple: "Continue with App Store",
+          google: "Continue with Google Play",
+          s2: "2. Upload Post Image & Analyze",
+          upload: "Tap to upload post image (becomes card background)",
+          analyze: "Analyze Post & Generate Card",
+          s3: "3. Smart Card",
+          dnaTitle: "Post DNA",
+          emo: "Emotion Index:",
+          arg: "Argument Type:",
+          src: "Source Score:",
+          save: "Save Card to Gallery",
+          next4: "Continue",
+          newPost: "Analyze New Post",
+          backBtn: "Back",
+          unauth: "Guest",
+          stepLabel: function (n) { return "Step " + n + " of 4"; },
+          langToast: "Switched to English"
         }
       };
-    }
 
-    async function runAnalysis() {
-      var txtEl = document.getElementById("postInput");
-      var txt = txtEl ? txtEl.value : "";
-      if (!txt.trim() && !imgDataUrl) {
-        notify(lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter post text");
-        return;
+      var lang = "ar";
+      var step = 1;
+      var imgDataUrl = "";
+      var imgName = "";
+      var loadedImgObj = null;
+      var authorName = "";
+      var postBody = "";
+      var lastData = null;
+
+      function byId(id) { return document.getElementById(id); }
+
+      function setTxt(id, val) {
+        var el = byId(id);
+        if (el) el.textContent = val;
       }
 
-      sourceText = txt.trim() || ("صورة منشور موثقة: " + imgName);
-      var modeEl = document.getElementById("aiMode");
-      var keyEl = document.getElementById("aiKey");
-      var mode = modeEl ? modeEl.value : "mvp";
-      var key = keyEl ? keyEl.value.trim() : "";
-      var data = mvpAnalyze(sourceText);
+      function showNotice(msg) {
+        var box = byId("noticeBox");
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.add("show");
+        setTimeout(function () { box.classList.remove("show"); }, 2200);
+      }
 
-      if (mode === "openai" && key) {
-        try {
-          var ask = async function (prompt) {
-            var r = await fetch("https://api.openai.com/v1/chat/completions", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-              body: JSON.stringify({
-                model: "gpt-4o-mini",
-                temperature: 0.4,
-                response_format: { type: "json_object" },
-                messages: [{ role: "user", content: prompt.replace("{{POST_TEXT}}", sourceText) }]
-              })
-            });
-            var j = await r.json();
-            return JSON.parse(j.choices[0].message.content);
-          };
-          var results = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
-          data = { dna: results[0], blind: results[1] };
-        } catch (e) {
-          data = mvpAnalyze(sourceText);
+      function applyLanguage() {
+        var d = DICT[lang] || DICT.ar;
+        document.documentElement.setAttribute("dir", d.dir);
+        document.documentElement.setAttribute("lang", d.lang);
+        setTxt("langBtn", d.toggle);
+        setTxt("l_sub", d.sub);
+        setTxt("l_h1", d.h1);
+        setTxt("l_h2", d.h2);
+        setTxt("l_s1", d.s1);
+        setTxt("l_apple", d.apple);
+        setTxt("l_google", d.google);
+        setTxt("l_s2", d.s2);
+        setTxt("l_upload", d.upload);
+        setTxt("analyzeBtn", d.analyze);
+        setTxt("l_s3", d.s3);
+        setTxt("l_dnaTitle", d.dnaTitle);
+        setTxt("l_emo", d.emo);
+        setTxt("l_arg", d.arg);
+        setTxt("l_src", d.src);
+        setTxt("saveCardBtn", d.save);
+        setTxt("toStep4Btn", d.next4);
+        setTxt("newPostBtn", d.newPost);
+        setTxt("fixedBackBtn", d.backBtn);
+        setTxt("stepText", d.stepLabel(step));
+        var authEl = byId("authText");
+        if (authEl && (!authEl.dataset.loggedIn || authEl.dataset.loggedIn === "0")) {
+          authEl.textContent = d.unauth;
         }
       }
 
-      lastData = data;
-      var wash = document.getElementById("cardBackdropWash");
-      var fImg = document.getElementById("featuredPostImg");
-      if (imgDataUrl) {
-        if (wash) wash.style.backgroundImage = 'url("' + imgDataUrl + '")';
-        if (fImg) {
-          fImg.src = imgDataUrl;
-          fImg.classList.add("has-img");
+      function onToggleLanguage() {
+        lang = (lang === "ar") ? "en" : "ar";
+        applyLanguage();
+        showNotice(DICT[lang].langToast);
+      }
+
+      function setStep(n, pushHist) {
+        if (pushHist === undefined) pushHist = true;
+        step = Math.min(4, Math.max(1, n));
+        for (var i = 1; i <= 4; i++) {
+          var p = byId("p" + i);
+          var b = byId("b" + i);
+          if (p) {
+            if (i === step) p.classList.add("active");
+            else p.classList.remove("active");
+          }
+          if (b) {
+            if (i <= step) b.classList.add("on");
+            else b.classList.remove("on");
+          }
         }
-      } else {
-        if (wash) wash.style.backgroundImage = "none";
-        if (fImg) {
-          fImg.removeAttribute("src");
-          fImg.classList.remove("has-img");
+        setTxt("stepText", DICT[lang].stepLabel(step));
+        if (pushHist) {
+          try { history.pushState({ step: step }, "", "#step-" + step); } catch (e) {}
         }
       }
 
-      setText("featuredPostText", sourceText);
-      setText("rEmotion", (data.dna.emotion_index || 0) + "%");
-      setText("rArg", data.dna.argument_type || "-");
-      setText("rSource", (data.dna.source_score || 0) + "/10");
-
-      var blindArr = data.blind.blind_spots || [];
-      setText("rBlindText", blindArr.join(" • ") || "-");
-      setText("rCounter", data.blind.counter_perspective || "-");
-      setText("rReply", data.blind.reply_draft || "-");
-
-      var scale = Math.min(1, Math.max(0.25, (Number(data.dna.emotion_index) || 40) / 100));
-      var p1 = "50," + Math.round(50 - 38 * scale);
-      var p2 = Math.round(50 + 32 * scale) + "," + Math.round(50 - 18 * scale);
-      var p3 = Math.round(50 + 28 * scale) + "," + Math.round(50 + 24 * scale);
-      var p4 = "50," + Math.round(50 + 36 * scale);
-      var p5 = Math.round(50 - 28 * scale) + "," + Math.round(50 + 24 * scale);
-      var p6 = Math.round(50 - 32 * scale) + "," + Math.round(50 - 18 * scale);
-      var poly = document.getElementById("radarPoly");
-      if (poly) poly.setAttribute("points", p1 + " " + p2 + " " + p3 + " " + p4 + " " + p5 + " " + p6);
-
-      goStep(3);
-    }
-
-    function wrapText(ctx, text, x, y, maxW, lh) {
-      var words = String(text || "").split(/\s+/);
-      var line = "";
-      var cy = y;
-      for (var i = 0; i < words.length; i++) {
-        var test = line ? line + " " + words[i] : words[i];
-        if (ctx.measureText(test).width > maxW && line) {
-          ctx.fillText(line, x, cy);
-          line = words[i];
-          cy += lh;
+      function onBack() {
+        if (step > 1) {
+          setStep(step - 1, false);
         } else {
-          line = test;
+          showNotice(lang === "ar" ? "أنت في البداية" : "At start");
         }
       }
-      if (line) {
-        ctx.fillText(line, x, cy);
-        cy += lh;
-      }
-      return cy;
-    }
 
-    function drawCardCanvas(d, loadedImg) {
-      var c = document.createElement("canvas");
-      c.width = 1080;
-      c.height = 1220;
-      var ctx = c.getContext("2d");
-
-      ctx.fillStyle = "#060913";
-      ctx.fillRect(0, 0, 1080, 1220);
-
-      if (loadedImg) {
-        ctx.save();
-        ctx.globalAlpha = 0.14;
-        ctx.drawImage(loadedImg, 40, 40, 1000, 1140);
-        ctx.restore();
+      function onQuickLogin(provider) {
+        var authEl = byId("authText");
+        if (authEl) {
+          authEl.textContent = provider;
+          authEl.dataset.loggedIn = "1";
+        }
+        setStep(2);
       }
 
-      ctx.strokeStyle = "rgba(139, 92, 246, 0.55)";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(36, 36, 1008, 1148);
+      function onImageChange(ev) {
+        var file = ev.target && ev.target.files && ev.target.files[0];
+        if (!file) return;
+        imgName = file.name;
+        var reader = new FileReader();
+        reader.onload = function () {
+          imgDataUrl = reader.result;
+          var prev = byId("imgPrev");
+          if (prev) {
+            prev.src = imgDataUrl;
+            prev.style.display = "block";
+          }
+          var im = new Image();
+          im.onload = function () { loadedImgObj = im; };
+          im.src = imgDataUrl;
+        };
+        reader.readAsDataURL(file);
+      }
 
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "bold 30px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("UNFOLDR", 540, 96);
+      function localAnalyze(txt) {
+        var clean = (txt || "").trim() || ("منشور مرفق: " + (imgName || "لقطة"));
+        var emo = Math.min(92, Math.max(25, (clean.length * 4 + 28) % 68 + 20));
+        var src = /[0-9٪%]/.test(clean) ? 5 : 2;
+        return {
+          dna: {
+            emotion_index: emo,
+            dominant_tone: emo > 60 ? "حماس مرتفع" : "طرح مباشر",
+            argument_type: /[0-9٪%]/.test(clean) ? "بيانات بلا سياق" : "استنتاج انفعالي غير موثق",
+            source_score: src
+          },
+          blind: {
+            reply_draft: "الطرح لافت، لكن قراءته بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
+          }
+        };
+      }
 
-      ctx.textAlign = "right";
-      ctx.fillStyle = "rgba(12, 19, 36, 0.92)";
-      ctx.fillRect(72, 130, 936, 255);
+      async function onAnalyze() {
+        var postEl = byId("postInput");
+        var authIn = byId("authorInput");
+        var rawPost = postEl ? postEl.value : "";
+        if (!rawPost.trim() && !imgDataUrl) {
+          showNotice(lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter post text");
+          return;
+        }
 
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 30px sans-serif";
-      ctx.fillText("بصمة المنشور", 976, 178);
+        authorName = (authIn && authIn.value.trim()) ? authIn.value.trim() : "@post";
+        postBody = rawPost.trim() || (imgName || "صورة منشور");
 
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "26px sans-serif";
-      ctx.fillText("مؤشر العاطفة: " + d.dna.emotion_index + "%", 976, 230);
-      ctx.fillText("نوع الحجة: " + d.dna.argument_type, 976, 280);
-      ctx.fillText("مقياس المصدرية: " + d.dna.source_score + "/10", 976, 330);
+        var modeEl = byId("aiMode");
+        var keyEl = byId("aiKey");
+        var mode = modeEl ? modeEl.value : "mvp";
+        var key = keyEl ? keyEl.value.trim() : "";
+        var data = localAnalyze(postBody);
 
-      ctx.fillStyle = "rgba(12, 19, 36, 0.92)";
-      ctx.fillRect(72, 405, 936, 330);
+        if (mode === "openai" && key) {
+          try {
+            var ask = async function (prompt) {
+              var r = await fetch("https://api.openai.com/v1/chat/completions", {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+                body: JSON.stringify({
+                  model: "gpt-4o-mini",
+                  temperature: 0.4,
+                  response_format: { type: "json_object" },
+                  messages: [{ role: "user", content: prompt.replace("{{POST_TEXT}}", postBody) }]
+                })
+              });
+              var j = await r.json();
+              return JSON.parse(j.choices[0].message.content);
+            };
+            var res = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
+            data = { dna: res[0], blind: res[1] };
+          } catch (e) {
+            data = localAnalyze(postBody);
+          }
+        }
 
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 30px sans-serif";
-      ctx.fillText("الخلاصة النقدية", 976, 452);
+        lastData = data;
+        var cardEl = byId("smartCardEl");
+        if (cardEl) {
+          cardEl.style.backgroundImage = imgDataUrl ? ('url("' + imgDataUrl + '")') : "none";
+        }
 
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "25px sans-serif";
-      var y = wrapText(ctx, "الزاوية العمياء: " + (d.blind.blind_spots || []).join(" • "), 976, 502, 870, 38);
-      wrapText(ctx, "الحجة المقابلة: " + (d.blind.counter_perspective || ""), 976, y + 18, 870, 38);
+        setTxt("cardAuthorName", authorName);
+        setTxt("cardPostBody", postBody);
+        setTxt("rEmotion", (data.dna.emotion_index || 0) + "%");
+        setTxt("rArg", data.dna.argument_type || "-");
+        setTxt("rSource", (data.dna.source_score || 0) + "/10");
+        setTxt("rReply", (data.blind && data.blind.reply_draft) || "-");
 
-      ctx.fillStyle = "rgba(17, 26, 48, 0.96)";
-      ctx.fillRect(72, 755, 936, 380);
-      ctx.strokeStyle = "rgba(24, 226, 178, 0.45)";
-      ctx.lineWidth = 2;
-      ctx.strokeRect(72, 755, 936, 380);
+        var scale = Math.min(1, Math.max(0.25, (Number(data.dna.emotion_index) || 40) / 100));
+        var p1 = "50," + Math.round(50 - 38 * scale);
+        var p2 = Math.round(50 + 32 * scale) + "," + Math.round(50 - 18 * scale);
+        var p3 = Math.round(50 + 28 * scale) + "," + Math.round(50 + 24 * scale);
+        var p4 = "50," + Math.round(50 + 36 * scale);
+        var p5 = Math.round(50 - 28 * scale) + "," + Math.round(50 + 24 * scale);
+        var p6 = Math.round(50 - 32 * scale) + "," + Math.round(50 - 18 * scale);
+        var poly = byId("radarPoly");
+        if (poly) poly.setAttribute("points", p1 + " " + p2 + " " + p3 + " " + p4 + " " + p5 + " " + p6);
 
-      ctx.fillStyle = "#18e2b2";
-      ctx.font = "bold 25px sans-serif";
-      ctx.fillText("المنشور المرفق", 976, 798);
+        setStep(3);
+      }
 
-      if (loadedImg) {
-        ctx.drawImage(loadedImg, 716, 820, 260, 170);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "25px sans-serif";
-        wrapText(ctx, sourceText, 680, 845, 580, 38);
-      } else {
-        ctx.fillStyle = "#ffffff";
+      function wrapCanvas(ctx, text, x, y, maxW, lh) {
+        var words = String(text || "").split(/\s+/);
+        var line = "";
+        var cy = y;
+        for (var i = 0; i < words.length; i++) {
+          var test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, x, cy);
+            line = words[i];
+            cy += lh;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          ctx.fillText(line, x, cy);
+          cy += lh;
+        }
+        return cy;
+      }
+
+      function onSaveCard() {
+        var d = lastData || localAnalyze(postBody || "Unfoldr");
+        var c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = 1080;
+        var ctx = c.getContext("2d");
+
+        ctx.fillStyle = "#060913";
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        if (loadedImgObj) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.drawImage(loadedImgObj, 0, 0, 1080, 1080);
+          ctx.restore();
+        }
+
+        ctx.fillStyle = "rgba(6, 10, 20, 0.72)";
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        ctx.strokeStyle = "rgba(139, 92, 246, 0.55)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, 1008, 1008);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "bold 32px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("UNFOLDR", 540, 96);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "rgba(13, 20, 38, 0.92)";
+        ctx.fillRect(72, 130, 936, 220);
+
+        ctx.fillStyle = "#18e2b2";
+        ctx.font = "bold 28px sans-serif";
+        ctx.fillText(authorName || "@post", 972, 178);
+
+        ctx.fillStyle = "#f8fafc";
         ctx.font = "27px sans-serif";
-        wrapText(ctx, sourceText, 976, 845, 870, 42);
+        wrapCanvas(ctx, postBody || "-", 972, 226, 870, 40);
+
+        ctx.fillStyle = "rgba(11, 17, 34, 0.94)";
+        ctx.fillRect(72, 385, 936, 610);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 34px sans-serif";
+        ctx.fillText("بصمة المنشور", 972, 442);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "30px sans-serif";
+        ctx.fillText("مؤشر العاطفة: " + d.dna.emotion_index + "%", 972, 520);
+        ctx.fillText("نوع الحجة: " + d.dna.argument_type, 972, 585);
+        ctx.fillText("مقياس المصدرية: " + d.dna.source_score + "/10", 972, 650);
+
+        // رسم بياني سداسي في الكانفس
+        var cx = 540, cy = 825, r = 135;
+        var sc = Math.min(1, Math.max(0.25, (Number(d.dna.emotion_index) || 40) / 100));
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (var k = 0; k < 6; k++) {
+          var ang = (Math.PI / 3) * k - Math.PI / 2;
+          var px = cx + r * Math.cos(ang);
+          var py = cy + r * Math.sin(ang);
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(24, 226, 178, 0.35)";
+        ctx.strokeStyle = "#18e2b2";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (var m = 0; m < 6; m++) {
+          var ang2 = (Math.PI / 3) * m - Math.PI / 2;
+          var rad = r * (0.35 + 0.65 * sc) * (m % 2 === 0 ? 1 : 0.78);
+          var vx = cx + rad * Math.cos(ang2);
+          var vy = cy + rad * Math.sin(ang2);
+          if (m === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        var a = document.createElement("a");
+        a.download = "unfoldr-card.png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+        showNotice(lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
       }
 
-      var a = document.createElement("a");
-      a.download = "unfoldr-card.png";
-      a.href = c.toDataURL("image/png");
-      a.click();
-      notify(lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
-    }
+      async function onCopyReply() {
+        var rEl = byId("rReply");
+        var txt = rEl ? rEl.textContent : "";
+        if (!txt || txt === "-") return;
+        try {
+          await navigator.clipboard.writeText(txt);
+        } catch (e) {
+          var ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showNotice(lang === "ar" ? "تم النسخ" : "Copied");
+      }
 
-    function saveCard() {
-      var inputEl = document.getElementById("postInput");
-      var d = lastData || mvpAnalyze(sourceText || (inputEl ? inputEl.value : "") || "Unfoldr");
-      if (imgDataUrl) {
-        var im = new Image();
-        im.onload = function () { drawCardCanvas(d, im); };
-        im.onerror = function () { drawCardCanvas(d, null); };
-        im.src = imgDataUrl;
+      function onResetPost() {
+        var postEl = byId("postInput");
+        var authIn = byId("authorInput");
+        if (postEl) postEl.value = "";
+        if (authIn) authIn.value = "";
+        imgDataUrl = "";
+        imgName = "";
+        loadedImgObj = null;
+        authorName = "";
+        postBody = "";
+        var prev = byId("imgPrev");
+        if (prev) {
+          prev.src = "";
+          prev.style.display = "none";
+        }
+        setStep(2);
+      }
+
+      function bindAll() {
+        if (byId("langBtn")) byId("langBtn").onclick = onToggleLanguage;
+        if (byId("aiToggleBtn")) byId("aiToggleBtn").onclick = function () {
+          var box = byId("aiBox");
+          if (box) box.classList.toggle("open");
+        };
+        if (byId("appleBtn")) byId("appleBtn").onclick = function () { onQuickLogin("App Store"); };
+        if (byId("googleBtn")) byId("googleBtn").onclick = function () { onQuickLogin("Google Play"); };
+        if (byId("imgInput")) byId("imgInput").onchange = onImageChange;
+        if (byId("analyzeBtn")) byId("analyzeBtn").onclick = onAnalyze;
+        if (byId("saveCardBtn")) byId("saveCardBtn").onclick = onSaveCard;
+        if (byId("toStep4Btn")) byId("toStep4Btn").onclick = function () { setStep(4); };
+        if (byId("rReply")) byId("rReply").onclick = onCopyReply;
+        if (byId("newPostBtn")) byId("newPostBtn").onclick = onResetPost;
+        if (byId("fixedBackBtn")) byId("fixedBackBtn").onclick = onBack;
+
+        window.addEventListener("popstate", function (ev) {
+          if (ev.state && ev.state.step) setStep(ev.state.step, false);
+          else if (step > 1) setStep(step - 1, false);
+        });
+
+        try { history.replaceState({ step: 1 }, "", "#step-1"); } catch (e) {}
+        applyLanguage();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindAll);
       } else {
-        drawCardCanvas(d, null);
+        bindAll();
       }
-    }
-
-    async function copyReply() {
-      var rEl = document.getElementById("rReply");
-      var txt = rEl ? rEl.textContent : "";
-      if (!txt || txt === "-") return;
-      try {
-        await navigator.clipboard.writeText(txt);
-      } catch (e) {
-        var ta = document.createElement("textarea");
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      notify(lang === "ar" ? "تم النسخ" : "Copied");
-    }
-
-    function resetPost() {
-      var inputEl = document.getElementById("postInput");
-      if (inputEl) inputEl.value = "";
-      imgDataUrl = "";
-      imgName = "";
-      sourceText = "";
-      var img = document.getElementById("imgPrev");
-      if (img) {
-        img.src = "";
-        img.style.display = "none";
-      }
-      goStep(2);
-    }
-
-    document.addEventListener("DOMContentLoaded", function () {
-      var langBtn = document.getElementById("langToggleBtn");
-      var appleBtn = document.getElementById("appleLoginBtn");
-      var googleBtn = document.getElementById("googleLoginBtn");
-      var backBtn = document.getElementById("fixedBackBtn");
-
-      if (langBtn) langBtn.addEventListener("click", toggleLang);
-      if (appleBtn) appleBtn.addEventListener("click", function () { quickLogin("App Store"); });
-      if (googleBtn) googleBtn.addEventListener("click", function () { quickLogin("Google Play"); });
-      if (backBtn) backBtn.addEventListener("click", goBack);
-
-      try {
-        var savedUser = localStorage.getItem("unfoldr_user");
-        if (savedUser) setText("authText", savedUser);
-        history.replaceState({ step: 1 }, "", "#step-1");
-      } catch (e) {}
-      renderLang();
-    });
+    })();
   </script>
 </body>
 </html>
