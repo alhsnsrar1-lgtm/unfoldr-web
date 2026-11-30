@@ -1,870 +1,178 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unfoldr — Intelligence Card</title>
-  <style>
-    :root {
-      --bg: #05070f;
-      --surface: rgba(15, 22, 41, 0.78);
-      --surface-strong: rgba(20, 29, 54, 0.94);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(24, 226, 178, 0.35);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --teal: #18e2b2;
-      --violet: #8b5cf6;
-      --sky: #38bdf8;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(139, 92, 246, 0.24), transparent 65%),
-        radial-gradient(ellipse 55% 35% at 85% 20%, rgba(24, 226, 178, 0.12), transparent 60%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
-      color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      padding: 16px 16px 92px;
-    }
-
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* الهيدر العلوي */
-    .header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 12px 14px;
-    }
-
-    .logo-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .logo {
-      font-size: 1.15rem;
-      font-weight: 900;
-      letter-spacing: 0.4px;
-      background: linear-gradient(90deg, #ffffff 0%, var(--teal) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .tagline {
-      font-size: 0.72rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .lang-chip {
-      background: rgba(24, 226, 178, 0.1);
-      color: var(--teal);
-      border: 1px solid rgba(24, 226, 178, 0.32);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .lang-chip:active {
-      transform: scale(0.96);
-      background: rgba(24, 226, 178, 0.2);
-    }
-
-    /* شريط التقدم */
-    .steps-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
-
-    .step-seg {
-      height: 5px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.16);
-      overflow: hidden;
-      transition: background 0.25s ease;
-    }
-
-    .step-seg.active {
-      background: linear-gradient(90deg, var(--violet), var(--teal));
-      box-shadow: 0 0 12px rgba(24, 226, 178, 0.35);
-    }
-
-    .status-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--muted);
-      padding: 0 4px;
-    }
-
-    .user-badge {
-      color: var(--teal);
-      font-weight: 700;
-    }
-
-    .toast {
-      display: none;
-      background: rgba(24, 226, 178, 0.12);
-      border: 1px solid rgba(24, 226, 178, 0.35);
-      color: #e2e8f0;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      text-align: center;
-    }
-
-    .toast.show {
-      display: block;
-    }
-
-    /* المراحل */
-    .stage {
-      display: none;
-      background: var(--surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
-    }
-
-    .stage.show {
-      display: flex;
-      animation: fadeUp 0.22s ease;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .hero-box {
-      text-align: center;
-      padding: 6px 4px 10px;
-    }
-
-    .hero-title {
-      font-size: 1.38rem;
-      font-weight: 900;
-      line-height: 1.35;
-    }
-
-    .hero-sub {
-      margin-top: 6px;
-      font-size: 0.92rem;
-      font-weight: 700;
-      color: var(--teal);
-    }
-
-    .section-label {
-      font-size: 0.86rem;
-      font-weight: 800;
-      color: #e2e8f0;
-    }
-
-    .btn {
-      width: 100%;
-      border-radius: 14px;
-      padding: 13px 16px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      cursor: pointer;
-      border: 1px solid transparent;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: transform 0.14s ease, opacity 0.14s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-apple {
-      background: #ffffff;
-      color: #070b14;
-    }
-
-    .btn-google {
-      background: var(--surface-strong);
-      color: #ffffff;
-      border-color: var(--border);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--violet) 0%, #0d9488 100%);
-      color: #ffffff;
-      box-shadow: 0 8px 24px rgba(13, 148, 136, 0.25);
-    }
-
-    .btn-ghost {
-      background: rgba(15, 23, 42, 0.85);
-      color: #e2e8f0;
-      border-color: var(--border);
-    }
-
-    .field, .textarea {
-      width: 100%;
-      background: rgba(6, 10, 20, 0.85);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
-      font-size: 0.88rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    .field:focus, .textarea:focus {
-      border-color: var(--border-glow);
-    }
-
-    .textarea {
-      min-height: 86px;
-      resize: vertical;
-      line-height: 1.5;
-    }
-
-    .dropzone {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1.5px dashed rgba(139, 92, 246, 0.45);
-      background: rgba(7, 11, 22, 0.72);
-      border-radius: 15px;
-      padding: 15px;
-      text-align: center;
-      cursor: pointer;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    input[type="file"] {
-      display: none;
-    }
-
-    .thumb-preview {
-      display: none;
-      width: 100%;
-      max-height: 165px;
-      object-fit: cover;
-      border-radius: 11px;
-      margin-top: 6px;
-    }
-
-    /* البطاقة الذكية */
-    .smart-card {
-      position: relative;
-      overflow: hidden;
-      border-radius: 22px;
-      border: 1px solid rgba(24, 226, 178, 0.28);
-      background-color: #070b16;
-      background-size: cover;
-      background-position: center;
-      padding: 15px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-    }
-
-    .smart-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(6, 10, 20, 0.72) 0%, rgba(6, 10, 20, 0.88) 100%);
-      z-index: 0;
-    }
-
-    .smart-card-inner {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-
-    .card-brand {
-      text-align: center;
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 1.4px;
-      color: var(--teal);
-    }
-
-    .post-top-box {
-      background: rgba(12, 19, 38, 0.86);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      border-radius: 15px;
-      padding: 11px 13px;
-    }
-
-    .post-author {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--teal);
-      margin-bottom: 4px;
-    }
-
-    .post-content {
-      font-size: 0.84rem;
-      line-height: 1.5;
-      color: #f8fafc;
-      word-break: break-word;
-    }
-
-    .dna-panel {
-      background: rgba(10, 16, 32, 0.9);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .dna-heading {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 10px;
-    }
-
-    .dna-layout {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .dna-stats {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: #cbd5e1;
-    }
-
-    .dna-stats strong {
-      color: #ffffff;
-    }
-
-    .radar-frame {
-      background: rgba(6, 10, 20, 0.85);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 13px;
-      padding: 6px;
-      display: grid;
-      place-items: center;
-    }
-
-    /* خانة الرد المباشرة أسفل البطاقة */
-    .reply-slot {
-      background: rgba(9, 14, 28, 0.95);
-      border: 1px solid rgba(24, 226, 178, 0.35);
-      border-radius: 15px;
-      padding: 14px;
-      font-size: 0.9rem;
-      line-height: 1.65;
-      color: #f8fafc;
-      cursor: pointer;
-      user-select: all;
-    }
-
-    /* شريط الرجوع الثابت بالأسفل */
-    .dock-back {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(5, 7, 15, 0.92);
-      backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 10px 16px;
-      z-index: 60;
-    }
-
-    .dock-back-inner {
-      max-width: 480px;
-      margin: 0 auto;
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>UNFOLDR — 2046</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{--teal:#00ffd0;--violet:#8b5cf6;--pink:#ff2e88;--glass:rgba(255,255,255,.06)}
+  body{min-height:100vh;background:#020208;color:#fff;font-family:system-ui,sans-serif;overflow-x:hidden}
+  /* خلفية عصبية متحركة */
+  .bg{position:fixed;inset:0;z-index:-1;background:
+    radial-gradient(600px 400px at 20% 0%,rgba(139,92,246,.35),transparent 60%),
+    radial-gradient(600px 400px at 90% 30%,rgba(0,255,208,.22),transparent 60%),
+    radial-gradient(800px 600px at 50% 100%,rgba(255,46,136,.18),transparent 60%),
+    #020208}
+  .bg::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at center,black 30%,transparent 80%)}
+  .app{max-width:480px;margin:0 auto;padding:18px 16px 110px;display:flex;flex-direction:column;gap:16px}
+  /* هيدر زجاجي عائم */
+  .header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:22px;background:var(--glass);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  .logo{font-size:22px;font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,#fff,#00ffd0,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .tag{font-size:11px;color:#94a3b8}
+  .lang{padding:8px 16px;border-radius:999px;border:1px solid rgba(0,255,208,.5);background:rgba(0,255,208,.1);color:#00ffd0;font-weight:800;cursor:pointer}
+  /* شريط تقدم نيون */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .seg{height:6px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+  .seg i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#00ffd0);box-shadow:0 0 16px #00ffd0;transition:.5s}
+  .seg.on i{width:100%}
+  .stage{display:none;flex-direction:column;gap:16px;padding:22px;border-radius:28px;background:rgba(10,12,28,.75);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .stage.show{display:flex;animation:up .35s ease}
+  @keyframes up{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+  .hero{text-align:center;padding:10px 0}
+  .hero h1{font-size:30px;line-height:1.25;font-weight:900}
+  .hero h1 span{background:linear-gradient(90deg,#00ffd0,#ff2e88);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{margin-top:8px;color:#00ffd0;font-weight:700}
+  /* بصمة تنبض */
+  .fp{width:120px;height:120px;margin:14px auto;border-radius:50%;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle,rgba(0,255,208,.25),transparent 70%);border:1px solid rgba(0,255,208,.35);box-shadow:0 0 0 0 rgba(0,255,208,.4);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,255,208,.45)}100%{box-shadow:0 0 0 28px rgba(0,255,208,0)}}
+  .btn{width:100%;padding:15px;border-radius:16px;border:0;font-weight:900;font-size:15px;cursor:pointer;display:flex;justify-content:center;gap:8px;transition:.15s}
+  .btn:active{transform:scale(.97)}
+  .white{background:#fff;color:#000}.ghost{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.15)}
+  .primary{background:linear-gradient(135deg,#8b5cf6,#00bfae,#00ffd0);color:#000;box-shadow:0 12px 30px rgba(0,255,208,.35)}
+  .field,.area{width:100%;padding:13px;border-radius:14px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);color:#fff;outline:none;font-family:inherit}
+  .area{min-height:90px;resize:vertical}
+  .field:focus,.area:focus{border-color:#00ffd0;box-shadow:0 0 0 3px rgba(0,255,208,.15)}
+  .drop{padding:18px;border:1.5px dashed rgba(139,92,246,.7);border-radius:18px;text-align:center;background:rgba(139,92,246,.08);cursor:pointer}
+  .drop img{width:100%;max-height:160px;object-fit:cover;border-radius:12px;margin-top:10px;display:none}
+  /* البطاقة 2046 */
+  .card{border-radius:26px;overflow:hidden;border:1px solid rgba(0,255,208,.35);background:#050816;position:relative}
+  .card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.92));z-index:0}
+  .card-in{position:relative;z-index:1;padding:16px;display:flex;flex-direction:column;gap:12px}
+  .brand{text-align:center;letter-spacing:4px;font-weight:900;color:#00ffd0;font-size:11px}
+  .postbox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:12px}
+  .author{color:#00ffd0;font-weight:800}.body{font-size:14px;line-height:1.6;margin-top:4px}
+  .dna{background:rgba(0,0,0,.6);border-radius:18px;padding:14px}
+  .bars{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .bar{height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#00ffd0,#ff2e88);border-radius:999px;transition:1s}
+  .row{display:flex;justify-content:space-between;font-size:13px;color:#cbd5e1}
+  .row b{color:#fff}
+  .reply{background:rgba(0,255,208,.12);border:1px solid rgba(0,255,208,.4);border-radius:16px;padding:14px;line-height:1.7;cursor:pointer}
+  .dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px;background:rgba(2,2,8,.85);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.1)}
+  .dock-in{max-width:480px;margin:auto}
+  .toast{display:none;text-align:center;background:rgba(0,255,208,.15);border:1px solid rgba(0,255,208,.4);padding:10px;border-radius:12px;font-weight:700;font-size:13px}
+  .toast.show{display:block}
+  canvas#helix{width:100%;height:90px}
+</style>
 </head>
 <body>
-  <main class="app">
-    <header class="header">
-      <div class="logo-wrap">
-        <span class="logo">UNFOLDR</span>
-        <span class="tagline" data-t="tagline">الذكاء التحليلي للمحتوى</span>
-      </div>
-      <button type="button" class="lang-chip" id="langBtn" data-t="langBtn">English</button>
-    </header>
+<div class="bg"></div>
+<main class="app">
+  <header class="header"><div><div class="logo">UNFOLDR</div><div class="tag" data-t="tag">الذكاء التحليلي للمحتوى • 2046</div></div><button class="lang" id="langBtn">English</button></header>
+  <div class="steps"><div class="seg on" id="seg1"><i></i></div><div class="seg" id="seg2"><i></i></div><div class="seg" id="seg3"><i></i></div></div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8"><span id="stepTxt">المرحلة 1 من 3</span><span id="userBadge" style="color:#00ffd0;font-weight:800">غير مسجل</span></div>
+  <div class="toast" id="toast"></div>
 
-    <div class="steps-bar">
-      <div class="step-seg active" id="seg1"></div>
-      <div class="step-seg" id="seg2"></div>
-      <div class="step-seg" id="seg3"></div>
-    </div>
+  <section class="stage show" id="stage1">
+    <div class="hero"><div class="fp">🧬</div><h1>اكتشف ما وراء <span>الضجيج</span> في ثوانٍ</h1><p>بصمة المنشور • تحليل عصبي • 2046</p></div>
+    <button class="btn white" id="appleBtn"> &nbsp; دخول عبر App Store</button>
+    <button class="btn ghost" id="googleBtn">G &nbsp; دخول عبر Google Play</button>
+  </section>
 
-    <div class="status-strip">
-      <span id="stepIndicator">المرحلة 1 من 3</span>
-      <span class="user-badge" id="userBadge" data-t="guest">غير مسجل</span>
-    </div>
+  <section class="stage" id="stage2">
+    <b>2. ارفع المنشور وخل الذكاء يفكك DNA حقه</b>
+    <input class="field" id="authorField" placeholder="اسم الحساب (اختياري)..." />
+    <label class="drop">📸 اضغط لرفع صورة المنشور — تصير خلفية البطاقة<input type="file" id="fileField" accept="image/*" hidden /><img id="thumbImg" /></label>
+    <textarea class="area" id="postField" placeholder="الصق نص المنشور هنا..."></textarea>
+    <button class="btn primary" id="analyzeBtn">⚡ فكك الـ DNA الحين</button>
+  </section>
 
-    <div class="toast" id="toastBox"></div>
-
-    <!-- المرحلة 1 -->
-    <section class="stage show" id="stage1">
-      <div class="hero-box">
-        <h1 class="hero-title" data-t="heroTitle">اكتشف ما وراء الضجيج في ثوانٍ</h1>
-        <p class="hero-sub" data-t="heroSub">بصمة المنشور والرسم التحليلي</p>
-      </div>
-
-      <div class="section-label" data-t="s1Title">1. تسجيل دخول سريع</div>
-
-      <button type="button" class="btn btn-apple" id="appleBtn">
-        <span data-t="appleText">دخول عبر App Store</span>
-      </button>
-
-      <button type="button" class="btn btn-google" id="googleBtn">
-        <span data-t="googleText">دخول عبر Google Play</span>
-      </button>
-    </section>
-
-    <!-- المرحلة 2 -->
-    <section class="stage" id="stage2">
-      <div class="section-label" data-t="s2Title">2. رفع صورة المنشور والتحليل</div>
-
-      <input type="text" class="field" id="authorField" placeholder="اسم الحساب أو المنشور (اختياري)..." />
-
-      <label class="dropzone" for="fileField">
-        <span data-t="uploadText">اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)</span>
-        <input type="file" id="fileField" accept="image/*" />
-        <img id="thumbImg" class="thumb-preview" alt="Preview" />
-      </label>
-
-      <textarea class="textarea" id="postField" placeholder="اكتب أو الصق نص المنشور هنا..."></textarea>
-
-      <button type="button" class="btn btn-primary" id="analyzeBtn" data-t="analyzeText">تحليل المنشور وإخراج البطاقة</button>
-    </section>
-
-    <!-- المرحلة 3 -->
-    <section class="stage" id="stage3">
-      <div class="section-label" data-t="s3Title">3. البطاقة الذكية</div>
-
-      <div class="smart-card" id="smartCard">
-        <div class="smart-card-inner">
-          <div class="card-brand">UNFOLDR</div>
-
-          <div class="post-top-box">
-            <div class="post-author" id="cardAuthor">@post</div>
-            <div class="post-content" id="cardBody">-</div>
-          </div>
-
-          <div class="dna-panel">
-            <div class="dna-heading" data-t="dnaTitle">بصمة المنشور</div>
-            <div class="dna-layout">
-              <div class="dna-stats">
-                <div><strong data-t="emoLbl">مؤشر العاطفة:</strong> <span id="emoVal">0%</span></div>
-                <div><strong data-t="argLbl">نوع الحجة:</strong> <span id="argVal">-</span></div>
-                <div><strong data-t="srcLbl">مقياس المصدرية:</strong> <span id="srcVal">0/10</span></div>
-              </div>
-              <div class="radar-frame">
-                <svg width="90" height="90" viewBox="0 0 100 100">
-                  <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" />
-                  <polygon points="50,27 70,38 70,62 50,73 30,62 30,38" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1" />
-                  <polygon id="radarShape" points="50,22 75,36 68,68 50,78 27,64 32,35" fill="rgba(24,226,178,0.34)" stroke="#18e2b2" stroke-width="2" />
-                </svg>
-              </div>
-            </div>
-          </div>
+  <section class="stage" id="stage3">
+    <b>3. البطاقة الذكية — UNFOLDR 2046</b>
+    <div class="card" id="smartCard"><div class="card-in">
+      <div class="brand">UNFOLDR • 2046</div>
+      <div class="postbox"><div class="author" id="cardAuthor">@post</div><div class="body" id="cardBody">-</div></div>
+      <div class="dna"><b>🧬 بصمة المنشور الحية</b><canvas id="helix"></canvas>
+        <div class="bars">
+          <div class="row"><span>مؤشر العاطفة</span><b id="emoVal">0%</b></div><div class="bar"><i id="emoBar" style="width:0%"></i></div>
+          <div class="row"><span>نوع الحجة</span><b id="argVal">-</b></div>
+          <div class="row"><span>مقياس المصدرية</span><b id="srcVal">0/10</b></div><div class="bar"><i id="srcBar" style="width:0%"></i></div>
         </div>
       </div>
+    </div></div>
+    <button class="btn ghost" id="saveBtn">💾 حفظ البطاقة 1080×1080</button>
+    <div class="reply" id="replyBox">-</div>
+    <button class="btn ghost" id="resetBtn">↻ تحليل منشور جديد</button>
+  </section>
+</main>
+<div class="dock"><div class="dock-in"><button class="btn ghost" id="backBtn">← رجوع</button></div></div>
 
-      <button type="button" class="btn btn-ghost" id="saveBtn" data-t="saveText">حفظ البطاقة في المعرض</button>
-
-      <div class="reply-slot" id="replyBox" title="Copy">-</div>
-
-      <button type="button" class="btn btn-ghost" id="resetBtn" data-t="resetText">تحليل منشور جديد</button>
-    </section>
-  </main>
-
-  <div class="dock-back">
-    <div class="dock-back-inner">
-      <button type="button" class="btn btn-ghost" id="backBtn" data-t="backText">رجوع</button>
-    </div>
-  </div>
-
-  <script>
-    (function () {
-      const I18N = {
-        ar: {
-          dir: "rtl",
-          lang: "ar",
-          langBtn: "English",
-          tagline: "الذكاء التحليلي للمحتوى",
-          guest: "غير مسجل",
-          heroTitle: "اكتشف ما وراء الضجيج في ثوانٍ",
-          heroSub: "بصمة المنشور والرسم التحليلي",
-          s1Title: "1. تسجيل دخول سريع",
-          appleText: "دخول عبر App Store",
-          googleText: "دخول عبر Google Play",
-          s2Title: "2. رفع صورة المنشور والتحليل",
-          uploadText: "اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)",
-          analyzeText: "تحليل المنشور وإخراج البطاقة",
-          s3Title: "3. البطاقة الذكية",
-          dnaTitle: "بصمة المنشور",
-          emoLbl: "مؤشر العاطفة:",
-          argLbl: "نوع الحجة:",
-          srcLbl: "مقياس المصدرية:",
-          saveText: "حفظ البطاقة في المعرض",
-          resetText: "تحليل منشور جديد",
-          backText: "رجوع",
-          stepFmt: (n) => `المرحلة ${n} من 3`,
-          switchedToast: "تم التبديل إلى العربية"
-        },
-        en: {
-          dir: "ltr",
-          lang: "en",
-          langBtn: "العربية",
-          tagline: "Analytical Content Intelligence",
-          guest: "Guest",
-          heroTitle: "Uncover What Lies Beneath the Noise",
-          heroSub: "Post DNA & Visual Chart",
-          s1Title: "1. Quick Sign-In",
-          appleText: "Continue with App Store",
-          googleText: "Continue with Google Play",
-          s2Title: "2. Upload Post Image & Analyze",
-          uploadText: "Tap to upload post image (becomes card background)",
-          analyzeText: "Analyze Post & Generate Card",
-          s3Title: "3. Smart Card",
-          dnaTitle: "Post DNA",
-          emoLbl: "Emotion Index:",
-          argLbl: "Argument Type:",
-          srcLbl: "Source Score:",
-          saveText: "Save Card to Gallery",
-          resetText: "Analyze New Post",
-          backText: "Back",
-          stepFmt: (n) => `Step ${n} of 3`,
-          switchedToast: "Switched to English"
-        }
-      };
-
-      const state = {
-        lang: "ar",
-        step: 1,
-        user: "",
-        imgData: "",
-        imgEl: null,
-        author: "@post",
-        body: "",
-        analysis: null
-      };
-
-      const $ = (id) => document.getElementById(id);
-
-      function showToast(msg) {
-        const box = $("toastBox");
-        if (!box) return;
-        box.textContent = msg;
-        box.classList.add("show");
-        clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => box.classList.remove("show"), 2000);
-      }
-
-      function applyLang() {
-        const dict = I18N[state.lang] || I18N.ar;
-        document.documentElement.dir = dict.dir;
-        document.documentElement.lang = dict.lang;
-
-        document.querySelectorAll("[data-t]").forEach((el) => {
-          const key = el.getAttribute("data-t");
-          if (key === "guest" && state.user) {
-            el.textContent = state.user;
-          } else if (dict[key]) {
-            el.textContent = dict[key];
-          }
-        });
-
-        if ($("stepIndicator")) {
-          $("stepIndicator").textContent = dict.stepFmt(state.step);
-        }
-      }
-
-      function goStep(n, pushState = true) {
-        state.step = Math.min(3, Math.max(1, n));
-        [1, 2, 3].forEach((idx) => {
-          const st = $("stage" + idx);
-          const sg = $("seg" + idx);
-          if (st) st.classList.toggle("show", idx === state.step);
-          if (sg) sg.classList.toggle("active", idx <= state.step);
-        });
-        applyLang();
-        if (pushState) {
-          try {
-            history.pushState({ step: state.step }, "", "#step-" + state.step);
-          } catch (_) {}
-        }
-      }
-
-      function analyzePost(text) {
-        const clean = (text || "").trim() || "منشور مرفق";
-        const hasNum = /[0-9٪%]/.test(clean);
-        const emo = Math.min(92, Math.max(24, ((clean.length * 7 + 29) % 68) + 20));
-        const src = hasNum ? 5 : 2;
-        const arg = hasNum ? "مؤشرات رقمية بلا سياق" : "طرح انفعالي غير موثق";
-        const reply = "الزاوية واضحة، لكن قراءتها بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم.";
-        return { emo, src, arg, reply };
-      }
-
-      function paintRadar(emo) {
-        const poly = $("radarShape");
-        if (!poly) return;
-        const s = Math.min(1, Math.max(0.25, (Number(emo) || 40) / 100));
-        const pts = [
-          `50,${Math.round(50 - 38 * s)}`,
-          `${Math.round(50 + 32 * s)},${Math.round(50 - 18 * s)}`,
-          `${Math.round(50 + 28 * s)},${Math.round(50 + 24 * s)}`,
-          `50,${Math.round(50 + 36 * s)}`,
-          `${Math.round(50 - 28 * s)},${Math.round(50 + 24 * s)}`,
-          `${Math.round(50 - 32 * s)},${Math.round(50 - 18 * s)}`
-        ];
-        poly.setAttribute("points", pts.join(" "));
-      }
-
-      function handleAnalyze() {
-        const raw = ($("postField")?.value || "").trim();
-        if (!raw && !state.imgData) {
-          showToast(state.lang === "ar" ? "اكتب نص المنشور أو ارفع صورة" : "Enter text or upload an image");
-          return;
-        }
-
-        state.author = ($("authorField")?.value || "").trim() || "@post";
-        state.body = raw || "منشور مصوّر";
-        state.analysis = analyzePost(state.body);
-
-        const card = $("smartCard");
-        if (card) {
-          card.style.backgroundImage = state.imgData ? `url("${state.imgData}")` : "none";
-        }
-        if ($("cardAuthor")) $("cardAuthor").textContent = state.author;
-        if ($("cardBody")) $("cardBody").textContent = state.body;
-        if ($("emoVal")) $("emoVal").textContent = state.analysis.emo + "%";
-        if ($("argVal")) $("argVal").textContent = state.analysis.arg;
-        if ($("srcVal")) $("srcVal").textContent = state.analysis.src + "/10";
-        if ($("replyBox")) $("replyBox").textContent = state.analysis.reply;
-
-        paintRadar(state.analysis.emo);
-        goStep(3);
-      }
-
-      function handleSave() {
-        const d = state.analysis || analyzePost(state.body || "Unfoldr");
-        const canvas = document.createElement("canvas");
-        canvas.width = 1080;
-        canvas.height = 1080;
-        const ctx = canvas.getContext("2d");
-
-        ctx.fillStyle = "#060913";
-        ctx.fillRect(0, 0, 1080, 1080);
-
-        if (state.imgEl) {
-          ctx.save();
-          ctx.globalAlpha = 0.24;
-          ctx.drawImage(state.imgEl, 0, 0, 1080, 1080);
-          ctx.restore();
-        }
-
-        ctx.fillStyle = "rgba(6, 10, 20, 0.72)";
-        ctx.fillRect(0, 0, 1080, 1080);
-
-        ctx.strokeStyle = "rgba(24, 226, 178, 0.45)";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(36, 36, 1008, 1008);
-
-        ctx.fillStyle = "#18e2b2";
-        ctx.font = "bold 30px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("UNFOLDR", 540, 92);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "rgba(13, 20, 38, 0.92)";
-        ctx.fillRect(72, 130, 936, 210);
-
-        ctx.fillStyle = "#18e2b2";
-        ctx.font = "bold 28px sans-serif";
-        ctx.fillText(state.author, 972, 178);
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "26px sans-serif";
-        ctx.fillText((state.body || "").slice(0, 88), 972, 228);
-
-        ctx.fillStyle = "rgba(11, 17, 34, 0.94)";
-        ctx.fillRect(72, 370, 936, 630);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 34px sans-serif";
-        ctx.fillText("بصمة المنشور", 972, 428);
-
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "30px sans-serif";
-        ctx.fillText("مؤشر العاطفة: " + d.emo + "%", 972, 505);
-        ctx.fillText("نوع الحجة: " + d.arg, 972, 565);
-        ctx.fillText("مقياس المصدرية: " + d.src + "/10", 972, 625);
-
-        const cx = 540, cy = 830, r = 130;
-        const sc = Math.min(1, Math.max(0.25, (Number(d.emo) || 40) / 100));
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const ang = (Math.PI / 3) * i - Math.PI / 2;
-          const px = cx + r * Math.cos(ang);
-          const py = cy + r * Math.sin(ang);
-          if (i === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-
-        ctx.fillStyle = "rgba(24, 226, 178, 0.34)";
-        ctx.strokeStyle = "#18e2b2";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        for (let i = 0; i < 6; i++) {
-          const ang = (Math.PI / 3) * i - Math.PI / 2;
-          const rad = r * (0.35 + 0.65 * sc) * (i % 2 === 0 ? 1 : 0.78);
-          const vx = cx + rad * Math.cos(ang);
-          const vy = cy + rad * Math.sin(ang);
-          if (i === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        const link = document.createElement("a");
-        link.download = "unfoldr-card.png";
-        link.href = canvas.toDataURL("image/png");
-        link.click();
-        showToast(state.lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
-      }
-
-      function handleCopy() {
-        const txt = $("replyBox")?.textContent || "";
-        if (!txt || txt === "-") return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).catch(() => {});
-        }
-        showToast(state.lang === "ar" ? "تم النسخ" : "Copied");
-      }
-
-      function handleReset() {
-        if ($("postField")) $("postField").value = "";
-        if ($("authorField")) $("authorField").value = "";
-        if ($("fileField")) $("fileField").value = "";
-        if ($("thumbImg")) {
-          $("thumbImg").src = "";
-          $("thumbImg").style.display = "none";
-        }
-        state.imgData = "";
-        state.imgEl = null;
-        state.body = "";
-        goStep(2);
-      }
-
-      $("langBtn")?.addEventListener("click", () => {
-        state.lang = state.lang === "ar" ? "en" : "ar";
-        applyLang();
-        showToast(I18N[state.lang].switchedToast);
-      });
-
-      $("appleBtn")?.addEventListener("click", () => {
-        state.user = "App Store";
-        goStep(2);
-      });
-
-      $("googleBtn")?.addEventListener("click", () => {
-        state.user = "Google Play";
-        goStep(2);
-      });
-
-      $("fileField")?.addEventListener("change", (ev) => {
-        const file = ev.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
-          state.imgData = reader.result;
-          const thumb = $("thumbImg");
-          if (thumb) {
-            thumb.src = state.imgData;
-            thumb.style.display = "block";
-          }
-          const img = new Image();
-          img.onload = () => { state.imgEl = img; };
-          img.src = state.imgData;
-        };
-        reader.readAsDataURL(file);
-      });
-
-      $("analyzeBtn")?.addEventListener("click", handleAnalyze);
-      $("saveBtn")?.addEventListener("click", handleSave);
-      $("replyBox")?.addEventListener("click", handleCopy);
-      $("resetBtn")?.addEventListener("click", handleReset);
-
-      $("backBtn")?.addEventListener("click", () => {
-        if (state.step > 1) {
-          goStep(state.step - 1, false);
-        } else {
-          showToast(state.lang === "ar" ? "أنت في البداية" : "At start");
-        }
-      });
-
-      window.addEventListener("popstate", (ev) => {
-        if (ev.state && ev.state.step) {
-          goStep(ev.state.step, false);
-        } else if (state.step > 1) {
-          goStep(state.step - 1, false);
-        }
-      });
-
-      try {
-        history.replaceState({ step: 1 }, "", "#step-1");
-      } catch (_) {}
-
-      applyLang();
-    })();
-  </script>
+<script>
+const $=id=>document.getElementById(id);
+let lang='ar',step=1,imgData='',imgEl=null,analysis=null;
+const T={ar:{tag:'الذكاء التحليلي للمحتوى • 2046',step:n=>`المرحلة ${n} من 3`},en:{tag:'Analytical Intelligence • 2046',step:n=>`Step ${n} of 3`}};
+function toast(m){let b=$('toast');b.textContent=m;b.classList.add('show');setTimeout(()=>b.classList.remove('show'),2000)}
+function go(n){step=Math.max(1,Math.min(3,n));[1,2,3].forEach(i=>{$('stage'+i).classList.toggle('show',i===step);$('seg'+i).classList.toggle('on',i<=step)});$('stepTxt').textContent=T[lang].step(step)}
+function analyze(text){
+  let clean=text.trim()||'منشور مرفق';
+  let hasNum=/[0-9]/.test(clean), hasQ=/\?|لماذا|كيف|هل/.test(clean), hasSrc=/مصدر|دراسة|رابط|وفق/.test(clean);
+  let emo=Math.min(92,Math.max(24, (clean.length*7+29)%68+20));
+  let src= hasSrc?8 : hasNum?5 : 2;
+  let arg= hasSrc?'حجة موثقة بمصدر' : hasNum?'أرقام بلا سياق كامل' : hasQ?'سؤال يفتح نقاش' : 'طرح انفعالي غير موثق';
+  let reply='الزاوية واضحة، لكن قراءتها بدقة تحتاج السياق الكامل والمقايضات قبل الجزم — هذا بالضبط اللي يكشفه UNFOLDR.';
+  return {emo,src,arg,reply}
+}
+// DNA متحرك
+function drawHelix(emo){
+  let c=$('helix'),ctx=c.getContext('2d');c.width=c.offsetWidth*2;c.height=90*2;
+  let t=0;function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    for(let x=0;x<c.width;x+=14){
+      let y1=90 + Math.sin((x/22)+t)*55, y2=90 - Math.sin((x/22)+t)*55;
+      ctx.strokeStyle='rgba(255,255,255,.18)';ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x,y2);ctx.stroke();
+      ctx.fillStyle='#00ffd0';ctx.beginPath();ctx.arc(x,y1,4,0,7);ctx.fill();
+      ctx.fillStyle='#ff2e88';ctx.beginPath();ctx.arc(x,y2,4,0,7);ctx.fill();
+    } t+=0.06; requestAnimationFrame(loop);
+  } loop();
+}
+drawHelix();
+$('langBtn').onclick=()=>{lang=lang==='ar'?'en':'ar';document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('langBtn').textContent=lang==='ar'?'English':'العربية';$('stepTxt').textContent=T[lang].step(step);toast(lang==='ar'?'تم التبديل إلى العربية':'Switched to English')}
+$('appleBtn').onclick=()=>{$('userBadge').textContent='App Store';go(2)}
+$('googleBtn').onclick=()=>{$('userBadge').textContent='Google Play';go(2)}
+$('fileField').onchange=e=>{
+  let f=e.target.files[0];if(!f)return;let r=new FileReader();
+  r.onload=()=>{imgData=r.result;let th=$('thumbImg');th.src=imgData;th.style.display='block';let im=new Image();im.onload=()=>imgEl=im;im.src=imgData};r.readAsDataURL(f)
+};
+$('analyzeBtn').onclick=()=>{
+  let raw=$('postField').value.trim();
+  if(!raw && !imgData){toast('اكتب نص أو ارفع صورة');return}
+  let author=$('authorField').value.trim()||'@post';
+  analysis=analyze(raw||'منشور مصوّر');
+  $('cardAuthor').textContent=author;$('cardBody').textContent=raw||'منشور مصوّر';
+  $('emoVal').textContent=analysis.emo+'%';$('argVal').textContent=analysis.arg;$('srcVal').textContent=analysis.src+'/10';
+  setTimeout(()=>{$('emoBar').style.width=analysis.emo+'%';$('srcBar').style.width=(analysis.src*10)+'%';},100);
+  $('replyBox').textContent=analysis.reply;
+  $('smartCard').style.backgroundImage=imgData?`url(${imgData})`:'none';$('smartCard').style.backgroundSize='cover';$('smartCard').style.backgroundPosition='center';
+  go(3)
+};
+$('saveBtn').onclick=()=>{
+  let d=analysis||analyze('Unfoldr');let cv=document.createElement('canvas');cv.width=1080;cv.height=1080;let ctx=cv.getContext('2d');
+  ctx.fillStyle='#050816';ctx.fillRect(0,0,1080,1080);
+  if(imgEl){ctx.save();ctx.globalAlpha=.25;ctx.drawImage(imgEl,0,0,1080,1080);ctx.restore()}
+  ctx.fillStyle='rgba(0,0,0,.72)';ctx.fillRect(0,0,1080,1080);
+  ctx.strokeStyle='#00ffd0';ctx.lineWidth=4;ctx.strokeRect(36,36,1008,1008);
+  ctx.fillStyle='#00ffd0';ctx.font='bold 32px sans-serif';ctx.textAlign='center';ctx.fillText('UNFOLDR • 2046',540,95);
+  ctx.fillStyle='#fff';ctx.font='bold 30px sans-serif';ctx.textAlign='right';ctx.fillText($('cardAuthor').textContent,970,180);
+  ctx.font='26px sans-serif';ctx.fillText(($('cardBody').textContent||'').slice(0,80),970,230);
+  ctx.fillStyle='#00ffd0';ctx.font='bold 30px sans-serif';ctx.fillText('بصمة المنشور: عاطفة '+d.emo+'% • مصدرية '+d.src+'/10',970,360);
+  ctx.fillStyle='#fff';ctx.font='28px sans-serif';ctx.fillText(d.arg,970,410);
+  let a=document.createElement('a');a.download='unfoldr-2046.png';a.href=cv.toDataURL();a.click();toast('تم حفظ بطاقة 2046')
+};
+$('replyBox').onclick=()=>{navigator.clipboard?.writeText($('replyBox').textContent);toast('تم النسخ')}
+$('resetBtn').onclick=()=>{$('postField').value='';$('authorField').value='';$('fileField').value='';imgData='';imgEl=null;go(2)}
+$('backBtn').onclick=()=>{if(step>1)go(step-1);else toast('أنت في البداية')}
+go(1)
+</script>
 </body>
 </html>
