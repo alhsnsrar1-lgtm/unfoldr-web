@@ -28,7 +28,7 @@
       background-size: 100% 100%, 34px 34px, 34px 34px;
       color: var(--text-main);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      padding: 16px 16px 86px;
+      padding: 14px 14px 84px;
     }
 
     .wrap {
@@ -36,7 +36,7 @@
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .topbar {
@@ -46,8 +46,8 @@
       gap: 10px;
     }
 
-    .brand-title { font-size: 1.18rem; font-weight: 800; }
-    .brand-sub { font-size: 0.76rem; color: var(--accent-teal); font-weight: 700; }
+    .brand-title { font-size: 1.15rem; font-weight: 800; }
+    .brand-sub { font-size: 0.75rem; color: var(--accent-teal); font-weight: 700; }
 
     .top-actions { display: flex; gap: 8px; }
 
@@ -56,8 +56,8 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 0.8rem;
+      padding: 6px 12px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -81,7 +81,7 @@
     .meta-row {
       display: flex;
       justify-content: space-between;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
     }
 
@@ -89,25 +89,25 @@
       display: none;
       background: rgba(12, 18, 34, 0.95);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
+      border-radius: 18px;
+      padding: 15px;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     .panel.active { display: flex; }
 
     .hero { text-align: center; }
-    h1 { font-size: 1.45rem; font-weight: 800; line-height: 1.3; }
-    .sub-teal { color: var(--accent-teal); font-size: 1.12rem; font-weight: 800; margin-top: 4px; display: block; }
+    h1 { font-size: 1.4rem; font-weight: 800; line-height: 1.3; }
+    .sub-teal { color: var(--accent-teal); font-size: 1.08rem; font-weight: 800; margin-top: 4px; display: block; }
 
-    .step-heading { font-size: 1rem; font-weight: 800; }
+    .step-heading { font-size: 0.96rem; font-weight: 800; }
 
     .auth-btn {
       width: 100%;
       border-radius: 14px;
-      padding: 14px;
-      font-size: 0.95rem;
+      padding: 13px;
+      font-size: 0.94rem;
       font-weight: 800;
       cursor: pointer;
       border: 1px solid var(--border);
@@ -123,12 +123,12 @@
     .upload-label {
       display: block;
       border: 1.5px dashed rgba(139, 92, 246, 0.5);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 14px;
+      padding: 14px;
       text-align: center;
       cursor: pointer;
       background: rgba(8, 13, 26, 0.8);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     input[type="file"] { display: none; }
@@ -136,10 +136,10 @@
     .preview-img {
       display: none;
       margin-top: 10px;
-      max-height: 200px;
+      max-height: 180px;
       width: 100%;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 10px;
     }
 
     textarea, input[type="password"], select {
@@ -148,21 +148,21 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 0.9rem;
+      padding: 10px 12px;
+      font-size: 0.88rem;
       font-family: inherit;
     }
 
-    textarea { min-height: 86px; resize: vertical; }
+    textarea { min-height: 82px; resize: vertical; }
 
     .main-btn {
       width: 100%;
       background: linear-gradient(90deg, #6d28d9, #0d9488);
       color: #ffffff;
       border: none;
-      border-radius: 14px;
-      padding: 13px;
-      font-size: 0.95rem;
+      border-radius: 13px;
+      padding: 12px;
+      font-size: 0.92rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -173,90 +173,79 @@
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 11px;
-      font-size: 0.88rem;
+      padding: 10px;
+      font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* البطاقة الذكية المستوحاة من التصميم المرفق */
+    /* البطاقة الذكية المضغوطة: التحليل أولاً ثم المنشور بارز تحته مع لمسة خلفية خفيفة */
     .unfoldr-card {
       position: relative;
       overflow: hidden;
       background: #070b16;
       border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 20px;
-      padding: 14px;
+      border-radius: 18px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      z-index: 1;
     }
 
-    .card-bg-layer {
+    .card-backdrop-wash {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.14;
+      filter: blur(2px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-layer {
       position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      background: #0c1326;
-      padding: 10px;
-    }
-
-    .card-bg-img {
-      display: none;
-      width: 100%;
-      max-height: 150px;
-      object-fit: cover;
-      border-radius: 10px;
-      opacity: 0.42;
-      margin-bottom: 8px;
-    }
-
-    .card-bg-img.has-img { display: block; }
-
-    .source-post-quote {
-      font-size: 0.8rem;
-      line-height: 1.5;
-      color: #e2e8f0;
-      background: rgba(5, 8, 17, 0.72);
-      border-radius: 10px;
-      padding: 8px 10px;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
     .card-top-badge {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.6px;
       color: #cbd5e1;
-      padding-bottom: 4px;
     }
 
     .card-block {
-      background: rgba(13, 20, 38, 0.92);
+      background: rgba(12, 19, 36, 0.88);
       border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 14px;
-      padding: 11px 12px;
+      border-radius: 12px;
+      padding: 9px 11px;
     }
 
     .block-head {
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       font-weight: 800;
       color: #ffffff;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     .dna-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 10px;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 8px;
       align-items: center;
     }
 
     .dna-lines {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      font-size: 0.78rem;
+      gap: 5px;
+      font-size: 0.75rem;
       color: #cbd5e1;
     }
 
@@ -267,19 +256,55 @@
       place-items: center;
       background: rgba(7, 11, 22, 0.85);
       border: 1px solid rgba(148, 163, 184, 0.14);
-      border-radius: 12px;
-      padding: 6px;
+      border-radius: 10px;
+      padding: 4px;
     }
 
     .critique-text {
-      font-size: 0.8rem;
-      line-height: 1.55;
+      font-size: 0.76rem;
+      line-height: 1.45;
       color: #cbd5e1;
     }
 
     .critique-text strong { color: #ffffff; }
 
-    /* خانة الرد الذكي أسفل البطاقة بدون زر أو كلمة "الرد الذكي" */
+    /* المنشور بارز تحت التحليل */
+    .featured-post-box {
+      background: rgba(17, 26, 48, 0.96);
+      border: 1px solid rgba(24, 226, 178, 0.35);
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .featured-post-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
+
+    .featured-post-img {
+      display: none;
+      width: 100%;
+      max-height: 125px;
+      object-fit: cover;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .featured-post-img.has-img { display: block; }
+
+    .featured-post-text {
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* خانة الرد أسفل البطاقة بدون زر أو كلمة "الرد الذكي" */
     .plain-reply-slot {
       background: #090e1c;
       border: 1px solid rgba(24, 226, 178, 0.35);
@@ -300,15 +325,13 @@
       right: 0;
       background: rgba(6, 10, 20, 0.95);
       border-top: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 14px;
       z-index: 50;
     }
 
     .fixed-back-inner {
       max-width: 490px;
       margin: 0 auto;
-      display: flex;
-      gap: 10px;
     }
 
     .fixed-back-btn {
@@ -337,8 +360,8 @@
       border: 1px solid rgba(24, 226, 178, 0.45);
       color: var(--text-main);
       border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 0.82rem;
+      padding: 8px 12px;
+      font-size: 0.8rem;
       text-align: center;
       display: none;
     }
@@ -405,7 +428,7 @@
       <div class="step-heading" id="l_s2">2. رفع صورة المنشور والتحليل</div>
 
       <label class="upload-label" for="imgInput">
-        <span id="l_upload">اضغط لرفع صورة المنشور (تُدمج في البطاقة)</span>
+        <span id="l_upload">اضغط لرفع صورة المنشور</span>
         <input type="file" id="imgInput" accept="image/*" onchange="handleImage(event)" />
         <img id="imgPrev" class="preview-img" alt="Preview" />
       </label>
@@ -415,41 +438,47 @@
       <button type="button" class="main-btn" id="l_analyze" onclick="runAnalysis()">تحليل المنشور وإخراج البطاقة</button>
     </div>
 
-    <!-- المرحلة 3: البطاقة الذكية -->
+    <!-- المرحلة 3: البطاقة الذكية المضغوطة -->
     <div class="panel" id="p3">
       <div class="step-heading" id="l_s3">3. البطاقة الذكية</div>
 
       <div class="unfoldr-card">
-        <div class="card-top-badge">UNFOLDR</div>
+        <div class="card-backdrop-wash" id="cardBackdropWash"></div>
 
-        <div class="card-bg-layer">
-          <img id="cardBgImg" class="card-bg-img" alt="Source post" />
-          <div class="source-post-quote" id="cardPostQuote">—</div>
-        </div>
+        <div class="card-layer">
+          <div class="card-top-badge">UNFOLDR</div>
 
-        <div class="card-block">
-          <div class="block-head" id="l_dnaHead">بصمة المنشور</div>
-          <div class="dna-grid">
-            <div class="dna-lines">
-              <div><strong id="l_emoLbl">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
-              <div><strong id="l_argLbl">نوع الحجة:</strong> <span id="rArg">—</span></div>
-              <div><strong id="l_srcLbl">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
-            </div>
-            <div class="radar-box">
-              <svg id="radarSvg" width="96" height="96" viewBox="0 0 100 100">
-                <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5"/>
-                <polygon points="50,26 70,38 70,62 50,74 30,62 30,38" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
-                <polygon id="radarPoly" points="50,22 76,36 68,68 50,78 26,64 32,35" fill="rgba(24,226,178,0.35)" stroke="#18e2b2" stroke-width="2"/>
-              </svg>
+          <div class="card-block">
+            <div class="block-head" id="l_dnaHead">بصمة المنشور</div>
+            <div class="dna-grid">
+              <div class="dna-lines">
+                <div><strong id="l_emoLbl">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
+                <div><strong id="l_argLbl">نوع الحجة:</strong> <span id="rArg">—</span></div>
+                <div><strong id="l_srcLbl">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
+              </div>
+              <div class="radar-box">
+                <svg width="86" height="86" viewBox="0 0 100 100">
+                  <polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5"/>
+                  <polygon points="50,26 70,38 70,62 50,74 30,62 30,38" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+                  <polygon id="radarPoly" points="50,22 76,36 68,68 50,78 26,64 32,35" fill="rgba(24,226,178,0.35)" stroke="#18e2b2" stroke-width="2"/>
+                </svg>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div class="card-block">
-          <div class="block-head" id="l_critHead">الخلاصة النقدية</div>
-          <div class="critique-text">
-            <div><strong id="l_blindLbl">الزاوية العمياء:</strong> <span id="rBlindText">—</span></div>
-            <div style="margin-top:6px;"><strong id="l_cntLbl">الحجة المقابلة:</strong> <span id="rCounter">—</span></div>
+          <div class="card-block">
+            <div class="block-head" id="l_critHead">الخلاصة النقدية</div>
+            <div class="critique-text">
+              <div><strong id="l_blindLbl">الزاوية العمياء:</strong> <span id="rBlindText">—</span></div>
+              <div style="margin-top:4px;"><strong id="l_cntLbl">الحجة المقابلة:</strong> <span id="rCounter">—</span></div>
+            </div>
+          </div>
+
+          <!-- المنشور بارز أسفل التحليل -->
+          <div class="featured-post-box">
+            <div class="featured-post-label" id="l_postBadge">المنشور المرفق</div>
+            <img id="featuredPostImg" class="featured-post-img" alt="Attached post" />
+            <div class="featured-post-text" id="featuredPostText">—</div>
           </div>
         </div>
       </div>
@@ -458,7 +487,7 @@
       <button type="button" class="main-btn" id="l_next4" onclick="goStep(4)">متابعة ←</button>
     </div>
 
-    <!-- المرحلة 4: خانة الرد أسفل البطاقة بدون زر أو عنوان "الرد الذكي" -->
+    <!-- المرحلة 4: خانة الرد أسفل البطاقة بدون زر أو كلمة "الرد الذكي" -->
     <div class="panel" id="p4">
       <div class="plain-reply-slot" id="rReply" onclick="copyReply()" title="Copy">—</div>
       <button type="button" class="sec-btn" id="l_new" onclick="resetPost()">تحليل منشور جديد</button>
@@ -535,7 +564,7 @@ Return ONLY valid JSON matching this exact schema:
         apple: "دخول عبر App Store",
         google: "دخول عبر Google Play",
         s2: "2. رفع صورة المنشور والتحليل",
-        upload: "اضغط لرفع صورة المنشور (تُدمج في البطاقة)",
+        upload: "اضغط لرفع صورة المنشور",
         analyze: "تحليل المنشور وإخراج البطاقة",
         s3: "3. البطاقة الذكية",
         dnaHead: "بصمة المنشور",
@@ -545,6 +574,7 @@ Return ONLY valid JSON matching this exact schema:
         critHead: "الخلاصة النقدية",
         blindLbl: "الزاوية العمياء:",
         cntLbl: "الحجة المقابلة:",
+        postBadge: "المنشور المرفق",
         save: "💾 حفظ البطاقة في المعرض",
         next4: "متابعة ←",
         newPost: "تحليل منشور جديد",
@@ -561,7 +591,7 @@ Return ONLY valid JSON matching this exact schema:
         apple: "Continue with App Store",
         google: "Continue with Google Play",
         s2: "2. Upload Post Image & Analyze",
-        upload: "Tap to upload post image (embedded in card)",
+        upload: "Tap to upload post image",
         analyze: "Analyze Post & Generate Card",
         s3: "3. Smart Card",
         dnaHead: "Post DNA",
@@ -571,6 +601,7 @@ Return ONLY valid JSON matching this exact schema:
         critHead: "Critical Verdict",
         blindLbl: "BlindSpot:",
         cntLbl: "Counter Perspective:",
+        postBadge: "Attached Post",
         save: "💾 Save Card to Gallery",
         next4: "Continue →",
         newPost: "Analyze New Post",
@@ -617,6 +648,7 @@ Return ONLY valid JSON matching this exact schema:
       document.getElementById("l_critHead").textContent = d.critHead;
       document.getElementById("l_blindLbl").textContent = d.blindLbl;
       document.getElementById("l_cntLbl").textContent = d.cntLbl;
+      document.getElementById("l_postBadge").textContent = d.postBadge;
       document.getElementById("l_save").textContent = d.save;
       document.getElementById("l_next4").textContent = d.next4;
       document.getElementById("l_new").textContent = d.newPost;
@@ -692,222 +724,3 @@ Return ONLY valid JSON matching this exact schema:
       return {
         dna: {
           emotion_index: emo,
-          dominant_tone: emo > 60 ? "حماس مرتفع" : "طرح مباشر",
-          argument_type: hasNums ? "بيانات بلا سياق" : "استنتاج انفعالي غير موثق",
-          source_score: src,
-          primary_intent: "توجيه الانطباع",
-          one_line_verdict: "يختصر المشهد في زاوية واحدة لسرعة التأثير."
-        },
-        blind: {
-          blind_spots: [
-            "إغفال الشروط والسياق الفعلي وراء الطرح",
-            "تجاهل المقايضات والآثار غير المذكورة",
-            "تبسيط مفرط لنتيجة مرتبطة بعوامل متعددة"
-          ],
-          counter_perspective: "الحكم الدقيق يتطلب فحص السياق الكامل والمقايضات الفعلية قبل تعميم النتيجة.",
-          reply_draft: "الطرح لافت، لكن قراءته بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
-        }
-      };
-    }
-
-    async function runAnalysis() {
-      const txt = document.getElementById("postInput").value;
-      if (!txt.trim() && !imgDataUrl) {
-        notify(lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter post text");
-        return;
-      }
-
-      sourceText = txt.trim() || ("صورة منشور موثقة: " + imgName);
-      const mode = document.getElementById("aiMode").value;
-      const key = document.getElementById("aiKey").value.trim();
-      let data = mvpAnalyze(sourceText);
-
-      if (mode === "openai" && key) {
-        try {
-          const ask = async (prompt) => {
-            const r = await fetch("https://api.openai.com/v1/chat/completions", {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-              body: JSON.stringify({
-                model: "gpt-4o-mini",
-                temperature: 0.4,
-                response_format: { type: "json_object" },
-                messages: [{ role: "user", content: prompt.replace("{{POST_TEXT}}", sourceText) }]
-              })
-            });
-            const j = await r.json();
-            return JSON.parse(j.choices[0].message.content);
-          };
-          const [dna, blind] = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
-          data = { dna, blind };
-        } catch (e) {
-          data = mvpAnalyze(sourceText);
-        }
-      }
-
-      lastData = data;
-      const bgImg = document.getElementById("cardBgImg");
-      if (imgDataUrl) {
-        bgImg.src = imgDataUrl;
-        bgImg.classList.add("has-img");
-      } else {
-        bgImg.removeAttribute("src");
-        bgImg.classList.remove("has-img");
-      }
-
-      document.getElementById("cardPostQuote").textContent = sourceText;
-      document.getElementById("rEmotion").textContent = (data.dna.emotion_index || 0) + "%";
-      document.getElementById("rArg").textContent = data.dna.argument_type || "—";
-      document.getElementById("rSource").textContent = (data.dna.source_score || 0) + "/10";
-
-      const blindArr = data.blind.blind_spots || [];
-      document.getElementById("rBlindText").textContent = blindArr.join(" • ") || "—";
-      document.getElementById("rCounter").textContent = data.blind.counter_perspective || "—";
-      document.getElementById("rReply").textContent = data.blind.reply_draft || "—";
-
-      const scale = Math.min(1, Math.max(0.25, (Number(data.dna.emotion_index) || 40) / 100));
-      const p1 = `${50},${Math.round(50 - 38 * scale)}`;
-      const p2 = `${Math.round(50 + 32 * scale)},${Math.round(50 - 18 * scale)}`;
-      const p3 = `${Math.round(50 + 28 * scale)},${Math.round(50 + 24 * scale)}`;
-      const p4 = `50,${Math.round(50 + 36 * scale)}`;
-      const p5 = `${Math.round(50 - 28 * scale)},${Math.round(50 + 24 * scale)}`;
-      const p6 = `${Math.round(50 - 32 * scale)},${Math.round(50 - 18 * scale)}`;
-      document.getElementById("radarPoly").setAttribute("points", `${p1} ${p2} ${p3} ${p4} ${p5} ${p6}`);
-
-      goStep(3);
-    }
-
-    function wrapText(ctx, text, x, y, maxW, lh) {
-      const words = String(text || "").split(/\s+/);
-      let line = "";
-      let cy = y;
-      for (let i = 0; i < words.length; i++) {
-        const test = line ? line + " " + words[i] : words[i];
-        if (ctx.measureText(test).width > maxW && line) {
-          ctx.fillText(line, x, cy);
-          line = words[i];
-          cy += lh;
-        } else {
-          line = test;
-        }
-      }
-      if (line) {
-        ctx.fillText(line, x, cy);
-        cy += lh;
-      }
-      return cy;
-    }
-
-    function drawCardCanvas(d, loadedImg) {
-      const c = document.createElement("canvas");
-      c.width = 1080;
-      c.height = 1350;
-      const ctx = c.getContext("2d");
-
-      ctx.fillStyle = "#060913";
-      ctx.fillRect(0, 0, 1080, 1350);
-
-      if (loadedImg) {
-        ctx.save();
-        ctx.globalAlpha = 0.24;
-        ctx.drawImage(loadedImg, 60, 150, 960, 260);
-        ctx.restore();
-      }
-
-      ctx.strokeStyle = "rgba(139, 92, 246, 0.55)";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(36, 36, 1008, 1278);
-
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "bold 32px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("UNFOLDR", 540, 102);
-
-      ctx.textAlign = "right";
-      ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-      ctx.fillRect(72, 145, 936, 220);
-
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "28px sans-serif";
-      wrapText(ctx, "المنشور المرفق: " + sourceText, 976, 195, 870, 42);
-
-      ctx.fillStyle = "#0d1426";
-      ctx.fillRect(72, 405, 936, 290);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 32px sans-serif";
-      ctx.fillText("بصمة المنشور", 976, 458);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "28px sans-serif";
-      ctx.fillText("مؤشر العاطفة: " + d.dna.emotion_index + "%", 976, 520);
-      ctx.fillText("نوع الحجة: " + d.dna.argument_type, 976, 575);
-      ctx.fillText("مقياس المصدرية: " + d.dna.source_score + "/10", 976, 630);
-
-      ctx.fillStyle = "#0d1426";
-      ctx.fillRect(72, 730, 936, 460);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 32px sans-serif";
-      ctx.fillText("الخلاصة النقدية", 976, 782);
-
-      ctx.fillStyle = "#e2e8f0";
-      ctx.font = "27px sans-serif";
-      let y = wrapText(ctx, "الزاوية العمياء: " + (d.blind.blind_spots || []).join(" • "), 976, 840, 870, 42);
-      wrapText(ctx, "الحجة المقابلة: " + (d.blind.counter_perspective || ""), 976, y + 24, 870, 42);
-
-      const a = document.createElement("a");
-      a.download = "unfoldr-card.png";
-      a.href = c.toDataURL("image/png");
-      a.click();
-      notify(lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
-    }
-
-    function saveCard() {
-      const d = lastData || mvpAnalyze(sourceText || document.getElementById("postInput").value || "Unfoldr");
-      if (imgDataUrl) {
-        const im = new Image();
-        im.onload = () => drawCardCanvas(d, im);
-        im.onerror = () => drawCardCanvas(d, null);
-        im.src = imgDataUrl;
-      } else {
-        drawCardCanvas(d, null);
-      }
-    }
-
-    async function copyReply() {
-      const txt = document.getElementById("rReply").textContent;
-      if (!txt || txt === "—") return;
-      try {
-        await navigator.clipboard.writeText(txt);
-      } catch (e) {
-        const ta = document.createElement("textarea");
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
-      }
-      notify(lang === "ar" ? "تم النسخ" : "Copied");
-    }
-
-    function resetPost() {
-      document.getElementById("postInput").value = "";
-      imgDataUrl = "";
-      imgName = "";
-      sourceText = "";
-      const img = document.getElementById("imgPrev");
-      img.src = "";
-      img.style.display = "none";
-      goStep(2);
-    }
-
-    try {
-      const savedUser = localStorage.getItem("unfoldr_user");
-      if (savedUser) document.getElementById("authText").textContent = savedUser;
-      history.replaceState({ step: 1 }, "", "#step-1");
-    } catch (e) {}
-    renderLang();
-  </script>
-</body>
-</html>
