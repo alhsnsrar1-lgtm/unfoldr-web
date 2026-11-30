@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unfoldr — الذكاء التحليلي للمحتوى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #070a13;
+      --bg-card: #0e1426;
+      --bg-soft: #141c33;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-teal: #18d2a8;
+      --accent-purple: #7c5cff;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% 12%, rgba(124, 92, 255, 0.2), transparent 55%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      font-family: "Cairo", "Inter", sans-serif;
+      padding-bottom: 36px;
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2b1d6e, #151b33);
+      border: 1px solid rgba(124, 92, 255, 0.45);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--accent-teal);
+      font-weight: 600;
+    }
+
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .card {
+      background: rgba(14, 20, 38, 0.92);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-head {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(20, 24, 48, 0.95);
+      border: 1px solid rgba(124, 92, 255, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-teal);
+    }
+
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .headline-teal {
+      display: block;
+      color: var(--accent-teal);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .auth-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .auth-btn {
+      border-radius: 13px;
+      padding: 11px 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border-subtle);
+      text-align: start;
+    }
+
+    .auth-apple {
+      background: #ffffff;
+      color: #090d16;
+    }
+
+    .auth-google {
+      background: var(--bg-soft);
+      color: #ffffff;
+    }
+
+    .auth-btn small {
+      display: block;
+      font-size: 0.68rem;
+      opacity: 0.75;
+    }
+
+    .auth-btn strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .upload-box {
+      border: 1.5px dashed rgba(124, 92, 255, 0.45);
+      background: rgba(10, 15, 30, 0.85);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .upload-box input[type="file"] {
+      display: none;
+    }
+
+    .upload-preview {
+      margin-top: 10px;
+      max-height: 190px;
+      width: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+      display: none;
+      border: 1px solid var(--border-subtle);
+    }
+
+    textarea, input[type="password"], input[type="text"], select {
+      width: 100%;
+      background: #090e1c;
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      margin-top: 10px;
+    }
+
+    textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: linear-gradient(90deg, #4f37c9, #18a589);
+      color: #ffffff;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .primary-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      background: linear-gradient(160deg, #10172e, #0a0f1e);
+      border: 1px solid rgba(124, 92, 255, 0.4);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .result-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 8px;
+    }
+
+    .tag-teal {
+      background: rgba(24, 210, 168, 0.14);
+      color: var(--accent-teal);
+      border: 1px solid rgba(24, 210, 168, 0.35);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .metric-box {
+      background: rgba(9, 14, 28, 0.9);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+
+    .metric-val {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+    }
+
+    .metric-lbl {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .verdict-box {
+      background: rgba(124, 92, 255, 0.1);
+      border-inline-start: 3px solid var(--accent-purple);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+    }
+
+    .blind-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .blind-list li {
+      background: rgba(9, 14, 28, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+    }
+
+    .reply-box {
+      background: #080c18;
+      border: 1px solid rgba(24, 210, 168, 0.3);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .sec-btn {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 11px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #14223d;
+      color: #ffffff;
+      border: 1px solid var(--accent-teal);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 99;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .settings-panel {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .settings-panel.open {
+      display: block;
+    }
+
+    .hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"></path>
+            <path d="M5 7c4 0 10 2 14 0"></path>
+            <path d="M5 17c4 0 10-2 14 0"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">Unfoldr</div>
+          <div class="brand-sub" id="t_brandSub">الذكاء التحليلي للمحتوى</div>
+        </div>
+      </div>
+
+      <div class="top-controls">
+        <button type="button" class="pill-btn" id="settingsToggle">⚙️ AI</button>
+        <button type="button" class="pill-btn" id="langBtn">🌐 English</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="hero-head">
+        <div class="badge">
+          <span class="dot"></span>
+          <span id="t_badge">مدعوم بالذكاء الاصطناعي لكشف ما وراء السطور</span>
+        </div>
+        <h1 id="t_h1">اكتشف الحمض النووي لأي منشور</h1>
+        <span class="headline-teal" id="t_h2">واكشف ما تحجبه الخوارزميات</span>
+      </div>
+
+      <div class="section-title">
+        <span id="t_authTitle">1. تسجيل دخول سريع</span>
+        <span class="tag-teal" id="authStatus">زائر</span>
+      </div>
+      <div class="auth-grid">
+        <button type="button" class="auth-btn auth-apple" id="loginApple">
+          <span></span>
+          <span>
+            <small id="t_appleSmall">دخول عبر</small>
+            <strong>App Store</strong>
+          </span>
+        </button>
+        <button type="button" class="auth-btn auth-google" id="loginGoogle">
+          <span>▶</span>
+          <span>
+            <small id="t_googleSmall">دخول عبر</small>
+            <strong>Google Play</strong>
+          </span>
+        </button>
+      </div>
+
+      <div class="settings-panel" id="settingsPanel">
+        <label class="hint" for="providerSelect" id="t_provLbl">وضع التحليل (MVP تجريبي فوري أو اتصال مباشر):</label>
+        <select id="providerSelect">
+          <option value="mvp">MVP Smart Engine (يعمل فوراً بدون مفتاح)</option>
+          <option value="openai">OpenAI API (Chat Completions)</option>
+        </select>
+        <input type="password" id="apiKeyInput" placeholder="sk-... (اختياري لوضع OpenAI)" />
+        <p class="hint" id="t_promptNote">برومبتا PostDNA وBlindSpot مدمجان بالكامل في الكود لتوليد التحليل والرد.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-title">
+        <span id="t_uploadTitle">2. رفع صورة لتحليل المنشور</span>
+      </div>
+
+      <label class="upload-box" for="postImageInput">
+        <input type="file" id="postImageInput" accept="image/*" />
+        <div id="t_uploadHint">اضغط لرفع صورة منشور (لقطة شاشة)</div>
+        <p class="hint" id="t_uploadSub">يمكنك أيضاً كتابة أو لصق نص المنشور أدناه لتحليل أدق</p>
+        <img id="imagePreview" class="upload-preview" alt="Preview" />
+      </label>
+
+      <textarea id="postTextInput" placeholder="اكتب أو الصق نص المنشور هنا للتحليل (أو ارفع صورة المنشور أعلاه)..."></textarea>
+
+      <button type="button" class="primary-btn" id="analyzeBtn">
+        <span id="t_analyzeBtn">تحليل المنشور الآن (DNA + النقطة العمياء)</span>
+      </button>
+    </section>
+
+    <section class="result-card" id="resultSection">
+      <div class="result-top">
+        <strong id="t_cardTitle">3. البطاقة التحليلية (DNA + النقطة العمياء)</strong>
+        <span class="tag-teal" id="resTone">—</span>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-box">
+          <div class="metric-val" id="resEmotion">0/100</div>
+          <div class="metric-lbl" id="t_mEmotion">مؤشر الانفعال</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="resSource">0/10</div>
+          <div class="metric-lbl" id="t_mSource">قوة المصدر</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val" id="resArg">—</div>
+          <div class="metric-lbl" id="t_mArg">نمط الحجة</div>
+        </div>
+      </div>
+
+      <div class="verdict-box">
+        <div><strong id="t_intentLbl">الهدف الأساسي:</strong> <span id="resIntent">—</span></div>
+        <div style="margin-top:4px;"><strong id="t_verdictLbl">الخلاصة الحادة:</strong> <span id="resVerdict">—</span></div>
+      </div>
+
+      <div>
+        <div class="section-title" style="margin-bottom:6px;">
+          <span id="t_blindLbl">النقطة العمياء (BlindSpot)</span>
+        </div>
+        <ul class="blind-list" id="resBlindList">
+          <li>ارفع صورة أو أدخل نص منشور ثم اضغط «تحليل المنشور الآن».</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="section-title" style="margin-bottom:6px;">
+          <span id="t_counterLbl">الحجة المقابلة</span>
+        </div>
+        <p class="hint" style="margin-top:0; color:#cbd5e1;" id="resCounter">—</p>
+      </div>
+
+      <div>
+        <div class="section-title" style="margin-bottom:6px;">
+          <span id="t_replyLbl">4. الرد الذكي المقترح (X)</span>
+        </div>
+        <div class="reply-box" id="resReply">—</div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="sec-btn" id="copyReplyBtn">📋 <span id="t_copyBtn">نسخ الرد الذكي</span></button>
+        <button type="button" class="sec-btn" id="saveCardBtn">💾 <span id="t_saveBtn">حفظ البطاقة في المعرض</span></button>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // البرومبت الأول: PostDNA
+    const POST_DNA_PROMPT = `You are an objective, sharp, and independent social media discourse analyst built for adults. Analyze the post below deeply and extract its unique "PostDNA" strictly as valid JSON with no extra text, markdown wrappers, or commentary.
+
+Post:
+"""
+{{POST_TEXT}}
+"""
+
+Analysis & extraction rules (do not rely on generic templates; derive accurate, nuanced Arabic labels tailored specifically to this post):
+- emotion_index: integer from 0 to 100 accurately measuring the emotional intensity, psychological trigger, or hype level.
+- dominant_tone: concise, natural Arabic label (1 to 3 words) capturing the exact emotional or psychological tone of the writer.
+- argument_type: concise, precise Arabic phrase (1 to 4 words) identifying the core rhetorical device, logical structure, or persuasion tactic actually used in the text.
+- source_score: integer from 0 to 10 objectively rating the strength of verifiable evidence, concrete data, or credible references (0 = pure assertion/no evidence, 10 = solid verifiable facts/sources).
+- primary_intent: sharp, concise Arabic phrase (max 5 words) uncovering the underlying motive or goal behind publishing this post.
+- one_line_verdict: incisive, direct Arabic analytical insight in one sentence (max 15 words) exposing the hidden angle or exact mechanism the post uses to influence the reader.
+
+Return ONLY valid JSON matching this exact schema:
+{
+  "emotion_index": 0,
+  "dominant_tone": "",
+  "argument_type": "",
+  "source_score": 0,
+  "primary_intent": "",
+  "one_line_verdict": ""
+}`;
+
+    // البرومبت الثاني: BlindSpot
+    const BLIND_SPOT_PROMPT = `You are a sharp, non-partisan critical analyst built for adults. Examine the post below and uncover its "BlindSpot"—exposing what is left unsaid, overlooked, or simplified, including missing context, hidden trade-offs, practical risks, real-world constraints, or strong counterarguments.
+
+Post:
+"""
+{{POST_TEXT}}
+"""
+
+Analytical & length rules (adapt freely to the post's specific content without generic templates, and strictly respect length limits to fit a mobile card cleanly):
+- Stay strictly focused on the argument, claim, or framing—never flatter, mock, or attack the author personally.
+- Never invent fake statistics, numbers, or external facts; ground every critique in omitted conditions, real trade-offs, consequences, or opposing viewpoints.
+- Write all output values in sharp, natural, idiomatic Arabic suited to mature social media discourse.
+- Each item in "blind_spots" must be 3 distinct, non-overlapping angles, each strictly 6 to 11 words (roughly 45–75 characters) so it fits cleanly on a mobile card without crowding.
+- "counter_perspective" must be one concise, strong opposing sentence of 10 to 18 words (roughly 65–115 characters).
+- "reply_draft" must be a sharp, balanced X reply of 12 to 25 words (roughly 80–160 characters) that fits comfortably inside the card and reads naturally.
+- If the post is vague or short, briefly state what context is missing within the exact word limits above.
+
+Return ONLY valid JSON matching this exact schema:
+{
+  "blind_spots": [
+    "",
+    "",
+    ""
+  ],
+  "counter_perspective": "",
+  "reply_draft": ""
+}`;
+
+    const UI_TEXT = {
+      ar: {
+        dir: "rtl", lang: "ar", toggle: "English",
+        brandSub: "الذكاء التحليلي للمحتوى",
+        badge: "مدعوم بالذكاء الاصطناعي لكشف ما وراء السطور",
+        h1: "اكتشف الحمض النووي لأي منشور",
+        h2: "واكشف ما تحجبه الخوارزميات",
+        authTitle: "1. تسجيل دخول سريع",
+        appleSmall: "دخول عبر", googleSmall: "دخول عبر",
+        uploadTitle: "2. رفع صورة لتحليل المنشور",
+        uploadHint: "اضغط لرفع صورة منشور (لقطة شاشة)",
+        uploadSub: "يمكنك أيضاً كتابة أو لصق نص المنشور أدناه لتحليل أدق",
+        analyzeBtn: "تحليل المنشور الآن (DNA + النقطة العمياء)",
+        cardTitle: "3. البطاقة التحليلية (DNA + النقطة العمياء)",
+        mEmotion: "مؤشر الانفعال", mSource: "قوة المصدر", mArg: "نمط الحجة",
+        intentLbl: "الهدف الأساسي:", verdictLbl: "الخلاصة الحادة:",
+        blindLbl: "النقطة العمياء (BlindSpot)", counterLbl: "الحجة المقابلة",
+        replyLbl: "4. الرد الذكي المقترح (X)",
+        copyBtn: "نسخ الرد الذكي", saveBtn: "حفظ البطاقة في المعرض",
+        toastLogin: "تم تسجيل الدخول السريع عبر ",
+        toastCopied: "تم نسخ الرد الذكي",
+        toastSaved: "تم حفظ البطاقة كصورة في جهازك"
+      },
+      en: {
+        dir: "ltr", lang: "en", toggle: "العربية",
+        brandSub: "Analytical Content Intelligence",
+        badge: "AI-powered to uncover what lies beneath the lines",
+        h1: "Discover the DNA of Any Post",
+        h2: "And Expose What Algorithms Hide",
+        authTitle: "1. Quick Sign-In",
+        appleSmall: "Continue via", googleSmall: "Continue via",
+        uploadTitle: "2. Upload Post Image for Analysis",
+        uploadHint: "Tap to upload a post screenshot",
+        uploadSub: "You can also type or paste the post text below for sharper analysis",
+        analyzeBtn: "Analyze Post Now (DNA + BlindSpot)",
+        cardTitle: "3. Analytical Card (DNA + BlindSpot)",
+        mEmotion: "Emotion Index", mSource: "Source Score", mArg: "Argument Type",
+        intentLbl: "Primary Intent:", verdictLbl: "Sharp Verdict:",
+        blindLbl: "BlindSpot", counterLbl: "Counter Perspective",
+        replyLbl: "4. Smart Reply Draft (X)",
+        copyBtn: "Copy Smart Reply", saveBtn: "Save Card to Gallery",
+        toastLogin: "Quick signed in via ",
+        toastCopied: "Smart reply copied",
+        toastSaved: "Card saved as image to your device"
+      }
+    };
+
+    let currentLang = (navigator.language || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
+    let uploadedImageName = "";
+    let latestAnalysis = null;
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const t = UI_TEXT[lang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = t.lang;
+      document.getElementById("langBtn").textContent = "🌐 " + t.toggle;
+      document.getElementById("t_brandSub").textContent = t.brandSub;
+      document.getElementById("t_badge").textContent = t.badge;
+      document.getElementById("t_h1").textContent = t.h1;
+      document.getElementById("t_h2").textContent = t.h2;
+      document.getElementById("t_authTitle").textContent = t.authTitle;
+      document.getElementById("t_appleSmall").textContent = t.appleSmall;
+      document.getElementById("t_googleSmall").textContent = t.googleSmall;
+      document.getElementById("t_uploadTitle").textContent = t.uploadTitle;
+      document.getElementById("t_uploadHint").textContent = t.uploadHint;
+      document.getElementById("t_uploadSub").textContent = t.uploadSub;
+      document.getElementById("t_analyzeBtn").textContent = t.analyzeBtn;
+      document.getElementById("t_cardTitle").textContent = t.cardTitle;
+      document.getElementById("t_mEmotion").textContent = t.mEmotion;
+      document.getElementById("t_mSource").textContent = t.mSource;
+      document.getElementById("t_mArg").textContent = t.mArg;
+      document.getElementById("t_intentLbl").textContent = t.intentLbl;
+      document.getElementById("t_verdictLbl").textContent = t.verdictLbl;
+      document.getElementById("t_blindLbl").textContent = t.blindLbl;
+      document.getElementById("t_counterLbl").textContent = t.counterLbl;
+      document.getElementById("t_replyLbl").textContent = t.replyLbl;
+      document.getElementById("t_copyBtn").textContent = t.copyBtn;
+      document.getElementById("t_saveBtn").textContent = t.saveBtn;
+    }
+
+    applyLang(currentLang);
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      applyLang(currentLang === "ar" ? "en" : "ar");
+    });
+
+    document.getElementById("settingsToggle").addEventListener("click", () => {
+      document.getElementById("settingsPanel").classList.toggle("open");
+    });
+
+    function handleQuickAuth(provider) {
+      localStorage.setItem("unfoldr_auth", provider);
+      document.getElementById("authStatus").textContent = provider;
+      showToast(UI_TEXT[currentLang].toastLogin + provider);
+    }
+
+    document.getElementById("loginApple").addEventListener("click", () => handleQuickAuth("App Store"));
+    document.getElementById("loginGoogle").addEventListener("click", () => handleQuickAuth("Google Play"));
+
+    const savedAuth = localStorage.getItem("unfoldr_auth");
+    if (savedAuth) document.getElementById("authStatus").textContent = savedAuth;
+
+    const postImageInput = document.getElementById("postImageInput");
+    const imagePreview = document.getElementById("imagePreview");
+    postImageInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      uploadedImageName = file.name;
+      const reader = new FileReader();
+      reader.onload = () => {
+        imagePreview.src = reader.result;
+        imagePreview.style.display = "block";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function runMvpSmartAnalysis(rawText) {
+      const text = rawText.trim() || ("منشور مرفق بصورة: " + (uploadedImageName || "لقطة شاشة"));
+      const hasExclaim = /[!!؟?🔥🚨⚡]/.test(text);
+      const emotion = Math.min(92, Math.max(28, text.length % 55 + (hasExclaim ? 22 : 8)));
+      const source = /[0-9٪%]/.test(text) ? 5 : 2;
+      return {
+        dna: {
+          emotion_index: emotion,
+          dominant_tone: emotion > 65 ? "حماس واستنفار" : "نبرة تقريرية مباشرة",
+          argument_type: /[0-9٪%]/.test(text) ? "إشارة رقمية انتقائية" : "تعميم واختزال سريع",
+          source_score: source,
+          primary_intent: "توجيه الانطباع السريع",
+          one_line_verdict: "يقدّم حكماً حاسماً يختصر الصورة الكاملة ليدفع القارئ لتبني النتيجة فوراً."
+        },
+        blind: {
+          blind_spots: [
+            "يغفل الشروط والظروف التي تغيّر النتيجة عملياً",
+            "يتجاهل التكلفة الخفية والمقايضة في المدى الأطول",
+            "يعتمد على زاوية واحدة دون قياس الاستثناءات"
+          ],
+          counter_perspective: "الحكم النهائي يتطلب مقارنة الأثر الحقيقي في سياقات مختلفة قبل تعميم النتيجة.",
+          reply_draft: "الطرح لافت، لكن قراءته بدقة تتطلب معرفة السياق الكامل والمقايضات المرافقة قبل الجزم بالنتيجة."
+        }
+      };
+    }
+
+    async function callOpenAiJson(promptText, apiKey) {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + apiKey
+        },
+        body: JSON.stringify({
+          model: "gpt-4o-mini",
+          temperature: 0.4,
+          response_format: { type: "json_object" },
+          messages: [{ role: "user", content: promptText }]
+        })
+      });
+      if (!res.ok) throw new Error("API error");
+      const data = await res.json();
+      return JSON.parse(data.choices[0].message.content);
+    }
+
+    function renderAnalysis(combined) {
+      latestAnalysis = combined;
+      const { dna, blind } = combined;
+      document.getElementById("resTone").textContent = dna.dominant_tone;
+      document.getElementById("resEmotion").textContent = dna.emotion_index + "/100";
+      document.getElementById("resSource").textContent = dna.source_score + "/10";
+      document.getElementById("resArg").textContent = dna.argument_type;
+      document.getElementById("resIntent").textContent = dna.primary_intent;
+      document.getElementById("resVerdict").textContent = dna.one_line_verdict;
+
+      const listEl = document.getElementById("resBlindList");
+      listEl.innerHTML = "";
+      (blind.blind_spots || []).slice(0, 3).forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = "• " + item;
+        listEl.appendChild(li);
+      });
+
+      document.getElementById("resCounter").textContent = blind.counter_perspective;
+      document.getElementById("resReply").textContent = blind.reply_draft;
+    }
+
+    document.getElementById("analyzeBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("analyzeBtn");
+      const rawInput = document.getElementById("postTextInput").value;
+      const provider = document.getElementById("providerSelect").value;
+      const apiKey = document.getElementById("apiKeyInput").value.trim();
+
+      if (!rawInput.trim() && !uploadedImageName) {
+        showToast(currentLang === "ar" ? "ارفع صورة أو اكتب نص المنشور أولاً" : "Upload an image or enter post text first");
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        if (provider === "openai" && apiKey) {
+          const postBlock = rawInput.trim() || ("[Image attached: " + uploadedImageName + "]");
+          const [dna, blind] = await Promise.all([
+            callOpenAiJson(POST_DNA_PROMPT.replace("{{POST_TEXT}}", postBlock), apiKey),
+            callOpenAiJson(BLIND_SPOT_PROMPT.replace("{{POST_TEXT}}", postBlock), apiKey)
+          ]);
+          renderAnalysis({ dna, blind });
+        } else {
+          renderAnalysis(runMvpSmartAnalysis(rawInput));
+        }
+        document.getElementById("resultSection").scrollIntoView({ behavior: "smooth" });
+      } catch (err) {
+        renderAnalysis(runMvpSmartAnalysis(rawInput));
+        showToast("تم التحليل بوضع MVP المحلي");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    document.getElementById("copyReplyBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("resReply").textContent;
+      if (!txt || txt === "—") return;
+      await navigator.clipboard.writeText(txt);
+      showToast(UI_TEXT[currentLang].toastCopied);
+    });
+
+    document.getElementById("saveCardBtn").addEventListener("click", () => {
+      const data = latestAnalysis || runMvpSmartAnalysis(document.getElementById("postTextInput").value || "Unfoldr");
+      const canvas = document.createElement("canvas");
+      canvas.width = 900;
+      canvas.height = 1120;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#080c18";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = "#7c5cff";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
+
+      ctx.fillStyle = "#18d2a8";
+      ctx.font = "bold 36px Cairo, sans-serif";
+      ctx.fillText("Unfoldr — DNA & BlindSpot", 64, 96);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 28px Cairo, sans-serif";
+      ctx.fillText("النبرة: " + data.dna.dominant_tone + "  |  الانفعال: " + data.dna.emotion_index + "/100", 64, 170);
+      ctx.fillText("الهدف: " + data.dna.primary_intent, 64, 225);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "24px Cairo, sans-serif";
+      ctx.fillText("الخلاصة: " + data.dna.one_line_verdict, 64, 290, 770);
+
+      ctx.fillStyle = "#18d2a8";
+      ctx.font = "bold 26px Cairo, sans-serif";
+      ctx.fillText("النقطة العمياء:", 64, 370);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "22px Cairo, sans-serif";
+      (data.blind.blind_spots || []).forEach((b, i) => {
+        ctx.fillText("• " + b, 64, 425 + i * 52, 770);
+      });
+
+      ctx.fillStyle = "#a78bfa";
+      ctx.font = "bold 24px Cairo, sans-serif";
+      ctx.fillText("الرد المقترح:", 64, 620);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "22px Cairo, sans-serif";
+      ctx.fillText(data.blind.reply_draft, 64, 670, 770);
+
+      const link = document.createElement("a");
+      link.download = "unfoldr-card.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast(UI_TEXT[currentLang].toastSaved);
+    });
+  </script>
+</body>
+</html>
