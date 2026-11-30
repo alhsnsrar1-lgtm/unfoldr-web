@@ -64,7 +64,7 @@
 
     .progress-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
 
@@ -179,7 +179,6 @@
       cursor: pointer;
     }
 
-    /* البطاقة الذكية: خلفية المنشور + الجزء العلوي اسم المنشور ومنشوره + البصمة والرسم البياني */
     .unfoldr-card {
       position: relative;
       overflow: hidden;
@@ -281,14 +280,14 @@
       padding: 8px;
     }
 
-    /* خانة الرد أسفل البطاقة بدون زر أو كلمة "الرد الذكي" */
+    /* خانة الرد تحت البطاقة مباشرة بدون زر أو كلمة "الرد الذكي" */
     .plain-reply-slot {
       background: #090e1c;
       border: 1px solid rgba(24, 226, 178, 0.35);
       border-radius: 14px;
-      padding: 14px;
-      font-size: 0.92rem;
-      line-height: 1.65;
+      padding: 13px 14px;
+      font-size: 0.9rem;
+      line-height: 1.6;
       color: #f8fafc;
       cursor: pointer;
       user-select: all;
@@ -361,11 +360,10 @@
       <div class="bar on" id="b1"></div>
       <div class="bar" id="b2"></div>
       <div class="bar" id="b3"></div>
-      <div class="bar" id="b4"></div>
     </div>
 
     <div class="meta-row">
-      <span id="stepText">المرحلة 1 من 4</span>
+      <span id="stepText">المرحلة 1 من 3</span>
       <span id="authText">غير مسجل</span>
     </div>
 
@@ -414,7 +412,7 @@
       <button type="button" class="main-btn" id="analyzeBtn">تحليل المنشور وإخراج البطاقة</button>
     </div>
 
-    <!-- المرحلة 3 -->
+    <!-- المرحلة 3: البطاقة + خانة الرد مباشرة بدون زر متابعة -->
     <div class="panel" id="p3">
       <div class="step-heading" id="l_s3">3. البطاقة الذكية</div>
 
@@ -448,12 +446,9 @@
       </div>
 
       <button type="button" class="sec-btn" id="saveCardBtn">حفظ البطاقة في المعرض</button>
-      <button type="button" class="main-btn" id="toStep4Btn">متابعة</button>
-    </div>
 
-    <!-- المرحلة 4 -->
-    <div class="panel" id="p4">
       <div class="plain-reply-slot" id="rReply" title="Copy">—</div>
+
       <button type="button" class="sec-btn" id="newPostBtn">تحليل منشور جديد</button>
     </div>
   </div>
@@ -488,11 +483,10 @@
           arg: "نوع الحجة:",
           src: "مقياس المصدرية:",
           save: "حفظ البطاقة في المعرض",
-          next4: "متابعة",
           newPost: "تحليل منشور جديد",
           backBtn: "رجوع",
           unauth: "غير مسجل",
-          stepLabel: function (n) { return "المرحلة " + n + " من 4"; },
+          stepLabel: function (n) { return "المرحلة " + n + " من 3"; },
           langToast: "تم التبديل إلى العربية"
         },
         en: {
@@ -512,11 +506,10 @@
           arg: "Argument Type:",
           src: "Source Score:",
           save: "Save Card to Gallery",
-          next4: "Continue",
           newPost: "Analyze New Post",
           backBtn: "Back",
           unauth: "Guest",
-          stepLabel: function (n) { return "Step " + n + " of 4"; },
+          stepLabel: function (n) { return "Step " + n + " of 3"; },
           langToast: "Switched to English"
         }
       };
@@ -565,7 +558,6 @@
         setTxt("l_arg", d.arg);
         setTxt("l_src", d.src);
         setTxt("saveCardBtn", d.save);
-        setTxt("toStep4Btn", d.next4);
         setTxt("newPostBtn", d.newPost);
         setTxt("fixedBackBtn", d.backBtn);
         setTxt("stepText", d.stepLabel(step));
@@ -583,8 +575,8 @@
 
       function setStep(n, pushHist) {
         if (pushHist === undefined) pushHist = true;
-        step = Math.min(4, Math.max(1, n));
-        for (var i = 1; i <= 4; i++) {
+        step = Math.min(3, Math.max(1, n));
+        for (var i = 1; i <= 3; i++) {
           var p = byId("p" + i);
           var b = byId("b" + i);
           if (p) {
@@ -598,310 +590,4 @@
         }
         setTxt("stepText", DICT[lang].stepLabel(step));
         if (pushHist) {
-          try { history.pushState({ step: step }, "", "#step-" + step); } catch (e) {}
-        }
-      }
-
-      function onBack() {
-        if (step > 1) {
-          setStep(step - 1, false);
-        } else {
-          showNotice(lang === "ar" ? "أنت في البداية" : "At start");
-        }
-      }
-
-      function onQuickLogin(provider) {
-        var authEl = byId("authText");
-        if (authEl) {
-          authEl.textContent = provider;
-          authEl.dataset.loggedIn = "1";
-        }
-        setStep(2);
-      }
-
-      function onImageChange(ev) {
-        var file = ev.target && ev.target.files && ev.target.files[0];
-        if (!file) return;
-        imgName = file.name;
-        var reader = new FileReader();
-        reader.onload = function () {
-          imgDataUrl = reader.result;
-          var prev = byId("imgPrev");
-          if (prev) {
-            prev.src = imgDataUrl;
-            prev.style.display = "block";
-          }
-          var im = new Image();
-          im.onload = function () { loadedImgObj = im; };
-          im.src = imgDataUrl;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      function localAnalyze(txt) {
-        var clean = (txt || "").trim() || ("منشور مرفق: " + (imgName || "لقطة"));
-        var emo = Math.min(92, Math.max(25, (clean.length * 4 + 28) % 68 + 20));
-        var src = /[0-9٪%]/.test(clean) ? 5 : 2;
-        return {
-          dna: {
-            emotion_index: emo,
-            dominant_tone: emo > 60 ? "حماس مرتفع" : "طرح مباشر",
-            argument_type: /[0-9٪%]/.test(clean) ? "بيانات بلا سياق" : "استنتاج انفعالي غير موثق",
-            source_score: src
-          },
-          blind: {
-            reply_draft: "الطرح لافت، لكن قراءته بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
-          }
-        };
-      }
-
-      async function onAnalyze() {
-        var postEl = byId("postInput");
-        var authIn = byId("authorInput");
-        var rawPost = postEl ? postEl.value : "";
-        if (!rawPost.trim() && !imgDataUrl) {
-          showNotice(lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter post text");
-          return;
-        }
-
-        authorName = (authIn && authIn.value.trim()) ? authIn.value.trim() : "@post";
-        postBody = rawPost.trim() || (imgName || "صورة منشور");
-
-        var modeEl = byId("aiMode");
-        var keyEl = byId("aiKey");
-        var mode = modeEl ? modeEl.value : "mvp";
-        var key = keyEl ? keyEl.value.trim() : "";
-        var data = localAnalyze(postBody);
-
-        if (mode === "openai" && key) {
-          try {
-            var ask = async function (prompt) {
-              var r = await fetch("https://api.openai.com/v1/chat/completions", {
-                method: "POST",
-                headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
-                body: JSON.stringify({
-                  model: "gpt-4o-mini",
-                  temperature: 0.4,
-                  response_format: { type: "json_object" },
-                  messages: [{ role: "user", content: prompt.replace("{{POST_TEXT}}", postBody) }]
-                })
-              });
-              var j = await r.json();
-              return JSON.parse(j.choices[0].message.content);
-            };
-            var res = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
-            data = { dna: res[0], blind: res[1] };
-          } catch (e) {
-            data = localAnalyze(postBody);
-          }
-        }
-
-        lastData = data;
-        var cardEl = byId("smartCardEl");
-        if (cardEl) {
-          cardEl.style.backgroundImage = imgDataUrl ? ('url("' + imgDataUrl + '")') : "none";
-        }
-
-        setTxt("cardAuthorName", authorName);
-        setTxt("cardPostBody", postBody);
-        setTxt("rEmotion", (data.dna.emotion_index || 0) + "%");
-        setTxt("rArg", data.dna.argument_type || "-");
-        setTxt("rSource", (data.dna.source_score || 0) + "/10");
-        setTxt("rReply", (data.blind && data.blind.reply_draft) || "-");
-
-        var scale = Math.min(1, Math.max(0.25, (Number(data.dna.emotion_index) || 40) / 100));
-        var p1 = "50," + Math.round(50 - 38 * scale);
-        var p2 = Math.round(50 + 32 * scale) + "," + Math.round(50 - 18 * scale);
-        var p3 = Math.round(50 + 28 * scale) + "," + Math.round(50 + 24 * scale);
-        var p4 = "50," + Math.round(50 + 36 * scale);
-        var p5 = Math.round(50 - 28 * scale) + "," + Math.round(50 + 24 * scale);
-        var p6 = Math.round(50 - 32 * scale) + "," + Math.round(50 - 18 * scale);
-        var poly = byId("radarPoly");
-        if (poly) poly.setAttribute("points", p1 + " " + p2 + " " + p3 + " " + p4 + " " + p5 + " " + p6);
-
-        setStep(3);
-      }
-
-      function wrapCanvas(ctx, text, x, y, maxW, lh) {
-        var words = String(text || "").split(/\s+/);
-        var line = "";
-        var cy = y;
-        for (var i = 0; i < words.length; i++) {
-          var test = line ? line + " " + words[i] : words[i];
-          if (ctx.measureText(test).width > maxW && line) {
-            ctx.fillText(line, x, cy);
-            line = words[i];
-            cy += lh;
-          } else {
-            line = test;
-          }
-        }
-        if (line) {
-          ctx.fillText(line, x, cy);
-          cy += lh;
-        }
-        return cy;
-      }
-
-      function onSaveCard() {
-        var d = lastData || localAnalyze(postBody || "Unfoldr");
-        var c = document.createElement("canvas");
-        c.width = 1080;
-        c.height = 1080;
-        var ctx = c.getContext("2d");
-
-        ctx.fillStyle = "#060913";
-        ctx.fillRect(0, 0, 1080, 1080);
-
-        if (loadedImgObj) {
-          ctx.save();
-          ctx.globalAlpha = 0.22;
-          ctx.drawImage(loadedImgObj, 0, 0, 1080, 1080);
-          ctx.restore();
-        }
-
-        ctx.fillStyle = "rgba(6, 10, 20, 0.72)";
-        ctx.fillRect(0, 0, 1080, 1080);
-
-        ctx.strokeStyle = "rgba(139, 92, 246, 0.55)";
-        ctx.lineWidth = 4;
-        ctx.strokeRect(36, 36, 1008, 1008);
-
-        ctx.fillStyle = "#e2e8f0";
-        ctx.font = "bold 32px sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText("UNFOLDR", 540, 96);
-
-        ctx.textAlign = "right";
-        ctx.fillStyle = "rgba(13, 20, 38, 0.92)";
-        ctx.fillRect(72, 130, 936, 220);
-
-        ctx.fillStyle = "#18e2b2";
-        ctx.font = "bold 28px sans-serif";
-        ctx.fillText(authorName || "@post", 972, 178);
-
-        ctx.fillStyle = "#f8fafc";
-        ctx.font = "27px sans-serif";
-        wrapCanvas(ctx, postBody || "-", 972, 226, 870, 40);
-
-        ctx.fillStyle = "rgba(11, 17, 34, 0.94)";
-        ctx.fillRect(72, 385, 936, 610);
-
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "bold 34px sans-serif";
-        ctx.fillText("بصمة المنشور", 972, 442);
-
-        ctx.fillStyle = "#cbd5e1";
-        ctx.font = "30px sans-serif";
-        ctx.fillText("مؤشر العاطفة: " + d.dna.emotion_index + "%", 972, 520);
-        ctx.fillText("نوع الحجة: " + d.dna.argument_type, 972, 585);
-        ctx.fillText("مقياس المصدرية: " + d.dna.source_score + "/10", 972, 650);
-
-        // رسم بياني سداسي في الكانفس
-        var cx = 540, cy = 825, r = 135;
-        var sc = Math.min(1, Math.max(0.25, (Number(d.dna.emotion_index) || 40) / 100));
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        for (var k = 0; k < 6; k++) {
-          var ang = (Math.PI / 3) * k - Math.PI / 2;
-          var px = cx + r * Math.cos(ang);
-          var py = cy + r * Math.sin(ang);
-          if (k === 0) ctx.moveTo(px, py);
-          else ctx.lineTo(px, py);
-        }
-        ctx.closePath();
-        ctx.stroke();
-
-        ctx.fillStyle = "rgba(24, 226, 178, 0.35)";
-        ctx.strokeStyle = "#18e2b2";
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        for (var m = 0; m < 6; m++) {
-          var ang2 = (Math.PI / 3) * m - Math.PI / 2;
-          var rad = r * (0.35 + 0.65 * sc) * (m % 2 === 0 ? 1 : 0.78);
-          var vx = cx + rad * Math.cos(ang2);
-          var vy = cy + rad * Math.sin(ang2);
-          if (m === 0) ctx.moveTo(vx, vy);
-          else ctx.lineTo(vx, vy);
-        }
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-
-        var a = document.createElement("a");
-        a.download = "unfoldr-card.png";
-        a.href = c.toDataURL("image/png");
-        a.click();
-        showNotice(lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
-      }
-
-      async function onCopyReply() {
-        var rEl = byId("rReply");
-        var txt = rEl ? rEl.textContent : "";
-        if (!txt || txt === "-") return;
-        try {
-          await navigator.clipboard.writeText(txt);
-        } catch (e) {
-          var ta = document.createElement("textarea");
-          ta.value = txt;
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-        }
-        showNotice(lang === "ar" ? "تم النسخ" : "Copied");
-      }
-
-      function onResetPost() {
-        var postEl = byId("postInput");
-        var authIn = byId("authorInput");
-        if (postEl) postEl.value = "";
-        if (authIn) authIn.value = "";
-        imgDataUrl = "";
-        imgName = "";
-        loadedImgObj = null;
-        authorName = "";
-        postBody = "";
-        var prev = byId("imgPrev");
-        if (prev) {
-          prev.src = "";
-          prev.style.display = "none";
-        }
-        setStep(2);
-      }
-
-      function bindAll() {
-        if (byId("langBtn")) byId("langBtn").onclick = onToggleLanguage;
-        if (byId("aiToggleBtn")) byId("aiToggleBtn").onclick = function () {
-          var box = byId("aiBox");
-          if (box) box.classList.toggle("open");
-        };
-        if (byId("appleBtn")) byId("appleBtn").onclick = function () { onQuickLogin("App Store"); };
-        if (byId("googleBtn")) byId("googleBtn").onclick = function () { onQuickLogin("Google Play"); };
-        if (byId("imgInput")) byId("imgInput").onchange = onImageChange;
-        if (byId("analyzeBtn")) byId("analyzeBtn").onclick = onAnalyze;
-        if (byId("saveCardBtn")) byId("saveCardBtn").onclick = onSaveCard;
-        if (byId("toStep4Btn")) byId("toStep4Btn").onclick = function () { setStep(4); };
-        if (byId("rReply")) byId("rReply").onclick = onCopyReply;
-        if (byId("newPostBtn")) byId("newPostBtn").onclick = onResetPost;
-        if (byId("fixedBackBtn")) byId("fixedBackBtn").onclick = onBack;
-
-        window.addEventListener("popstate", function (ev) {
-          if (ev.state && ev.state.step) setStep(ev.state.step, false);
-          else if (step > 1) setStep(step - 1, false);
-        });
-
-        try { history.replaceState({ step: 1 }, "", "#step-1"); } catch (e) {}
-        applyLanguage();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", bindAll);
-      } else {
-        bindAll();
-      }
-    })();
-  </script>
-</body>
-</html>
+          try { history.pushState({ step: step }, "", "#step-" + step);
