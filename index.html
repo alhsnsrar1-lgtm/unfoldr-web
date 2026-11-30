@@ -724,3 +724,239 @@ Return ONLY valid JSON matching this exact schema:
       return {
         dna: {
           emotion_index: emo,
+          dominant_tone: emo > 60 ? "حماس مرتفع" : "طرح مباشر",
+          argument_type: hasNums ? "بيانات بلا سياق" : "استنتاج انفعالي غير موثق",
+          source_score: src,
+          primary_intent: "توجيه الانطباع",
+          one_line_verdict: "يختصر المشهد في زاوية واحدة لسرعة التأثير."
+        },
+        blind: {
+          blind_spots: [
+            "إغفال الشروط والسياق الفعلي وراء الطرح",
+            "تجاهل المقايضات والآثار غير المذكورة",
+            "تبسيط مفرط لنتيجة مرتبطة بعوامل متعددة"
+          ],
+          counter_perspective: "الحكم الدقيق يتطلب فحص السياق الكامل والمقايضات الفعلية قبل تعميم النتيجة.",
+          reply_draft: "الطرح لافت، لكن قراءته بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
+        }
+      };
+    }
+
+    async function runAnalysis() {
+      const txt = document.getElementById("postInput").value;
+      if (!txt.trim() && !imgDataUrl) {
+        notify(lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter post text");
+        return;
+      }
+
+      sourceText = txt.trim() || ("صورة منشور موثقة: " + imgName);
+      const mode = document.getElementById("aiMode").value;
+      const key = document.getElementById("aiKey").value.trim();
+      let data = mvpAnalyze(sourceText);
+
+      if (mode === "openai" && key) {
+        try {
+          const ask = async (prompt) => {
+            const r = await fetch("https://api.openai.com/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+              body: JSON.stringify({
+                model: "gpt-4o-mini",
+                temperature: 0.4,
+                response_format: { type: "json_object" },
+                messages: [{ role: "user", content: prompt.replace("{{POST_TEXT}}", sourceText) }]
+              })
+            });
+            const j = await r.json();
+            return JSON.parse(j.choices[0].message.content);
+          };
+          const [dna, blind] = await Promise.all([ask(POST_DNA_PROMPT), ask(BLIND_SPOT_PROMPT)]);
+          data = { dna, blind };
+        } catch (e) {
+          data = mvpAnalyze(sourceText);
+        }
+      }
+
+      lastData = data;
+      const wash = document.getElementById("cardBackdropWash");
+      const fImg = document.getElementById("featuredPostImg");
+      if (imgDataUrl) {
+        wash.style.backgroundImage = `url("${imgDataUrl}")`;
+        fImg.src = imgDataUrl;
+        fImg.classList.add("has-img");
+      } else {
+        wash.style.backgroundImage = "none";
+        fImg.removeAttribute("src");
+        fImg.classList.remove("has-img");
+      }
+
+      document.getElementById("featuredPostText").textContent = sourceText;
+      document.getElementById("rEmotion").textContent = (data.dna.emotion_index || 0) + "%";
+      document.getElementById("rArg").textContent = data.dna.argument_type || "—";
+      document.getElementById("rSource").textContent = (data.dna.source_score || 0) + "/10";
+
+      const blindArr = data.blind.blind_spots || [];
+      document.getElementById("rBlindText").textContent = blindArr.join(" • ") || "—";
+      document.getElementById("rCounter").textContent = data.blind.counter_perspective || "—";
+      document.getElementById("rReply").textContent = data.blind.reply_draft || "—";
+
+      const scale = Math.min(1, Math.max(0.25, (Number(data.dna.emotion_index) || 40) / 100));
+      const p1 = `${50},${Math.round(50 - 38 * scale)}`;
+      const p2 = `${Math.round(50 + 32 * scale)},${Math.round(50 - 18 * scale)}`;
+      const p3 = `${Math.round(50 + 28 * scale)},${Math.round(50 + 24 * scale)}`;
+      const p4 = `50,${Math.round(50 + 36 * scale)}`;
+      const p5 = `${Math.round(50 - 28 * scale)},${Math.round(50 + 24 * scale)}`;
+      const p6 = `${Math.round(50 - 32 * scale)},${Math.round(50 - 18 * scale)}`;
+      document.getElementById("radarPoly").setAttribute("points", `${p1} ${p2} ${p3} ${p4} ${p5} ${p6}`);
+
+      goStep(3);
+    }
+
+    function wrapText(ctx, text, x, y, maxW, lh) {
+      const words = String(text || "").split(/\s+/);
+      let line = "";
+      let cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, cy);
+          line = words[i];
+          cy += lh;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, cy);
+        cy += lh;
+      }
+      return cy;
+    }
+
+    function drawCardCanvas(d, loadedImg) {
+      const c = document.createElement("canvas");
+      c.width = 1080;
+      c.height = 1220;
+      const ctx = c.getContext("2d");
+
+      ctx.fillStyle = "#060913";
+      ctx.fillRect(0, 0, 1080, 1220);
+
+      if (loadedImg) {
+        ctx.save();
+        ctx.globalAlpha = 0.14;
+        ctx.drawImage(loadedImg, 40, 40, 1000, 1140);
+        ctx.restore();
+      }
+
+      ctx.strokeStyle = "rgba(139, 92, 246, 0.55)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(36, 36, 1008, 1148);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 30px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("UNFOLDR", 540, 96);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "rgba(12, 19, 36, 0.92)";
+      ctx.fillRect(72, 130, 936, 255);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px sans-serif";
+      ctx.fillText("بصمة المنشور", 976, 178);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "26px sans-serif";
+      ctx.fillText("مؤشر العاطفة: " + d.dna.emotion_index + "%", 976, 230);
+      ctx.fillText("نوع الحجة: " + d.dna.argument_type, 976, 280);
+      ctx.fillText("مقياس المصدرية: " + d.dna.source_score + "/10", 976, 330);
+
+      ctx.fillStyle = "rgba(12, 19, 36, 0.92)";
+      ctx.fillRect(72, 405, 936, 330);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 30px sans-serif";
+      ctx.fillText("الخلاصة النقدية", 976, 452);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "25px sans-serif";
+      let y = wrapText(ctx, "الزاوية العمياء: " + (d.blind.blind_spots || []).join(" • "), 976, 502, 870, 38);
+      wrapText(ctx, "الحجة المقابلة: " + (d.blind.counter_perspective || ""), 976, y + 18, 870, 38);
+
+      ctx.fillStyle = "rgba(17, 26, 48, 0.96)";
+      ctx.fillRect(72, 755, 936, 380);
+      ctx.strokeStyle = "rgba(24, 226, 178, 0.45)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(72, 755, 936, 380);
+
+      ctx.fillStyle = "#18e2b2";
+      ctx.font = "bold 25px sans-serif";
+      ctx.fillText("المنشور المرفق", 976, 798);
+
+      if (loadedImg) {
+        ctx.drawImage(loadedImg, 716, 820, 260, 170);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "25px sans-serif";
+        wrapText(ctx, sourceText, 680, 845, 580, 38);
+      } else {
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "27px sans-serif";
+        wrapText(ctx, sourceText, 976, 845, 870, 42);
+      }
+
+      const a = document.createElement("a");
+      a.download = "unfoldr-card.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      notify(lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
+    }
+
+    function saveCard() {
+      const d = lastData || mvpAnalyze(sourceText || document.getElementById("postInput").value || "Unfoldr");
+      if (imgDataUrl) {
+        const im = new Image();
+        im.onload = () => drawCardCanvas(d, im);
+        im.onerror = () => drawCardCanvas(d, null);
+        im.src = imgDataUrl;
+      } else {
+        drawCardCanvas(d, null);
+      }
+    }
+
+    async function copyReply() {
+      const txt = document.getElementById("rReply").textContent;
+      if (!txt || txt === "—") return;
+      try {
+        await navigator.clipboard.writeText(txt);
+      } catch (e) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+      notify(lang === "ar" ? "تم النسخ" : "Copied");
+    }
+
+    function resetPost() {
+      document.getElementById("postInput").value = "";
+      imgDataUrl = "";
+      imgName = "";
+      sourceText = "";
+      const img = document.getElementById("imgPrev");
+      img.src = "";
+      img.style.display = "none";
+      goStep(2);
+    }
+
+    try {
+      const savedUser = localStorage.getItem("unfoldr_user");
+      if (savedUser) document.getElementById("authText").textContent = savedUser;
+      history.replaceState({ step: 1 }, "", "#step-1");
+    } catch (e) {}
+    renderLang();
+  </script>
+</body>
+</html>
