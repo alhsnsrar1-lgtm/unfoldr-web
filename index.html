@@ -35,17 +35,17 @@
       background-size: 100% 100%, 36px 36px, 36px 36px;
       color: var(--text-main);
       font-family: "Cairo", "Inter", sans-serif;
-      padding-bottom: 36px;
+      padding-bottom: 32px;
     }
 
     .app-wrap {
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       margin: 0 auto;
       padding: 16px 16px 24px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .topbar {
@@ -53,7 +53,6 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 6px;
     }
 
     .brand {
@@ -80,7 +79,7 @@
     }
 
     .brand-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--accent-teal);
       font-weight: 600;
     }
@@ -92,28 +91,60 @@
     }
 
     .pill-btn {
-      background: rgba(15, 23, 42, 0.9);
+      background: rgba(15, 23, 42, 0.92);
       color: var(--text-main);
       border: 1px solid var(--border-subtle);
       border-radius: 999px;
       padding: 7px 12px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .card {
-      background: rgba(14, 20, 38, 0.92);
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .step-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+      transition: background 0.25s ease;
+    }
+
+    .step-bar.active {
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-teal));
+    }
+
+    .step-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .step-panel {
+      display: none;
+      background: rgba(14, 20, 38, 0.94);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      padding: 18px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-panel.active {
+      display: flex;
     }
 
     .hero-head {
       text-align: center;
-      margin-bottom: 14px;
     }
 
     .badge {
@@ -124,7 +155,7 @@
       border: 1px solid rgba(124, 92, 255, 0.35);
       border-radius: 999px;
       padding: 5px 12px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #cbd5e1;
       margin-bottom: 10px;
     }
@@ -137,7 +168,7 @@
     }
 
     h1 {
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 800;
       line-height: 1.3;
     }
@@ -145,38 +176,34 @@
     .headline-teal {
       display: block;
       color: var(--accent-teal);
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin-top: 4px;
     }
 
-    .section-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 800;
     }
 
-    .auth-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .auth-stack {
+      display: flex;
+      flex-direction: column;
       gap: 10px;
     }
 
     .auth-btn {
-      border-radius: 13px;
-      padding: 11px 12px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 13px 16px;
       font-family: inherit;
       font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 10px;
       border: 1px solid var(--border-subtle);
-      text-align: start;
     }
 
     .auth-apple {
@@ -191,20 +218,20 @@
 
     .auth-btn small {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
       opacity: 0.75;
     }
 
     .auth-btn strong {
       display: block;
-      font-size: 0.88rem;
+      font-size: 0.95rem;
     }
 
     .upload-box {
       border: 1.5px dashed rgba(124, 92, 255, 0.45);
       background: rgba(10, 15, 30, 0.85);
       border-radius: 14px;
-      padding: 14px;
+      padding: 16px;
       text-align: center;
       cursor: pointer;
     }
@@ -214,8 +241,8 @@
     }
 
     .upload-preview {
-      margin-top: 10px;
-      max-height: 190px;
+      margin-top: 12px;
+      max-height: 210px;
       width: 100%;
       object-fit: contain;
       border-radius: 10px;
@@ -223,7 +250,7 @@
       border: 1px solid var(--border-subtle);
     }
 
-    textarea, input[type="password"], input[type="text"], select {
+    textarea, input[type="password"], select {
       width: 100%;
       background: #090e1c;
       color: var(--text-main);
@@ -232,17 +259,15 @@
       padding: 10px 12px;
       font-family: inherit;
       font-size: 0.88rem;
-      margin-top: 10px;
     }
 
     textarea {
-      min-height: 86px;
+      min-height: 88px;
       resize: vertical;
     }
 
     .primary-btn {
       width: 100%;
-      margin-top: 10px;
       background: linear-gradient(90deg, #4f37c9, #18a589);
       color: #ffffff;
       border: none;
@@ -259,17 +284,36 @@
       cursor: not-allowed;
     }
 
-    .result-card {
-      background: linear-gradient(160deg, #10172e, #0a0f1e);
-      border: 1px solid rgba(124, 92, 255, 0.4);
-      border-radius: 18px;
-      padding: 16px;
+    .sec-btn {
+      width: 100%;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+    }
+
+    .smart-card {
+      background: linear-gradient(160deg, #10172e, #090e1c);
+      border: 1px solid rgba(124, 92, 255, 0.45);
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    .result-top {
+    .card-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -294,10 +338,10 @@
     }
 
     .metric-box {
-      background: rgba(9, 14, 28, 0.9);
+      background: rgba(7, 11, 22, 0.9);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 9px 8px;
+      padding: 9px 6px;
       text-align: center;
     }
 
@@ -314,11 +358,11 @@
     }
 
     .verdict-box {
-      background: rgba(124, 92, 255, 0.1);
+      background: rgba(124, 92, 255, 0.12);
       border-inline-start: 3px solid var(--accent-purple);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       line-height: 1.5;
     }
 
@@ -330,7 +374,7 @@
     }
 
     .blind-list li {
-      background: rgba(9, 14, 28, 0.85);
+      background: rgba(7, 11, 22, 0.88);
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       padding: 8px 10px;
@@ -339,29 +383,30 @@
 
     .reply-box {
       background: #080c18;
-      border: 1px solid rgba(24, 210, 168, 0.3);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.84rem;
-      line-height: 1.5;
+      border: 1px solid rgba(24, 210, 168, 0.35);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.92rem;
+      line-height: 1.6;
     }
 
-    .btn-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+    .settings-panel {
+      display: none;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-subtle);
+      flex-direction: column;
       gap: 8px;
     }
 
-    .sec-btn {
-      background: var(--bg-soft);
-      color: var(--text-main);
-      border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 10px;
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
+    .settings-panel.open {
+      display: flex;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     .toast {
@@ -384,24 +429,6 @@
 
     .toast.show {
       opacity: 1;
-    }
-
-    .settings-panel {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-subtle);
-    }
-
-    .settings-panel.open {
-      display: block;
-    }
-
-    .hint {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      margin-top: 6px;
-      line-height: 1.45;
     }
   </style>
 </head>
@@ -428,7 +455,19 @@
       </div>
     </header>
 
-    <section class="card">
+    <div class="stepper">
+      <div class="step-bar active" id="bar1"></div>
+      <div class="step-bar" id="bar2"></div>
+      <div class="step-bar" id="bar3"></div>
+      <div class="step-bar" id="bar4"></div>
+    </div>
+    <div class="step-meta">
+      <span id="stepIndicator">المرحلة 1 من 4</span>
+      <span id="authBadge">غير مسجل</span>
+    </div>
+
+    <!-- المرحلة 1: تسجيل الدخول السريع -->
+    <section class="step-panel active" id="step1">
       <div class="hero-head">
         <div class="badge">
           <span class="dot"></span>
@@ -438,109 +477,127 @@
         <span class="headline-teal" id="t_h2">واكشف ما تحجبه الخوارزميات</span>
       </div>
 
-      <div class="section-title">
-        <span id="t_authTitle">1. تسجيل دخول سريع</span>
-        <span class="tag-teal" id="authStatus">زائر</span>
-      </div>
-      <div class="auth-grid">
+      <div class="step-title" id="t_s1Title">1. تسجيل دخول سريع</div>
+      <div class="auth-stack">
         <button type="button" class="auth-btn auth-apple" id="loginApple">
           <span></span>
           <span>
-            <small id="t_appleSmall">دخول عبر</small>
+            <small id="t_appleSmall">تسجيل سريع عبر</small>
             <strong>App Store</strong>
           </span>
         </button>
+
         <button type="button" class="auth-btn auth-google" id="loginGoogle">
           <span>▶</span>
           <span>
-            <small id="t_googleSmall">دخول عبر</small>
+            <small id="t_googleSmall">تسجيل سريع عبر</small>
             <strong>Google Play</strong>
           </span>
         </button>
       </div>
 
       <div class="settings-panel" id="settingsPanel">
-        <label class="hint" for="providerSelect" id="t_provLbl">وضع التحليل (MVP تجريبي فوري أو اتصال مباشر):</label>
+        <label class="hint" for="providerSelect" id="t_provLbl">محرك التحليل (MVP فوري أو OpenAI):</label>
         <select id="providerSelect">
-          <option value="mvp">MVP Smart Engine (يعمل فوراً بدون مفتاح)</option>
+          <option value="mvp">MVP Smart Engine (جاهز فوراً بدون مفتاح)</option>
           <option value="openai">OpenAI API (Chat Completions)</option>
         </select>
         <input type="password" id="apiKeyInput" placeholder="sk-... (اختياري لوضع OpenAI)" />
-        <p class="hint" id="t_promptNote">برومبتا PostDNA وBlindSpot مدمجان بالكامل في الكود لتوليد التحليل والرد.</p>
+        <p class="hint" id="t_promptNote">برومبتا PostDNA وBlindSpot مدمجان بالكامل في الكود.</p>
       </div>
     </section>
 
-    <section class="card">
-      <div class="section-title">
-        <span id="t_uploadTitle">2. رفع صورة لتحليل المنشور</span>
-      </div>
+    <!-- المرحلة 2: رفع الصورة والتحليل -->
+    <section class="step-panel" id="step2">
+      <div class="step-title" id="t_s2Title">2. رفع صورة المنشور والتحليل</div>
 
       <label class="upload-box" for="postImageInput">
         <input type="file" id="postImageInput" accept="image/*" />
-        <div id="t_uploadHint">اضغط لرفع صورة منشور (لقطة شاشة)</div>
-        <p class="hint" id="t_uploadSub">يمكنك أيضاً كتابة أو لصق نص المنشور أدناه لتحليل أدق</p>
+        <div id="t_uploadHint">اضغط لرفع صورة المنشور</div>
+        <p class="hint" id="t_uploadSub">يمكنك إضافة أو تعديل نص المنشور أدناه قبل التحليل</p>
         <img id="imagePreview" class="upload-preview" alt="Preview" />
       </label>
 
-      <textarea id="postTextInput" placeholder="اكتب أو الصق نص المنشور هنا للتحليل (أو ارفع صورة المنشور أعلاه)..."></textarea>
+      <textarea id="postTextInput" placeholder="اكتب أو الصق نص المنشور هنا للتحليل..."></textarea>
 
       <button type="button" class="primary-btn" id="analyzeBtn">
-        <span id="t_analyzeBtn">تحليل المنشور الآن (DNA + النقطة العمياء)</span>
+        <span id="t_analyzeBtn">تحليل المنشور وإخراج البطاقة</span>
+      </button>
+
+      <button type="button" class="sec-btn" id="backTo1">
+        <span id="t_back1">← رجوع لتسجيل الدخول</span>
       </button>
     </section>
 
-    <section class="result-card" id="resultSection">
-      <div class="result-top">
-        <strong id="t_cardTitle">3. البطاقة التحليلية (DNA + النقطة العمياء)</strong>
-        <span class="tag-teal" id="resTone">—</span>
+    <!-- المرحلة 3: البطاقة الذكية -->
+    <section class="step-panel" id="step3">
+      <div class="step-title" id="t_s3Title">3. البطاقة الذكية (DNA + النقطة العمياء)</div>
+
+      <div class="smart-card">
+        <div class="card-top">
+          <strong>Unfoldr Card</strong>
+          <span class="tag-teal" id="resTone">—</span>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-val" id="resEmotion">0/100</div>
+            <div class="metric-lbl" id="t_mEmotion">مؤشر الانفعال</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="resSource">0/10</div>
+            <div class="metric-lbl" id="t_mSource">قوة المصدر</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-val" id="resArg">—</div>
+            <div class="metric-lbl" id="t_mArg">نمط الحجة</div>
+          </div>
+        </div>
+
+        <div class="verdict-box">
+          <div><strong id="t_intentLbl">الهدف:</strong> <span id="resIntent">—</span></div>
+          <div style="margin-top:4px;"><strong id="t_verdictLbl">الخلاصة:</strong> <span id="resVerdict">—</span></div>
+        </div>
+
+        <div>
+          <p class="hint" style="margin-bottom:6px; color:#cbd5e1;" id="t_blindLbl">النقطة العمياء (BlindSpot):</p>
+          <ul class="blind-list" id="resBlindList"></ul>
+        </div>
+
+        <p class="hint" id="resCounter">—</p>
       </div>
 
-      <div class="metrics-row">
-        <div class="metric-box">
-          <div class="metric-val" id="resEmotion">0/100</div>
-          <div class="metric-lbl" id="t_mEmotion">مؤشر الانفعال</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val" id="resSource">0/10</div>
-          <div class="metric-lbl" id="t_mSource">قوة المصدر</div>
-        </div>
-        <div class="metric-box">
-          <div class="metric-val" id="resArg">—</div>
-          <div class="metric-lbl" id="t_mArg">نمط الحجة</div>
-        </div>
-      </div>
+      <button type="button" class="sec-btn" id="saveCardBtn">
+        💾 <span id="t_saveBtn">حفظ البطاقة في المعرض</span>
+      </button>
 
-      <div class="verdict-box">
-        <div><strong id="t_intentLbl">الهدف الأساسي:</strong> <span id="resIntent">—</span></div>
-        <div style="margin-top:4px;"><strong id="t_verdictLbl">الخلاصة الحادة:</strong> <span id="resVerdict">—</span></div>
+      <div class="nav-row">
+        <button type="button" class="sec-btn" id="backTo2">
+          <span id="t_back2">← تعديل المنشور</span>
+        </button>
+        <button type="button" class="primary-btn" style="margin-top:0;" id="toStep4">
+          <span id="t_toReply">الانتقال للرد الذكي ←</span>
+        </button>
       </div>
+    </section>
 
-      <div>
-        <div class="section-title" style="margin-bottom:6px;">
-          <span id="t_blindLbl">النقطة العمياء (BlindSpot)</span>
-        </div>
-        <ul class="blind-list" id="resBlindList">
-          <li>ارفع صورة أو أدخل نص منشور ثم اضغط «تحليل المنشور الآن».</li>
-        </ul>
-      </div>
+    <!-- المرحلة 4: الرد الذكي -->
+    <section class="step-panel" id="step4">
+      <div class="step-title" id="t_s4Title">4. الرد الذكي المولد للمنشور</div>
 
-      <div>
-        <div class="section-title" style="margin-bottom:6px;">
-          <span id="t_counterLbl">الحجة المقابلة</span>
-        </div>
-        <p class="hint" style="margin-top:0; color:#cbd5e1;" id="resCounter">—</p>
-      </div>
+      <div class="reply-box" id="resReply">—</div>
 
-      <div>
-        <div class="section-title" style="margin-bottom:6px;">
-          <span id="t_replyLbl">4. الرد الذكي المقترح (X)</span>
-        </div>
-        <div class="reply-box" id="resReply">—</div>
-      </div>
+      <button type="button" class="primary-btn" style="margin-top:0;" id="copyReplyBtn">
+        📋 <span id="t_copyBtn">نسخ الرد الذكي</span>
+      </button>
 
-      <div class="btn-row">
-        <button type="button" class="sec-btn" id="copyReplyBtn">📋 <span id="t_copyBtn">نسخ الرد الذكي</span></button>
-        <button type="button" class="sec-btn" id="saveCardBtn">💾 <span id="t_saveBtn">حفظ البطاقة في المعرض</span></button>
+      <div class="nav-row">
+        <button type="button" class="sec-btn" id="backTo3">
+          <span id="t_back3">← رجوع للبطاقة</span>
+        </button>
+        <button type="button" class="sec-btn" id="newPostBtn">
+          <span id="t_newPost">تحليل منشور جديد</span>
+        </button>
       </div>
     </section>
   </div>
@@ -609,21 +666,26 @@ Return ONLY valid JSON matching this exact schema:
         badge: "مدعوم بالذكاء الاصطناعي لكشف ما وراء السطور",
         h1: "اكتشف الحمض النووي لأي منشور",
         h2: "واكشف ما تحجبه الخوارزميات",
-        authTitle: "1. تسجيل دخول سريع",
-        appleSmall: "دخول عبر", googleSmall: "دخول عبر",
-        uploadTitle: "2. رفع صورة لتحليل المنشور",
-        uploadHint: "اضغط لرفع صورة منشور (لقطة شاشة)",
-        uploadSub: "يمكنك أيضاً كتابة أو لصق نص المنشور أدناه لتحليل أدق",
-        analyzeBtn: "تحليل المنشور الآن (DNA + النقطة العمياء)",
-        cardTitle: "3. البطاقة التحليلية (DNA + النقطة العمياء)",
+        s1Title: "1. تسجيل دخول سريع",
+        appleSmall: "تسجيل سريع عبر", googleSmall: "تسجيل سريع عبر",
+        s2Title: "2. رفع صورة المنشور والتحليل",
+        uploadHint: "اضغط لرفع صورة المنشور",
+        uploadSub: "يمكنك إضافة أو تعديل نص المنشور أدناه قبل التحليل",
+        analyzeBtn: "تحليل المنشور وإخراج البطاقة",
+        back1: "← رجوع لتسجيل الدخول",
+        s3Title: "3. البطاقة الذكية (DNA + النقطة العمياء)",
         mEmotion: "مؤشر الانفعال", mSource: "قوة المصدر", mArg: "نمط الحجة",
-        intentLbl: "الهدف الأساسي:", verdictLbl: "الخلاصة الحادة:",
-        blindLbl: "النقطة العمياء (BlindSpot)", counterLbl: "الحجة المقابلة",
-        replyLbl: "4. الرد الذكي المقترح (X)",
-        copyBtn: "نسخ الرد الذكي", saveBtn: "حفظ البطاقة في المعرض",
-        toastLogin: "تم تسجيل الدخول السريع عبر ",
+        intentLbl: "الهدف:", verdictLbl: "الخلاصة:",
+        blindLbl: "النقطة العمياء (BlindSpot):",
+        saveBtn: "حفظ البطاقة في المعرض",
+        back2: "← تعديل المنشور", toReply: "الانتقال للرد الذكي ←",
+        s4Title: "4. الرد الذكي المولد للمنشور",
+        copyBtn: "نسخ الرد الذكي",
+        back3: "← رجوع للبطاقة", newPost: "تحليل منشور جديد",
+        stepPrefix: "المرحلة", ofWord: "من",
+        toastLogin: "تم تسجيل الدخول عبر ",
         toastCopied: "تم نسخ الرد الذكي",
-        toastSaved: "تم حفظ البطاقة كصورة في جهازك"
+        toastSaved: "تم حفظ البطاقة كصورة في المعرض"
       },
       en: {
         dir: "ltr", lang: "en", toggle: "العربية",
@@ -631,25 +693,31 @@ Return ONLY valid JSON matching this exact schema:
         badge: "AI-powered to uncover what lies beneath the lines",
         h1: "Discover the DNA of Any Post",
         h2: "And Expose What Algorithms Hide",
-        authTitle: "1. Quick Sign-In",
-        appleSmall: "Continue via", googleSmall: "Continue via",
-        uploadTitle: "2. Upload Post Image for Analysis",
+        s1Title: "1. Quick Sign-In",
+        appleSmall: "Quick sign-in via", googleSmall: "Quick sign-in via",
+        s2Title: "2. Upload Post Image & Analyze",
         uploadHint: "Tap to upload a post screenshot",
-        uploadSub: "You can also type or paste the post text below for sharper analysis",
-        analyzeBtn: "Analyze Post Now (DNA + BlindSpot)",
-        cardTitle: "3. Analytical Card (DNA + BlindSpot)",
-        mEmotion: "Emotion Index", mSource: "Source Score", mArg: "Argument Type",
-        intentLbl: "Primary Intent:", verdictLbl: "Sharp Verdict:",
-        blindLbl: "BlindSpot", counterLbl: "Counter Perspective",
-        replyLbl: "4. Smart Reply Draft (X)",
-        copyBtn: "Copy Smart Reply", saveBtn: "Save Card to Gallery",
-        toastLogin: "Quick signed in via ",
+        uploadSub: "You can add or edit the post text below before analysis",
+        analyzeBtn: "Analyze Post & Generate Card",
+        back1: "← Back to Sign-In",
+        s3Title: "3. Smart Card (DNA + BlindSpot)",
+        mEmotion: "Emotion", mSource: "Source", mArg: "Argument",
+        intentLbl: "Intent:", verdictLbl: "Verdict:",
+        blindLbl: "BlindSpot:",
+        saveBtn: "Save Card to Gallery",
+        back2: "← Edit Post", toReply: "Go to Smart Reply →",
+        s4Title: "4. Smart AI Reply Draft",
+        copyBtn: "Copy Smart Reply",
+        back3: "← Back to Card", newPost: "Analyze New Post",
+        stepPrefix: "Step", ofWord: "of",
+        toastLogin: "Signed in via ",
         toastCopied: "Smart reply copied",
-        toastSaved: "Card saved as image to your device"
+        toastSaved: "Card saved as image to gallery"
       }
     };
 
     let currentLang = (navigator.language || "ar").toLowerCase().startsWith("en") ? "en" : "ar";
+    let currentStep = 1;
     let uploadedImageName = "";
     let latestAnalysis = null;
 
@@ -657,232 +725,7 @@ Return ONLY valid JSON matching this exact schema:
     function showToast(msg) {
       toastEl.textContent = msg;
       toastEl.classList.add("show");
-      setTimeout(() => toastEl.classList.remove("show"), 2400);
+      setTimeout(() => toastEl.classList.remove("show"), 2300);
     }
 
-    function applyLang(lang) {
-      currentLang = lang;
-      const t = UI_TEXT[lang];
-      document.documentElement.dir = t.dir;
-      document.documentElement.lang = t.lang;
-      document.getElementById("langBtn").textContent = "🌐 " + t.toggle;
-      document.getElementById("t_brandSub").textContent = t.brandSub;
-      document.getElementById("t_badge").textContent = t.badge;
-      document.getElementById("t_h1").textContent = t.h1;
-      document.getElementById("t_h2").textContent = t.h2;
-      document.getElementById("t_authTitle").textContent = t.authTitle;
-      document.getElementById("t_appleSmall").textContent = t.appleSmall;
-      document.getElementById("t_googleSmall").textContent = t.googleSmall;
-      document.getElementById("t_uploadTitle").textContent = t.uploadTitle;
-      document.getElementById("t_uploadHint").textContent = t.uploadHint;
-      document.getElementById("t_uploadSub").textContent = t.uploadSub;
-      document.getElementById("t_analyzeBtn").textContent = t.analyzeBtn;
-      document.getElementById("t_cardTitle").textContent = t.cardTitle;
-      document.getElementById("t_mEmotion").textContent = t.mEmotion;
-      document.getElementById("t_mSource").textContent = t.mSource;
-      document.getElementById("t_mArg").textContent = t.mArg;
-      document.getElementById("t_intentLbl").textContent = t.intentLbl;
-      document.getElementById("t_verdictLbl").textContent = t.verdictLbl;
-      document.getElementById("t_blindLbl").textContent = t.blindLbl;
-      document.getElementById("t_counterLbl").textContent = t.counterLbl;
-      document.getElementById("t_replyLbl").textContent = t.replyLbl;
-      document.getElementById("t_copyBtn").textContent = t.copyBtn;
-      document.getElementById("t_saveBtn").textContent = t.saveBtn;
-    }
-
-    applyLang(currentLang);
-
-    document.getElementById("langBtn").addEventListener("click", () => {
-      applyLang(currentLang === "ar" ? "en" : "ar");
-    });
-
-    document.getElementById("settingsToggle").addEventListener("click", () => {
-      document.getElementById("settingsPanel").classList.toggle("open");
-    });
-
-    function handleQuickAuth(provider) {
-      localStorage.setItem("unfoldr_auth", provider);
-      document.getElementById("authStatus").textContent = provider;
-      showToast(UI_TEXT[currentLang].toastLogin + provider);
-    }
-
-    document.getElementById("loginApple").addEventListener("click", () => handleQuickAuth("App Store"));
-    document.getElementById("loginGoogle").addEventListener("click", () => handleQuickAuth("Google Play"));
-
-    const savedAuth = localStorage.getItem("unfoldr_auth");
-    if (savedAuth) document.getElementById("authStatus").textContent = savedAuth;
-
-    const postImageInput = document.getElementById("postImageInput");
-    const imagePreview = document.getElementById("imagePreview");
-    postImageInput.addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      uploadedImageName = file.name;
-      const reader = new FileReader();
-      reader.onload = () => {
-        imagePreview.src = reader.result;
-        imagePreview.style.display = "block";
-      };
-      reader.readAsDataURL(file);
-    });
-
-    function runMvpSmartAnalysis(rawText) {
-      const text = rawText.trim() || ("منشور مرفق بصورة: " + (uploadedImageName || "لقطة شاشة"));
-      const hasExclaim = /[!!؟?🔥🚨⚡]/.test(text);
-      const emotion = Math.min(92, Math.max(28, text.length % 55 + (hasExclaim ? 22 : 8)));
-      const source = /[0-9٪%]/.test(text) ? 5 : 2;
-      return {
-        dna: {
-          emotion_index: emotion,
-          dominant_tone: emotion > 65 ? "حماس واستنفار" : "نبرة تقريرية مباشرة",
-          argument_type: /[0-9٪%]/.test(text) ? "إشارة رقمية انتقائية" : "تعميم واختزال سريع",
-          source_score: source,
-          primary_intent: "توجيه الانطباع السريع",
-          one_line_verdict: "يقدّم حكماً حاسماً يختصر الصورة الكاملة ليدفع القارئ لتبني النتيجة فوراً."
-        },
-        blind: {
-          blind_spots: [
-            "يغفل الشروط والظروف التي تغيّر النتيجة عملياً",
-            "يتجاهل التكلفة الخفية والمقايضة في المدى الأطول",
-            "يعتمد على زاوية واحدة دون قياس الاستثناءات"
-          ],
-          counter_perspective: "الحكم النهائي يتطلب مقارنة الأثر الحقيقي في سياقات مختلفة قبل تعميم النتيجة.",
-          reply_draft: "الطرح لافت، لكن قراءته بدقة تتطلب معرفة السياق الكامل والمقايضات المرافقة قبل الجزم بالنتيجة."
-        }
-      };
-    }
-
-    async function callOpenAiJson(promptText, apiKey) {
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + apiKey
-        },
-        body: JSON.stringify({
-          model: "gpt-4o-mini",
-          temperature: 0.4,
-          response_format: { type: "json_object" },
-          messages: [{ role: "user", content: promptText }]
-        })
-      });
-      if (!res.ok) throw new Error("API error");
-      const data = await res.json();
-      return JSON.parse(data.choices[0].message.content);
-    }
-
-    function renderAnalysis(combined) {
-      latestAnalysis = combined;
-      const { dna, blind } = combined;
-      document.getElementById("resTone").textContent = dna.dominant_tone;
-      document.getElementById("resEmotion").textContent = dna.emotion_index + "/100";
-      document.getElementById("resSource").textContent = dna.source_score + "/10";
-      document.getElementById("resArg").textContent = dna.argument_type;
-      document.getElementById("resIntent").textContent = dna.primary_intent;
-      document.getElementById("resVerdict").textContent = dna.one_line_verdict;
-
-      const listEl = document.getElementById("resBlindList");
-      listEl.innerHTML = "";
-      (blind.blind_spots || []).slice(0, 3).forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = "• " + item;
-        listEl.appendChild(li);
-      });
-
-      document.getElementById("resCounter").textContent = blind.counter_perspective;
-      document.getElementById("resReply").textContent = blind.reply_draft;
-    }
-
-    document.getElementById("analyzeBtn").addEventListener("click", async () => {
-      const btn = document.getElementById("analyzeBtn");
-      const rawInput = document.getElementById("postTextInput").value;
-      const provider = document.getElementById("providerSelect").value;
-      const apiKey = document.getElementById("apiKeyInput").value.trim();
-
-      if (!rawInput.trim() && !uploadedImageName) {
-        showToast(currentLang === "ar" ? "ارفع صورة أو اكتب نص المنشور أولاً" : "Upload an image or enter post text first");
-        return;
-      }
-
-      btn.disabled = true;
-      try {
-        if (provider === "openai" && apiKey) {
-          const postBlock = rawInput.trim() || ("[Image attached: " + uploadedImageName + "]");
-          const [dna, blind] = await Promise.all([
-            callOpenAiJson(POST_DNA_PROMPT.replace("{{POST_TEXT}}", postBlock), apiKey),
-            callOpenAiJson(BLIND_SPOT_PROMPT.replace("{{POST_TEXT}}", postBlock), apiKey)
-          ]);
-          renderAnalysis({ dna, blind });
-        } else {
-          renderAnalysis(runMvpSmartAnalysis(rawInput));
-        }
-        document.getElementById("resultSection").scrollIntoView({ behavior: "smooth" });
-      } catch (err) {
-        renderAnalysis(runMvpSmartAnalysis(rawInput));
-        showToast("تم التحليل بوضع MVP المحلي");
-      } finally {
-        btn.disabled = false;
-      }
-    });
-
-    document.getElementById("copyReplyBtn").addEventListener("click", async () => {
-      const txt = document.getElementById("resReply").textContent;
-      if (!txt || txt === "—") return;
-      await navigator.clipboard.writeText(txt);
-      showToast(UI_TEXT[currentLang].toastCopied);
-    });
-
-    document.getElementById("saveCardBtn").addEventListener("click", () => {
-      const data = latestAnalysis || runMvpSmartAnalysis(document.getElementById("postTextInput").value || "Unfoldr");
-      const canvas = document.createElement("canvas");
-      canvas.width = 900;
-      canvas.height = 1120;
-      const ctx = canvas.getContext("2d");
-
-      ctx.fillStyle = "#080c18";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-      ctx.strokeStyle = "#7c5cff";
-      ctx.lineWidth = 4;
-      ctx.strokeRect(28, 28, canvas.width - 56, canvas.height - 56);
-
-      ctx.fillStyle = "#18d2a8";
-      ctx.font = "bold 36px Cairo, sans-serif";
-      ctx.fillText("Unfoldr — DNA & BlindSpot", 64, 96);
-
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "bold 28px Cairo, sans-serif";
-      ctx.fillText("النبرة: " + data.dna.dominant_tone + "  |  الانفعال: " + data.dna.emotion_index + "/100", 64, 170);
-      ctx.fillText("الهدف: " + data.dna.primary_intent, 64, 225);
-
-      ctx.fillStyle = "#cbd5e1";
-      ctx.font = "24px Cairo, sans-serif";
-      ctx.fillText("الخلاصة: " + data.dna.one_line_verdict, 64, 290, 770);
-
-      ctx.fillStyle = "#18d2a8";
-      ctx.font = "bold 26px Cairo, sans-serif";
-      ctx.fillText("النقطة العمياء:", 64, 370);
-
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "22px Cairo, sans-serif";
-      (data.blind.blind_spots || []).forEach((b, i) => {
-        ctx.fillText("• " + b, 64, 425 + i * 52, 770);
-      });
-
-      ctx.fillStyle = "#a78bfa";
-      ctx.font = "bold 24px Cairo, sans-serif";
-      ctx.fillText("الرد المقترح:", 64, 620);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "22px Cairo, sans-serif";
-      ctx.fillText(data.blind.reply_draft, 64, 670, 770);
-
-      const link = document.createElement("a");
-      link.download = "unfoldr-card.png";
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-      showToast(UI_TEXT[currentLang].toastSaved);
-    });
-  </script>
-</body>
-</html>
+    function goToStep(
