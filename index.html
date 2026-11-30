@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Unfoldr — Intelligence Card</title>
+<title>Unfoldr — 2046</title>
 <style>
-:root{--bg:#05070f;--surface:rgba(15,22,41,.78);--surface-strong:rgba(20,29,54,.94);--border:rgba(148,163,184,.16);--border-glow:rgba(24,226,178,.35);--text:#f8fafc;--muted:#94a3b8;--teal:#18e2b2;--violet:#8b5cf6;--sky:#38bdf8}
+:root{--bg:#05070f;--surface:rgba(15,22,41,.78);--surface-strong:rgba(20,29,54,.94);--border:rgba(148,163,184,.16);--text:#f8fafc;--muted:#94a3b8;--teal:#18e2b2;--violet:#8b5cf6}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(139,92,246,.24),transparent 65%),radial-gradient(ellipse 55% 35% at 85% 20%,rgba(24,226,178,.12),transparent 60%),linear-gradient(to right,rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,100% 100%,32px 32px,32px 32px;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:16px 16px 92px}
+body{min-height:100vh;background-color:var(--bg);background-image:radial-gradient(ellipse 80% 45% at 50% -10%,rgba(139,92,246,.28),transparent 65%),radial-gradient(ellipse 55% 35% at 85% 20%,rgba(24,226,178,.15),transparent 60%),linear-gradient(to right,rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.025) 1px,transparent 1px);background-size:100% 100%,100% 100%,32px 32px,32px 32px;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:16px 16px 92px}
 .app{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
 .header{display:flex;align-items:center;justify-content:space-between;background:var(--surface);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:18px;padding:12px 14px}
 .logo{font-size:1.15rem;font-weight:900;letter-spacing:.4px;background:linear-gradient(90deg,#fff 0%,var(--teal) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .tagline{font-size:.72rem;color:var(--muted);font-weight:600}
 .lang-chip{background:rgba(24,226,178,.1);color:var(--teal);border:1px solid rgba(24,226,178,.32);border-radius:999px;padding:7px 14px;font-size:.78rem;font-weight:800;cursor:pointer}
+.lang-chip:active{transform:scale(.96)}
 .steps-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .step-seg{height:5px;border-radius:999px;background:rgba(148,163,184,.16);overflow:hidden}
 .step-seg.active{background:linear-gradient(90deg,var(--violet),var(--teal));box-shadow:0 0 12px rgba(24,226,178,.35)}
@@ -34,7 +35,7 @@ body{min-height:100vh;background-color:var(--bg);background-image:radial-gradien
 .btn-primary{background:linear-gradient(135deg,var(--violet) 0%,#0d9488 100%);color:#fff;box-shadow:0 8px 24px rgba(13,148,136,.25)}
 .btn-ghost{background:rgba(15,23,42,.85);color:#e2e8f0;border-color:var(--border)}
 .field,.textarea{width:100%;background:rgba(6,10,20,.85);color:var(--text);border:1px solid var(--border);border-radius:13px;padding:11px 13px;font-size:.88rem;font-family:inherit;outline:none}
-.field:focus,.textarea:focus{border-color:var(--border-glow)}
+.field:focus,.textarea:focus{border-color:rgba(24,226,178,.35)}
 .textarea{min-height:86px;resize:vertical;line-height:1.5}
 .dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1.5px dashed rgba(139,92,246,.45);background:rgba(7,11,22,.72);border-radius:15px;padding:15px;text-align:center;cursor:pointer;font-size:.84rem;color:#cbd5e1}
 input[type="file"]{display:none}
@@ -59,7 +60,7 @@ input[type="file"]{display:none}
 </head>
 <body>
 <main class="app">
-<header class="header"><div><span class="logo">UNFOLDR</span><div class="tagline" data-t="tagline">الذكاء التحليلي للمحتوى</div></div><button type="button" class="lang-chip" id="langBtn" data-t="langBtn">English</button></header>
+<header class="header"><div class="logo-wrap"><span class="logo">UNFOLDR • 2046</span><span class="tagline" data-t="tagline">الذكاء التحليلي للمحتوى</span></div><button type="button" class="lang-chip" id="langBtn" data-t="langBtn">English</button></header>
 <div class="steps-bar"><div class="step-seg active" id="seg1"></div><div class="step-seg" id="seg2"></div><div class="step-seg" id="seg3"></div></div>
 <div class="status-strip"><span id="stepIndicator">المرحلة 1 من 3</span><span class="user-badge" id="userBadge" data-t="guest">غير مسجل</span></div>
 <div class="toast" id="toastBox"></div>
@@ -81,8 +82,7 @@ input[type="file"]{display:none}
 
 <section class="stage" id="stage3">
 <div class="section-label" data-t="s3Title">3. البطاقة الذكية</div>
-<div class="smart-card" id="smartCard"><div class="smart-card-inner">
-<div class="card-brand">UNFOLDR</div>
+<div class="smart-card" id="smartCard"><div class="smart-card-inner"><div class="card-brand">UNFOLDR • 2046</div>
 <div class="post-top-box"><div class="post-author" id="cardAuthor">@post</div><div class="post-content" id="cardBody">-</div></div>
 <div class="dna-panel"><div class="dna-heading" data-t="dnaTitle">بصمة المنشور</div><div class="dna-layout"><div class="dna-stats"><div><strong data-t="emoLbl">مؤشر العاطفة:</strong> <span id="emoVal">0%</span></div><div><strong data-t="argLbl">نوع الحجة:</strong> <span id="argVal">-</span></div><div><strong data-t="srcLbl">مقياس المصدرية:</strong> <span id="srcVal">0/10</span></div></div><div class="radar-frame"><svg width="90" height="90" viewBox="0 0 100 100"><polygon points="50,10 85,30 85,70 50,90 15,70 15,30" fill="none" stroke="rgba(148,163,184,0.28)" stroke-width="1.5" /><polygon points="50,27 70,38 70,62 50,73 30,62 30,38" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="1" /><polygon id="radarShape" points="50,22 75,36 68,68 50,78 27,64 32,35" fill="rgba(24,226,178,0.34)" stroke="#18e2b2" stroke-width="2" /></svg></div></div></div>
 </div></div>
@@ -101,7 +101,33 @@ en:{dir:"ltr",lang:"en",langBtn:"العربية",tagline:"Analytical Content Int
 };
 const state={lang:"ar",step:1,user:"",imgData:"",imgEl:null,author:"@post",body:"",analysis:null};
 const $=(id)=>document.getElementById(id);
-function showToast(msg){const box=$("toastBox");if(!box)return;box.textContent=msg;box.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>box.classList.remove("show"),2000)}
+function showToast(msg){const box=$("toastBox");if(!box)return;box.textContent=msg;box.classList.add("show");clearTimeout(showToast._t);showToast._t=setTimeout(()=>box.classList.remove("show"),2000);}
+
+function applyLang(){
+  const dict=I18N[state.lang]||I18N.ar;
+  document.documentElement.dir=dict.dir; document.documentElement.lang=dict.lang;
+  document.querySelectorAll("[data-t]").forEach((el)=>{
+    const key=el.getAttribute("data-t");
+    if(key==="guest" && state.user){el.textContent=state.user;}
+    else if(dict[key]) el.textContent=dict[key];
+  });
+  if($("authorField")) $("authorField").placeholder = state.lang==="en" ? "Account or post name (optional)..." : "اسم الحساب أو المنشور (اختياري)...";
+  if($("postField")) $("postField").placeholder = state.lang==="en" ? "Write or paste post text here..." : "اكتب أو الصق نص المنشور هنا...";
+  if($("stepIndicator")) $("stepIndicator").textContent=dict.stepFmt(state.step);
+  if(state.analysis && state.body){
+    state.analysis=analyzePost(state.body);
+    if($("emoVal")) $("emoVal").textContent=state.analysis.emo+"%";
+    if($("argVal")) $("argVal").textContent=state.analysis.arg;
+    if($("srcVal")) $("srcVal").textContent=state.analysis.src+"/10";
+    if($("replyBox")) $("replyBox").textContent=state.analysis.reply;
+  }
+}
+function goStep(n,pushState=true){
+  state.step=Math.min(3,Math.max(1,n));
+  [1,2,3].forEach((idx)=>{const st=$("stage"+idx);const sg=$("seg"+idx);if(st)st.classList.toggle("show",idx===state.step);if(sg)sg.classList.toggle("active",idx<=state.step);});
+  applyLang();
+  if(pushState){try{history.pushState({step:state.step},"","#step-"+state.step);}catch(_){}}
+}
 function analyzePost(text){
   const isEn=state.lang==="en";
   const clean=(text||"").trim()||(isEn?"Attached post":"منشور مرفق");
@@ -110,59 +136,97 @@ function analyzePost(text){
   const src=hasNum?5:2;
   const arg=hasNum?(isEn?"Numbers without context":"مؤشرات رقمية بلا سياق"):(isEn?"Emotional unsubstantiated claim":"طرح انفعالي غير موثق");
   const reply=isEn?"The angle is clear, but accurate reading needs full context and trade-offs before judging.":"الزاوية واضحة، لكن قراءتها بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم.";
-  return{emo,src,arg,reply};
+  return {emo,src,arg,reply};
 }
-function applyLang(){
-  const dict=I18N[state.lang]||I18N.ar;
-  document.documentElement.dir=dict.dir;document.documentElement.lang=dict.lang;
-  document.querySelectorAll("[data-t]").forEach((el)=>{const key=el.getAttribute("data-t");if(key==="guest"&&state.user){el.textContent=state.user}else if(dict[key])el.textContent=dict[key]});
-  if($("authorField"))$("authorField").placeholder=state.lang==="en"?"Account or post name (optional)...":"اسم الحساب أو المنشور (اختياري)...";
-  if($("postField"))$("postField").placeholder=state.lang==="en"?"Write or paste post text here...":"اكتب أو الصق نص المنشور هنا...";
-  if($("stepIndicator"))$("stepIndicator").textContent=dict.stepFmt(state.step);
-  if(state.analysis&&state.body){state.analysis=analyzePost(state.body);if($("emoVal"))$("emoVal").textContent=state.analysis.emo+"%";if($("argVal"))$("argVal").textContent=state.analysis.arg;if($("srcVal"))$("srcVal").textContent=state.analysis.src+"/10";if($("replyBox"))$("replyBox").textContent=state.analysis.reply;}
+function paintRadar(emo){
+  const poly=$("radarShape"); if(!poly)return;
+  const s=Math.min(1,Math.max(.25,(Number(emo)||40)/100));
+  const pts=[`50,${Math.round(50-38*s)}`,`${Math.round(50+32*s)},${Math.round(50-18*s)}`,`${Math.round(50+28*s)},${Math.round(50+24*s)}`,`50,${Math.round(50+36*s)}`,`${Math.round(50-28*s)},${Math.round(50+24*s)}`,`${Math.round(50-32*s)},${Math.round(50-18*s)}`];
+  poly.setAttribute("points",pts.join(" "));
 }
-function goStep(n,pushState=true){state.step=Math.min(3,Math.max(1,n));[1,2,3].forEach((idx)=>{const st=$("stage"+idx);const sg=$("seg"+idx);if(st)st.classList.toggle("show",idx===state.step);if(sg)sg.classList.toggle("active",idx<=state.step)});applyLang();if(pushState){try{history.pushState({step:state.step},"","#step-"+state.step)}catch(_){}}}
-function paintRadar(emo){const poly=$("radarShape");if(!poly)return;const s=Math.min(1,Math.max(.25,(Number(emo)||40)/100));const pts=[`50,${Math.round(50-38*s)}`,`${Math.round(50+32*s)},${Math.round(50-18*s)}`,`${Math.round(50+28*s)},${Math.round(50+24*s)}`,`50,${Math.round(50+36*s)}`,`${Math.round(50-28*s)},${Math.round(50+24*s)}`,`${Math.round(50-32*s)},${Math.round(50-18*s)}`];poly.setAttribute("points",pts.join(" "))}
 function handleAnalyze(){
   const raw=($("postField")?.value||"").trim();
-  if(!raw&&!state.imgData){showToast(state.lang==="ar"?"اكتب نص المنشور أو ارفع صورة":"Enter text or upload an image");return}
-  state.author=($("authorField")?.value||"").trim()||"@post";state.body=raw||(state.lang==="en"?"Visual post":"منشور مصوّر");state.analysis=analyzePost(state.body);
-  const card=$("smartCard");if(card)card.style.backgroundImage=state.imgData?`url("${state.imgData}")`:"none";
-  if($("cardAuthor"))$("cardAuthor").textContent=state.author;if($("cardBody"))$("cardBody").textContent=state.body;
-  if($("emoVal"))$("emoVal").textContent=state.analysis.emo+"%";if($("argVal"))$("argVal").textContent=state.analysis.arg;if($("srcVal"))$("srcVal").textContent=state.analysis.src+"/10";if($("replyBox"))$("replyBox").textContent=state.analysis.reply;
-  paintRadar(state.analysis.emo);goStep(3);
+  if(!raw && !state.imgData){showToast(state.lang==="ar"?"اكتب نص المنشور أو ارفع صورة":"Enter text or upload an image");return;}
+  state.author=($("authorField")?.value||"").trim()||"@post";
+  state.body=raw||(state.lang==="en"?"Visual post":"منشور مصوّر");
+  state.analysis=analyzePost(state.body);
+  const card=$("smartCard"); if(card){card.style.backgroundImage=state.imgData?`url("${state.imgData}")`:"none";}
+  if($("cardAuthor")) $("cardAuthor").textContent=state.author;
+  if($("cardBody")) $("cardBody").textContent=state.body;
+  if($("emoVal")) $("emoVal").textContent=state.analysis.emo+"%";
+  if($("argVal")) $("argVal").textContent=state.analysis.arg;
+  if($("srcVal")) $("srcVal").textContent=state.analysis.src+"/10";
+  if($("replyBox")) $("replyBox").textContent=state.analysis.reply;
+  paintRadar(state.analysis.emo); goStep(3);
 }
-function wrapText(ctx,text,maxWidth){const words=(text||"").split(" ");const lines=[];let line="";words.forEach(w=>{const test=line?line+" "+w:w;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w}else line=test});if(line)lines.push(line);return lines}
+function wrapText(ctx,text,maxWidth){
+  const words=(text||"").split(" "); const lines=[]; let line="";
+  words.forEach(w=>{const test=line?line+" "+w:w; if(ctx.measureText(test).width>maxWidth && line){lines.push(line);line=w;} else line=test;});
+  if(line) lines.push(line); return lines;
+}
 function handleSave(){
-  const d=state.analysis||analyzePost(state.body||"Unfoldr");const isEn=state.lang==="en";
-  const canvas=document.createElement("canvas");canvas.width=1080;canvas.height=1350;const ctx=canvas.getContext("2d");
-  ctx.fillStyle="#05070F";ctx.fillRect(0,0,1080,1350);
-  if(state.imgEl){ctx.save();ctx.globalAlpha=.35;const iw=state.imgEl.width,ih=state.imgEl.height;const scale=Math.max(1080/iw,1350/ih);const w=iw*scale,h=ih*scale;ctx.drawImage(state.imgEl,(1080-w)/2,(1350-h)/2,w,h);ctx.restore()}
-  const grad=ctx.createLinearGradient(0,0,0,1350);grad.addColorStop(0,"rgba(5,7,15,0.55)");grad.addColorStop(.45,"rgba(5,7,15,0.88)");grad.addColorStop(1,"rgba(5,7,15,0.97)");ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1350);
-  ctx.strokeStyle="#18E2B2";ctx.lineWidth=4;ctx.strokeRect(32,32,1016,1286);
-  ctx.textAlign="center";ctx.fillStyle="#18E2B2";ctx.font="900 38px sans-serif";ctx.fillText("UNFOLDR • 2046",540,110);
-  ctx.fillStyle="rgba(255,255,255,0.96)";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(70,160,940,520,28);else ctx.rect(70,160,940,520);ctx.fill();
-  ctx.fillStyle="#0F172A";ctx.textAlign=isEn?"left":"right";ctx.font="800 34px sans-serif";ctx.fillText(state.author,isEn?110:970,230);
-  ctx.fillStyle="#334155";ctx.font="500 30px sans-serif";const lines=wrapText(ctx,state.body,860).slice(0,5);lines.forEach((ln,i)=>ctx.fillText(ln,isEn?110:970,290+i*48));
-  ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="900 36px sans-serif";ctx.fillText(isEn?"POST DNA":"بصمة المنشور",540,770);
-  ctx.fillStyle="#18E2B2";ctx.font="800 34px sans-serif";ctx.fillText(isEn?`Emotion ${d.emo}%  •  Source ${d.src}/10`:`عاطفة ${d.emo}%  •  مصدرية ${d.src}/10`,540,830);
-  ctx.fillStyle="#E2E8F0";ctx.font="600 30px sans-serif";ctx.fillText(d.arg,540,885);
-  ctx.fillStyle="rgba(24,226,178,0.16)";ctx.beginPath();if(ctx.roundRect)ctx.roundRect(70,940,940,260,24);else ctx.rect(70,940,940,260);ctx.fill();ctx.strokeStyle="rgba(24,226,178,0.6)";ctx.lineWidth=2;ctx.stroke();
-  ctx.fillStyle="#F8FAFC";ctx.font="600 28px sans-serif";const rLines=wrapText(ctx,d.reply,840).slice(0,4);rLines.forEach((ln,i)=>ctx.fillText(ln,540,1000+i*46));
-  ctx.fillStyle="#94A3B8";ctx.font="700 24px sans-serif";ctx.fillText("Made with unfoldr",540,1270);
-  const link=document.createElement("a");link.download="unfoldr-card.png";link.href=canvas.toDataURL("image/png");link.click();
+  const d=state.analysis||analyzePost(state.body||"Unfoldr");
+  const isEn=state.lang==="en";
+  const canvas=document.createElement("canvas"); canvas.width=1080; canvas.height=1350;
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#05070F"; ctx.fillRect(0,0,1080,1350);
+  if(state.imgEl){
+    ctx.save(); ctx.globalAlpha=.32;
+    const iw=state.imgEl.width, ih=state.imgEl.height;
+    const scale=Math.max(1080/iw,1350/ih); const w=iw*scale,h=ih*scale;
+    ctx.drawImage(state.imgEl,(1080-w)/2,(1350-h)/2,w,h); ctx.restore();
+  }
+  const grad=ctx.createLinearGradient(0,0,0,1350);
+  grad.addColorStop(0,"rgba(5,7,15,.55)"); grad.addColorStop(.45,"rgba(5,7,15,.88)"); grad.addColorStop(1,"rgba(5,7,15,.97)");
+  ctx.fillStyle=grad; ctx.fillRect(0,0,1080,1350);
+  ctx.strokeStyle="#18E2B2"; ctx.lineWidth=4; ctx.strokeRect(32,32,1016,1286);
+  ctx.textAlign="center"; ctx.fillStyle="#18E2B2"; ctx.font="900 38px sans-serif"; ctx.fillText("UNFOLDR • 2046",540,110);
+  // بطاقة بيضاء - هذا اللي يخليها تنفع للمشاركة
+  ctx.fillStyle="rgba(255,255,255,.97)";
+  ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(70,160,940,520,28); else ctx.rect(70,160,940,520); ctx.fill();
+  ctx.fillStyle="#0F172A"; ctx.textAlign=isEn?"left":"right"; ctx.font="800 34px sans-serif";
+  ctx.fillText(state.author,isEn?110:970,230);
+  ctx.fillStyle="#334155"; ctx.font="500 30px sans-serif";
+  const lines=wrapText(ctx,state.body,860).slice(0,5);
+  lines.forEach((ln,i)=>ctx.fillText(ln,isEn?110:970,290+i*48));
+  ctx.textAlign="center"; ctx.fillStyle="#fff"; ctx.font="900 36px sans-serif";
+  ctx.fillText(isEn?"POST DNA":"بصمة المنشور",540,770);
+  ctx.fillStyle="#18E2B2"; ctx.font="800 34px sans-serif";
+  ctx.fillText(isEn?`Emotion ${d.emo}%  •  Source ${d.src}/10`:`عاطفة ${d.emo}%  •  مصدرية ${d.src}/10`,540,830);
+  ctx.fillStyle="#E2E8F0"; ctx.font="600 30px sans-serif"; ctx.fillText(d.arg,540,885);
+  ctx.fillStyle="rgba(24,226,178,.16)";
+  ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(70,940,940,260,24); else ctx.rect(70,940,940,260); ctx.fill();
+  ctx.strokeStyle="rgba(24,226,178,.6)"; ctx.lineWidth=2; ctx.stroke();
+  ctx.fillStyle="#F8FAFC"; ctx.font="600 28px sans-serif";
+  const rLines=wrapText(ctx,d.reply,840).slice(0,4);
+  rLines.forEach((ln,i)=>ctx.fillText(ln,540,1000+i*46));
+  ctx.fillStyle="#94A3B8"; ctx.font="700 24px sans-serif"; ctx.fillText("Made with unfoldr",540,1270);
+  const link=document.createElement("a"); link.download="unfoldr-card.png"; link.href=canvas.toDataURL("image/png"); link.click();
   showToast(isEn?"Saved - ready to share":"تم الحفظ - جاهزة للمشاركة");
 }
-function handleCopy(){const txt=$("replyBox")?.textContent||"";if(!txt||txt==="-")return;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).catch(()=>{});showToast(state.lang==="ar"?"تم النسخ":"Copied")}
-function handleReset(){if($("postField"))$("postField").value="";if($("authorField"))$("authorField").value="";if($("fileField"))$("fileField").value="";if($("thumbImg")){$("thumbImg").src="";$("thumbImg").style.display="none"}state.imgData="";state.imgEl=null;state.body="";goStep(2)}
-$("langBtn")?.addEventListener("click",()=>{state.lang=state.lang==="ar"?"en":"ar";applyLang();showToast(I18N[state.lang].switchedToast)});
-$("appleBtn")?.addEventListener("click",()=>{state.user="App Store";goStep(2)});
-$("googleBtn")?.addEventListener("click",()=>{state.user="Google Play";goStep(2)});
-$("fileField")?.addEventListener("change",(ev)=>{const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{state.imgData=reader.result;const thumb=$("thumbImg");if(thumb){thumb.src=state.imgData;thumb.style.display="block"}const img=new Image();img.onload=()=>{state.imgEl=img};img.src=state.imgData};reader.readAsDataURL(file)});
-$("analyzeBtn")?.addEventListener("click",handleAnalyze);$("saveBtn")?.addEventListener("click",handleSave);$("replyBox")?.addEventListener("click",handleCopy);$("resetBtn")?.addEventListener("click",handleReset);
-$("backBtn")?.addEventListener("click",()=>{if(state.step>1)goStep(state.step-1,false);else showToast(state.lang==="ar"?"أنت في البداية":"At start")});
-window.addEventListener("popstate",(ev)=>{if(ev.state&&ev.state.step)goStep(ev.state.step,false);else if(state.step>1)goStep(state.step-1,false)});
-try{history.replaceState({step:1},"","#step-1")}catch(_){}
+function handleCopy(){
+  const txt=$("replyBox")?.textContent||""; if(!txt||txt==="-")return;
+  if(navigator.clipboard && navigator.clipboard.writeText){navigator.clipboard.writeText(txt).catch(()=>{});}
+  showToast(state.lang==="ar"?"تم النسخ":"Copied");
+}
+function handleReset(){
+  if($("postField")) $("postField").value="";
+  if($("authorField")) $("authorField").value="";
+  if($("fileField")) $("fileField").value="";
+  if($("thumbImg")){$("thumbImg").src="";$("thumbImg").style.display="none";}
+  state.imgData=""; state.imgEl=null; state.body=""; goStep(2);
+}
+$("langBtn")?.addEventListener("click",()=>{state.lang=state.lang==="ar"?"en":"ar";applyLang();showToast(I18N[state.lang].switchedToast);});
+$("appleBtn")?.addEventListener("click",()=>{state.user="App Store";goStep(2);});
+$("googleBtn")?.addEventListener("click",()=>{state.user="Google Play";goStep(2);});
+$("fileField")?.addEventListener("change",(ev)=>{const file=ev.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{state.imgData=reader.result;const thumb=$("thumbImg");if(thumb){thumb.src=state.imgData;thumb.style.display="block";}const img=new Image();img.onload=()=>{state.imgEl=img;};img.src=state.imgData;};reader.readAsDataURL(file);});
+$("analyzeBtn")?.addEventListener("click",handleAnalyze);
+$("saveBtn")?.addEventListener("click",handleSave);
+$("replyBox")?.addEventListener("click",handleCopy);
+$("resetBtn")?.addEventListener("click",handleReset);
+$("backBtn")?.addEventListener("click",()=>{if(state.step>1){goStep(state.step-1,false);}else{showToast(state.lang==="ar"?"أنت في البداية":"At start");}});
+window.addEventListener("popstate",(ev)=>{if(ev.state && ev.state.step){goStep(ev.state.step,false);}else if(state.step>1){goStep(state.step-1,false);}});
+try{history.replaceState({step:1},"","#step-1");}catch(_){}
 applyLang();
 })();
 </script>
