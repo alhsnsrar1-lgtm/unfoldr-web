@@ -3,17 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unfoldr</title>
+  <title>Unfoldr — 2027 Intelligence</title>
   <style>
     :root {
-      --bg-dark: #070a13;
-      --bg-card: #0e1426;
-      --bg-soft: #151e36;
+      --bg-dark: #060913;
+      --bg-card: #0c1224;
+      --bg-soft: #131c36;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
-      --accent-teal: #18d2a8;
-      --accent-purple: #7c5cff;
-      --border: rgba(148, 163, 184, 0.18);
+      --accent-teal: #18e2b2;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #38bdf8;
+      --border: rgba(148, 163, 184, 0.16);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -22,17 +23,18 @@
       min-height: 100vh;
       background-color: var(--bg-dark);
       background-image:
-        radial-gradient(circle at 50% 10%, rgba(124, 92, 255, 0.2), transparent 55%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 36px 36px, 36px 36px;
+        radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.24), transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(24, 226, 178, 0.12), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
       color: var(--text-main);
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       padding: 16px;
     }
 
     .wrap {
-      max-width: 480px;
+      max-width: 490px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -46,18 +48,27 @@
       gap: 10px;
     }
 
-    .brand-title { font-size: 1.15rem; font-weight: 800; }
-    .brand-sub { font-size: 0.78rem; color: var(--accent-teal); font-weight: 600; }
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
 
     .top-actions { display: flex; gap: 8px; }
 
     .btn-pill {
-      background: var(--bg-soft);
+      background: rgba(19, 28, 54, 0.9);
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.82rem;
+      padding: 7px 13px;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -71,7 +82,7 @@
     .bar {
       height: 5px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.2);
+      background: rgba(148, 163, 184, 0.18);
     }
 
     .bar.on {
@@ -87,19 +98,28 @@
 
     .panel {
       display: none;
-      background: var(--bg-card);
+      background: rgba(12, 18, 36, 0.94);
       border: 1px solid var(--border);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
       flex-direction: column;
       gap: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
     .panel.active { display: flex; }
 
     .hero { text-align: center; }
-    h1 { font-size: 1.45rem; font-weight: 800; line-height: 1.3; }
-    .sub-teal { color: var(--accent-teal); font-size: 1.15rem; font-weight: 800; margin-top: 4px; display: block; }
+    h1 { font-size: 1.5rem; font-weight: 800; line-height: 1.3; }
+    .sub-teal {
+      background: linear-gradient(90deg, var(--accent-teal), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: 1.18rem;
+      font-weight: 800;
+      margin-top: 4px;
+      display: block;
+    }
 
     .step-heading { font-size: 1rem; font-weight: 800; }
 
@@ -122,12 +142,12 @@
 
     .upload-label {
       display: block;
-      border: 1.5px dashed rgba(124, 92, 255, 0.5);
-      border-radius: 14px;
+      border: 1.5px dashed rgba(139, 92, 246, 0.55);
+      border-radius: 16px;
       padding: 16px;
       text-align: center;
       cursor: pointer;
-      background: rgba(9, 14, 28, 0.7);
+      background: rgba(8, 13, 26, 0.8);
       font-size: 0.9rem;
     }
 
@@ -139,12 +159,12 @@
       max-height: 200px;
       width: 100%;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
     textarea, input[type="password"], select {
       width: 100%;
-      background: #090e1c;
+      background: #080d1a;
       color: var(--text-main);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -153,14 +173,14 @@
       font-family: inherit;
     }
 
-    textarea { min-height: 86px; resize: vertical; }
+    textarea { min-height: 88px; resize: vertical; }
 
     .main-btn {
       width: 100%;
-      background: linear-gradient(90deg, #4f37c9, #18a589);
+      background: linear-gradient(90deg, #6d28d9, #0d9488);
       color: #ffffff;
       border: none;
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 13px;
       font-size: 0.95rem;
       font-weight: 800;
@@ -181,43 +201,167 @@
 
     .row-2 { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; }
 
-    .card-box {
-      background: #090e1c;
-      border: 1px solid rgba(124, 92, 255, 0.4);
-      border-radius: 14px;
-      padding: 14px;
+    /* بطاقة ذكية عصرية 2027 */
+    .smart-2027 {
+      position: relative;
+      background:
+        radial-gradient(circle at 100% 0%, rgba(24, 226, 178, 0.14), transparent 45%),
+        radial-gradient(circle at 0% 100%, rgba(139, 92, 246, 0.18), transparent 50%),
+        #080d1b;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 20px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .m-item {
-      background: #0e1529;
+    .smart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .brand-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tone-chip {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent-teal);
+      background: rgba(24, 226, 178, 0.14);
+      border: 1px solid rgba(24, 226, 178, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .verdict-hero {
+      background: rgba(19, 28, 54, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-inline-start: 3.5px solid var(--accent-teal);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .verdict-label {
+      font-size: 0.72rem;
+      color: var(--accent-teal);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .verdict-text {
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #ffffff;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .kpi-card {
+      background: rgba(13, 20, 40, 0.92);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px;
+      border-radius: 13px;
+      padding: 10px 8px;
       text-align: center;
     }
-    .m-val { color: var(--accent-teal); font-weight: 800; font-size: 0.92rem; }
-    .m-lbl { color: var(--text-muted); font-size: 0.72rem; margin-top: 2px; }
 
-    .blind-ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-    .blind-ul li {
-      background: #0e1529;
+    .kpi-num {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .kpi-sub {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .meter-wrap {
+      background: rgba(148, 163, 184, 0.14);
+      height: 5px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 50%;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-teal));
+      border-radius: 999px;
+    }
+
+    .blind-box {
+      background: rgba(13, 20, 40, 0.85);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 0.84rem;
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .blind-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #c4b5fd;
+      margin-bottom: 7px;
+    }
+
+    .blind-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .blind-ul li {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #e2e8f0;
+      padding-inline-start: 10px;
+      border-inline-start: 2px solid rgba(24, 226, 178, 0.55);
+    }
+
+    .counter-box {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      background: rgba(19, 28, 54, 0.55);
+      border-radius: 12px;
+      padding: 9px 11px;
+    }
+
+    .smart-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      padding-top: 4px;
     }
 
     .reply-box {
-      background: #090e1c;
-      border: 1px solid rgba(24, 210, 168, 0.35);
-      border-radius: 12px;
+      background: #080d1a;
+      border: 1px solid rgba(24, 226, 178, 0.35);
+      border-radius: 14px;
       padding: 14px;
       font-size: 0.92rem;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .ai-box {
@@ -230,8 +374,8 @@
     .ai-box.open { display: flex; }
 
     .notice {
-      background: rgba(24, 210, 168, 0.14);
-      border: 1px solid rgba(24, 210, 168, 0.4);
+      background: rgba(24, 226, 178, 0.14);
+      border: 1px solid rgba(24, 226, 178, 0.45);
       color: var(--text-main);
       border-radius: 12px;
       padding: 9px 12px;
@@ -290,7 +434,7 @@
 
       <div class="ai-box" id="aiBox">
         <select id="aiMode">
-          <option value="mvp">MVP Smart Engine (فوري بدون مفتاح)</option>
+          <option value="mvp">MVP 2027 Engine (فوري بدون مفتاح)</option>
           <option value="openai">OpenAI API</option>
         </select>
         <input type="password" id="aiKey" placeholder="sk-... (اختياري)" />
@@ -307,43 +451,56 @@
         <img id="imgPrev" class="preview-img" alt="Preview" />
       </label>
 
-      <textarea id="postInput" placeholder="اكتب أو الصق نص المنشور هنا..."></textarea>
+      <textarea id="postInput" placeholder="اكتب أو الصق نص المنشور هنا للتحليل..."></textarea>
 
       <button type="button" class="main-btn" id="l_analyze" onclick="runAnalysis()">تحليل المنشور وإخراج البطاقة</button>
       <button type="button" class="sec-btn" id="l_back1" onclick="goStep(1)">← رجوع</button>
     </div>
 
-    <!-- المرحلة 3: البطاقة الذكية -->
+    <!-- المرحلة 3: البطاقة الذكية 2027 -->
     <div class="panel" id="p3">
       <div class="step-heading" id="l_s3">3. البطاقة الذكية (DNA + النقطة العمياء)</div>
 
-      <div class="card-box">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong>Unfoldr Card</strong>
-          <span style="color:#18d2a8; font-weight:700;" id="rTone">—</span>
+      <div class="smart-2027" id="smartCardCapture">
+        <div class="smart-head">
+          <span class="brand-chip">UNFOLDR • DNA</span>
+          <span class="tone-chip" id="rTone">—</span>
         </div>
 
-        <div class="metrics">
-          <div class="m-item">
-            <div class="m-val" id="rEmotion">0/100</div>
-            <div class="m-lbl" id="l_m1">الانفعال</div>
+        <div class="verdict-hero">
+          <div class="verdict-label" id="l_verdictLbl">الخلاصة التحليلية</div>
+          <div class="verdict-text" id="rVerdict">—</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-num" id="rEmotion">0%</div>
+            <div class="kpi-sub" id="l_m1">الانفعال</div>
+            <div class="meter-wrap"><div class="meter-fill" id="mEmotionBar"></div></div>
           </div>
-          <div class="m-item">
-            <div class="m-val" id="rSource">0/10</div>
-            <div class="m-lbl" id="l_m2">المصدر</div>
+          <div class="kpi-card">
+            <div class="kpi-num" id="rSource">0/10</div>
+            <div class="kpi-sub" id="l_m2">المصدر</div>
+            <div class="meter-wrap"><div class="meter-fill" id="mSourceBar"></div></div>
           </div>
-          <div class="m-item">
-            <div class="m-val" id="rArg">—</div>
-            <div class="m-lbl" id="l_m3">الحجة</div>
+          <div class="kpi-card">
+            <div class="kpi-num" style="font-size:0.84rem; color:#18e2b2;" id="rArg">—</div>
+            <div class="kpi-sub" id="l_m3">الحجة</div>
+            <div class="kpi-sub" style="color:#cbd5e1; margin-top:4px;" id="rIntent">—</div>
           </div>
         </div>
 
-        <div style="font-size:0.86rem; line-height:1.5;">
-          <div><strong id="l_intentLbl">الهدف:</strong> <span id="rIntent">—</span></div>
-          <div style="margin-top:4px;"><strong id="l_verdictLbl">الخلاصة:</strong> <span id="rVerdict">—</span></div>
+        <div class="blind-box">
+          <div class="blind-title" id="l_blindLbl">النقطة العمياء (BlindSpot)</div>
+          <ul class="blind-ul" id="rBlind"></ul>
         </div>
 
-        <ul class="blind-ul" id="rBlind"></ul>
+        <div class="counter-box" id="rCounter">—</div>
+
+        <div class="smart-foot">
+          <span>unfoldr.app</span>
+          <span>2027 AI DISCOURSE</span>
+        </div>
       </div>
 
       <button type="button" class="sec-btn" id="l_save" onclick="saveCard()">💾 حفظ البطاقة في المعرض</button>
@@ -436,8 +593,9 @@ Return ONLY valid JSON matching this exact schema:
         analyze: "تحليل المنشور وإخراج البطاقة",
         back1: "← رجوع",
         s3: "3. البطاقة الذكية (DNA + النقطة العمياء)",
+        verdictLbl: "الخلاصة التحليلية",
         m1: "الانفعال", m2: "المصدر", m3: "الحجة",
-        intentLbl: "الهدف:", verdictLbl: "الخلاصة:",
+        blindLbl: "النقطة العمياء (BlindSpot)",
         save: "💾 حفظ البطاقة في المعرض",
         back2: "← تعديل", next4: "الرد الذكي ←",
         s4: "4. الرد الذكي للمنشور",
@@ -459,8 +617,9 @@ Return ONLY valid JSON matching this exact schema:
         analyze: "Analyze Post & Create Card",
         back1: "← Back",
         s3: "3. Smart Card (DNA + BlindSpot)",
+        verdictLbl: "ANALYTICAL VERDICT",
         m1: "Emotion", m2: "Source", m3: "Argument",
-        intentLbl: "Intent:", verdictLbl: "Verdict:",
+        blindLbl: "BlindSpot",
         save: "💾 Save Card to Gallery",
         back2: "← Edit", next4: "Smart Reply →",
         s4: "4. Smart Reply Draft",
@@ -500,11 +659,11 @@ Return ONLY valid JSON matching this exact schema:
       document.getElementById("l_analyze").textContent = d.analyze;
       document.getElementById("l_back1").textContent = d.back1;
       document.getElementById("l_s3").textContent = d.s3;
+      document.getElementById("l_verdictLbl").textContent = d.verdictLbl;
       document.getElementById("l_m1").textContent = d.m1;
       document.getElementById("l_m2").textContent = d.m2;
       document.getElementById("l_m3").textContent = d.m3;
-      document.getElementById("l_intentLbl").textContent = d.intentLbl;
-      document.getElementById("l_verdictLbl").textContent = d.verdictLbl;
+      document.getElementById("l_blindLbl").textContent = d.blindLbl;
       document.getElementById("l_save").textContent = d.save;
       document.getElementById("l_back2").textContent = d.back2;
       document.getElementById("l_next4").textContent = d.next4;
@@ -559,23 +718,27 @@ Return ONLY valid JSON matching this exact schema:
 
     function mvpAnalyze(txt) {
       const clean = (txt || "").trim() || ("صورة منشور: " + (imgName || "مرفق"));
-      const emo = Math.min(90, Math.max(30, clean.length % 50 + 32));
+      const hasNumbers = /[0-9٪%]/.test(clean);
+      const hasStrong = /[!!؟?🔥🚨⚡]|مستحيل|دائماً|أبداً|الكل|الحقيقة/.test(clean);
+      const emo = Math.min(94, Math.max(24, (clean.length * 3 + (hasStrong ? 26 : 6)) % 70 + 22));
+      const src = hasNumbers ? 6 : 2;
       return {
         dna: {
           emotion_index: emo,
-          dominant_tone: emo > 60 ? "حماس مباشر" : "طرح تحليلي",
-          argument_type: "تأطير سريع",
-          source_score: 3,
-          primary_intent: "لفت الانتباه وتوجيه الرأي",
-          one_line_verdict: "يختصر المشهد في زاوية واحدة واضحة لسرعة التأثير على القارئ."
+          dominant_tone: emo > 65 ? "استقطاب حاد" : "هدوء مشروط",
+          argument_type: hasNumbers ? "رقم بلا سياق" : "جزم بلا برهان",
+          source_score: src,
+          primary_intent: "توجيه الانحياز",
+          one_line_verdict: "يحوّل فرضية قابلة للنقاش إلى حكم قاطع يختصر تعقيد الواقع."
         },
         blind: {
           blind_spots: [
-            "يغفل الشروط والظروف التي تغيّر النتيجة عملياً",
-            "يتجاهل التكلفة والمقايضة في المدى الأطول",
-            "يستبعد الاستثناءات والسياقات المختلفة"
+            "يغفل الشروط والظروف التي تقلب النتيجة عملياً",
+            "يتجاهل الكلفة الخفية والمقايضة في المدى الأبعد",
+            "يستبعد الحالات المضادة والبيانات غير المذكورة"
           ],
-          reply_draft: "زاوية لافتة، لكن التقييم الدقيق يحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
+          counter_perspective: "الحكم الدقيق يتطلب فحص السياق الكامل والمقايضات الفعلية قبل تعميم الخلاصة.",
+          reply_draft: "الزاوية واضحة، لكن قراءتها بدقة تحتاج معرفة الشروط والمقايضات الخفية قبل الجزم بالنتيجة."
         }
       };
     }
@@ -616,52 +779,111 @@ Return ONLY valid JSON matching this exact schema:
       }
 
       lastData = data;
+      const emo = Number(data.dna.emotion_index) || 0;
+      const src = Number(data.dna.source_score) || 0;
+
       document.getElementById("rTone").textContent = data.dna.dominant_tone;
-      document.getElementById("rEmotion").textContent = data.dna.emotion_index + "/100";
-      document.getElementById("rSource").textContent = data.dna.source_score + "/10";
+      document.getElementById("rEmotion").textContent = emo + "%";
+      document.getElementById("rSource").textContent = src + "/10";
       document.getElementById("rArg").textContent = data.dna.argument_type;
       document.getElementById("rIntent").textContent = data.dna.primary_intent;
       document.getElementById("rVerdict").textContent = data.dna.one_line_verdict;
+      document.getElementById("mEmotionBar").style.width = Math.min(100, Math.max(5, emo)) + "%";
+      document.getElementById("mSourceBar").style.width = Math.min(100, Math.max(8, src * 10)) + "%";
 
       const ul = document.getElementById("rBlind");
       ul.innerHTML = "";
       (data.blind.blind_spots || []).slice(0, 3).forEach((b) => {
         const li = document.createElement("li");
-        li.textContent = "• " + b;
+        li.textContent = b;
         ul.appendChild(li);
       });
 
-      document.getElementById("rReply").textContent = data.blind.reply_draft;
+      document.getElementById("rCounter").textContent = data.blind.counter_perspective || "";
+      document.getElementById("rReply").textContent = data.blind.reply_draft || "";
       goStep(3);
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+      const words = String(text || "").split(/\s+/);
+      let line = "";
+      let curY = y;
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line ? line + " " + words[i] : words[i];
+        if (ctx.measureText(testLine).width > maxWidth && line) {
+          ctx.fillText(line, x, curY);
+          line = words[i];
+          curY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, curY);
+        curY += lineHeight;
+      }
+      return curY;
     }
 
     function saveCard() {
       const d = lastData || mvpAnalyze(document.getElementById("postInput").value || "Unfoldr");
       const c = document.createElement("canvas");
-      c.width = 800;
-      c.height = 900;
+      c.width = 1080;
+      c.height = 1350;
       const ctx = c.getContext("2d");
-      ctx.fillStyle = "#080c18";
-      ctx.fillRect(0, 0, 800, 900);
-      ctx.strokeStyle = "#7c5cff";
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      grad.addColorStop(0, "#0b1124");
+      grad.addColorStop(0.5, "#070b17");
+      grad.addColorStop(1, "#120d26");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.strokeStyle = "rgba(139, 92, 246, 0.65)";
       ctx.lineWidth = 4;
-      ctx.strokeRect(24, 24, 752, 852);
-      ctx.fillStyle = "#18d2a8";
-      ctx.font = "bold 32px sans-serif";
-      ctx.fillText("Unfoldr — DNA & BlindSpot", 56, 86);
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = "24px sans-serif";
-      ctx.fillText("Tone: " + d.dna.dominant_tone + " (" + d.dna.emotion_index + "/100)", 56, 150, 680);
-      ctx.fillText("Intent: " + d.dna.primary_intent, 56, 200, 680);
-      ctx.fillText("Verdict: " + d.dna.one_line_verdict, 56, 250, 680);
-      (d.blind.blind_spots || []).forEach((b, idx) => {
-        ctx.fillText("• " + b, 56, 330 + idx * 50, 680);
+      ctx.strokeRect(42, 42, 996, 1266);
+
+      ctx.fillStyle = "#18e2b2";
+      ctx.font = "bold 36px sans-serif";
+      ctx.fillText("UNFOLDR • 2027 INTELLIGENCE", 84, 118);
+
+      ctx.fillStyle = "#c4b5fd";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("النبرة: " + d.dna.dominant_tone + "  |  الحجة: " + d.dna.argument_type, 84, 175);
+
+      ctx.fillStyle = "#18e2b2";
+      ctx.font = "bold 26px sans-serif";
+      ctx.fillText("الخلاصة التحليلية", 84, 250);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 34px sans-serif";
+      let yPos = wrapCanvasText(ctx, d.dna.one_line_verdict, 84, 300, 910, 48);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("الانفعال: " + d.dna.emotion_index + "%   •   المصدر: " + d.dna.source_score + "/10   •   الهدف: " + d.dna.primary_intent, 84, yPos + 35);
+
+      yPos += 105;
+      ctx.fillStyle = "#8b5cf6";
+      ctx.font = "bold 28px sans-serif";
+      ctx.fillText("النقطة العمياء (BlindSpot)", 84, yPos);
+
+      yPos += 50;
+      ctx.fillStyle = "#f1f5f9";
+      ctx.font = "28px sans-serif";
+      (d.blind.blind_spots || []).slice(0, 3).forEach((b) => {
+        yPos = wrapCanvasText(ctx, "• " + b, 84, yPos, 910, 42) + 12;
       });
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText("unfoldr.app", 84, 1245);
+
       const a = document.createElement("a");
-      a.download = "unfoldr-card.png";
+      a.download = "unfoldr-2027-card.png";
       a.href = c.toDataURL("image/png");
       a.click();
-      notify(lang === "ar" ? "تم حفظ البطاقة" : "Card saved");
+      notify(lang === "ar" ? "تم حفظ البطاقة العصرية" : "2027 card saved");
     }
 
     async function copyReply() {
