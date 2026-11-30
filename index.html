@@ -280,7 +280,6 @@
       padding: 8px;
     }
 
-    /* خانة الرد تحت البطاقة مباشرة بدون زر أو كلمة "الرد الذكي" */
     .plain-reply-slot {
       background: #090e1c;
       border: 1px solid rgba(24, 226, 178, 0.35);
@@ -348,11 +347,11 @@
     <div class="topbar">
       <div>
         <div class="brand-title">Unfoldr</div>
-        <div class="brand-sub" id="l_sub">الذكاء التحليلي للمحتوى</div>
+        <div class="brand-sub" data-i18n="sub">الذكاء التحليلي للمحتوى</div>
       </div>
       <div class="top-actions">
-        <button type="button" class="btn-pill" id="aiToggleBtn">AI</button>
-        <button type="button" class="btn-pill" id="langBtn">English</button>
+        <button type="button" class="btn-pill" data-action="ai">AI</button>
+        <button type="button" class="btn-pill" data-action="lang" data-i18n="langBtn">English</button>
       </div>
     </div>
 
@@ -364,26 +363,25 @@
 
     <div class="meta-row">
       <span id="stepText">المرحلة 1 من 3</span>
-      <span id="authText">غير مسجل</span>
+      <span id="authText" data-i18n="guest">غير مسجل</span>
     </div>
 
     <div class="notice" id="noticeBox"></div>
 
-    <!-- المرحلة 1 -->
     <div class="panel active" id="p1">
       <div class="hero">
-        <h1 id="l_h1">اكتشف ما وراء الضجيج في ثوانٍ</h1>
-        <span class="sub-teal" id="l_h2">بصمة المنشور والرسم التحليلي</span>
+        <h1 data-i18n="h1">اكتشف ما وراء الضجيج في ثوانٍ</h1>
+        <span class="sub-teal" data-i18n="h2">بصمة المنشور والرسم التحليلي</span>
       </div>
 
-      <div class="step-heading" id="l_s1">1. تسجيل دخول سريع</div>
+      <div class="step-heading" data-i18n="s1">1. تسجيل دخول سريع</div>
 
-      <button type="button" class="auth-btn apple-btn" id="appleBtn">
-        <span id="l_apple">دخول عبر App Store</span>
+      <button type="button" class="auth-btn apple-btn" data-action="login" data-provider="App Store">
+        <span data-i18n="apple">دخول عبر App Store</span>
       </button>
 
-      <button type="button" class="auth-btn google-btn" id="googleBtn">
-        <span id="l_google">دخول عبر Google Play</span>
+      <button type="button" class="auth-btn google-btn" data-action="login" data-provider="Google Play">
+        <span data-i18n="google">دخول عبر Google Play</span>
       </button>
 
       <div class="ai-box" id="aiBox">
@@ -395,26 +393,24 @@
       </div>
     </div>
 
-    <!-- المرحلة 2 -->
     <div class="panel" id="p2">
-      <div class="step-heading" id="l_s2">2. رفع صورة المنشور والتحليل</div>
+      <div class="step-heading" data-i18n="s2">2. رفع صورة المنشور والتحليل</div>
 
       <input type="text" id="authorInput" placeholder="اسم صاحب المنشور أو الحساب (اختياري)..." />
 
       <label class="upload-label" for="imgInput">
-        <span id="l_upload">اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)</span>
+        <span data-i18n="upload">اضغط لرفع صورة المنشور (تصبح خلفية البطاقة)</span>
         <input type="file" id="imgInput" accept="image/*" />
         <img id="imgPrev" class="preview-img" alt="Preview" />
       </label>
 
       <textarea id="postInput" placeholder="اكتب أو الصق نص المنشور هنا..."></textarea>
 
-      <button type="button" class="main-btn" id="analyzeBtn">تحليل المنشور وإخراج البطاقة</button>
+      <button type="button" class="main-btn" data-action="analyze" data-i18n="analyze">تحليل المنشور وإخراج البطاقة</button>
     </div>
 
-    <!-- المرحلة 3: البطاقة + خانة الرد مباشرة بدون زر متابعة -->
     <div class="panel" id="p3">
-      <div class="step-heading" id="l_s3">3. البطاقة الذكية</div>
+      <div class="step-heading" data-i18n="s3">3. البطاقة الذكية</div>
 
       <div class="unfoldr-card" id="smartCardEl">
         <div class="card-content-wrap">
@@ -422,16 +418,16 @@
 
           <div class="top-post-banner">
             <div class="post-author-line" id="cardAuthorName">@post</div>
-            <div class="post-body-line" id="cardPostBody">—</div>
+            <div class="post-body-line" id="cardPostBody">-</div>
           </div>
 
           <div class="dna-card-box">
-            <div class="dna-title" id="l_dnaTitle">بصمة المنشور</div>
+            <div class="dna-title" data-i18n="dnaTitle">بصمة المنشور</div>
             <div class="dna-grid">
               <div class="dna-metrics">
-                <div><strong id="l_emo">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
-                <div><strong id="l_arg">نوع الحجة:</strong> <span id="rArg">—</span></div>
-                <div><strong id="l_src">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
+                <div><strong data-i18n="emo">مؤشر العاطفة:</strong> <span id="rEmotion">0%</span></div>
+                <div><strong data-i18n="arg">نوع الحجة:</strong> <span id="rArg">-</span></div>
+                <div><strong data-i18n="src">مقياس المصدرية:</strong> <span id="rSource">0/10</span></div>
               </div>
               <div class="chart-box">
                 <svg width="92" height="92" viewBox="0 0 100 100">
@@ -445,29 +441,25 @@
         </div>
       </div>
 
-      <button type="button" class="sec-btn" id="saveCardBtn">حفظ البطاقة في المعرض</button>
+      <button type="button" class="sec-btn" data-action="save" data-i18n="save">حفظ البطاقة في المعرض</button>
 
-      <div class="plain-reply-slot" id="rReply" title="Copy">—</div>
+      <div class="plain-reply-slot" id="rReply" data-action="copy">-</div>
 
-      <button type="button" class="sec-btn" id="newPostBtn">تحليل منشور جديد</button>
+      <button type="button" class="sec-btn" data-action="reset" data-i18n="newPost">تحليل منشور جديد</button>
     </div>
   </div>
 
   <div class="fixed-back-bar">
     <div class="fixed-back-inner">
-      <button type="button" class="fixed-back-btn" id="fixedBackBtn">رجوع</button>
+      <button type="button" class="fixed-back-btn" data-action="back" data-i18n="back">رجوع</button>
     </div>
   </div>
 
   <script>
     (function () {
-      var POST_DNA_PROMPT = 'You are an objective, sharp, and independent social media discourse analyst built for adults. Analyze the post below deeply and extract its unique "PostDNA" strictly as valid JSON with no extra text, markdown wrappers, or commentary.\n\nPost:\n"""\n{{POST_TEXT}}\n"""\n\nAnalysis & extraction rules (do not rely on generic templates; derive accurate, nuanced Arabic labels tailored specifically to this post):\n- emotion_index: integer from 0 to 100 accurately measuring the emotional intensity, psychological trigger, or hype level.\n- dominant_tone: concise, natural Arabic label (1 to 3 words) capturing the exact emotional or psychological tone of the writer.\n- argument_type: concise, precise Arabic phrase (1 to 4 words) identifying the core rhetorical device, logical structure, or persuasion tactic actually used in the text.\n- source_score: integer from 0 to 10 objectively rating the strength of verifiable evidence, concrete data, or credible references (0 = pure assertion/no evidence, 10 = solid verifiable facts/sources).\n- primary_intent: sharp, concise Arabic phrase (max 5 words) uncovering the underlying motive or goal behind publishing this post.\n- one_line_verdict: incisive, direct Arabic analytical insight in one sentence (max 15 words) exposing the hidden angle or exact mechanism the post uses to influence the reader.\n\nReturn ONLY valid JSON matching this exact schema:\n{\n  "emotion_index": 0,\n  "dominant_tone": "",\n  "argument_type": "",\n  "source_score": 0,\n  "primary_intent": "",\n  "one_line_verdict": ""\n}';
-
-      var BLIND_SPOT_PROMPT = 'You are a sharp, non-partisan critical analyst built for adults. Examine the post below and uncover its "BlindSpot"—exposing what is left unsaid, overlooked, or simplified, including missing context, hidden trade-offs, practical risks, real-world constraints, or strong counterarguments.\n\nPost:\n"""\n{{POST_TEXT}}\n"""\n\nAnalytical & length rules (adapt freely to the post\'s specific content without generic templates, and strictly respect length limits to fit a mobile card cleanly):\n- Stay strictly focused on the argument, claim, or framing—never flatter, mock, or attack the author personally.\n- Never invent fake statistics, numbers, or external facts; ground every critique in omitted conditions, real trade-offs, consequences, or opposing viewpoints.\n- Write all output values in sharp, natural, idiomatic Arabic suited to mature social media discourse.\n- Each item in "blind_spots" must be 3 distinct, non-overlapping angles, each strictly 6 to 11 words (roughly 45–75 characters) so it fits cleanly on a mobile card without crowding.\n- "counter_perspective" must be one concise, strong opposing sentence of 10 to 18 words (roughly 65–115 characters).\n- "reply_draft" must be a sharp, balanced X reply of 12 to 25 words (roughly 80–160 characters) that fits comfortably inside the card and reads naturally.\n- If the post is vague or short, briefly state what context is missing within the exact word limits above.\n\nReturn ONLY valid JSON matching this exact schema:\n{\n  "blind_spots": [\n    "",\n    "",\n    ""\n  ],\n  "counter_perspective": "",\n  "reply_draft": ""\n}';
-
-      var DICT = {
+      var texts = {
         ar: {
-          dir: "rtl", lang: "ar", toggle: "English",
+          dir: "rtl", lang: "ar", langBtn: "English",
           sub: "الذكاء التحليلي للمحتوى",
           h1: "اكتشف ما وراء الضجيج في ثوانٍ",
           h2: "بصمة المنشور والرسم التحليلي",
@@ -484,13 +476,12 @@
           src: "مقياس المصدرية:",
           save: "حفظ البطاقة في المعرض",
           newPost: "تحليل منشور جديد",
-          backBtn: "رجوع",
-          unauth: "غير مسجل",
-          stepLabel: function (n) { return "المرحلة " + n + " من 3"; },
-          langToast: "تم التبديل إلى العربية"
+          back: "رجوع",
+          guest: "غير مسجل",
+          toastLang: "تم التبديل إلى العربية"
         },
         en: {
-          dir: "ltr", lang: "en", toggle: "العربية",
+          dir: "ltr", lang: "en", langBtn: "العربية",
           sub: "Analytical Content Intelligence",
           h1: "Uncover What Lies Beneath the Noise",
           h2: "Post DNA & Visual Chart",
@@ -507,87 +498,282 @@
           src: "Source Score:",
           save: "Save Card to Gallery",
           newPost: "Analyze New Post",
-          backBtn: "Back",
-          unauth: "Guest",
-          stepLabel: function (n) { return "Step " + n + " of 3"; },
-          langToast: "Switched to English"
+          back: "Back",
+          guest: "Guest",
+          toastLang: "Switched to English"
         }
       };
 
-      var lang = "ar";
-      var step = 1;
-      var imgDataUrl = "";
-      var imgName = "";
-      var loadedImgObj = null;
-      var authorName = "";
-      var postBody = "";
-      var lastData = null;
+      var state = {
+        lang: "ar",
+        step: 1,
+        loggedIn: false,
+        userLabel: "",
+        imgUrl: "",
+        imgName: "",
+        imgObj: null,
+        author: "@post",
+        body: "",
+        dna: null,
+        reply: ""
+      };
 
-      function byId(id) { return document.getElementById(id); }
+      function el(id) { return document.getElementById(id); }
 
-      function setTxt(id, val) {
-        var el = byId(id);
-        if (el) el.textContent = val;
+      function toast(msg) {
+        var n = el("noticeBox");
+        if (!n) return;
+        n.textContent = msg;
+        n.classList.add("show");
+        setTimeout(function () { n.classList.remove("show"); }, 2000);
       }
 
-      function showNotice(msg) {
-        var box = byId("noticeBox");
-        if (!box) return;
-        box.textContent = msg;
-        box.classList.add("show");
-        setTimeout(function () { box.classList.remove("show"); }, 2200);
+      function syncStepLabel() {
+        var st = el("stepText");
+        if (!st) return;
+        st.textContent = state.lang === "ar"
+          ? ("المرحلة " + state.step + " من 3")
+          : ("Step " + state.step + " of 3");
       }
 
-      function applyLanguage() {
-        var d = DICT[lang] || DICT.ar;
-        document.documentElement.setAttribute("dir", d.dir);
-        document.documentElement.setAttribute("lang", d.lang);
-        setTxt("langBtn", d.toggle);
-        setTxt("l_sub", d.sub);
-        setTxt("l_h1", d.h1);
-        setTxt("l_h2", d.h2);
-        setTxt("l_s1", d.s1);
-        setTxt("l_apple", d.apple);
-        setTxt("l_google", d.google);
-        setTxt("l_s2", d.s2);
-        setTxt("l_upload", d.upload);
-        setTxt("analyzeBtn", d.analyze);
-        setTxt("l_s3", d.s3);
-        setTxt("l_dnaTitle", d.dnaTitle);
-        setTxt("l_emo", d.emo);
-        setTxt("l_arg", d.arg);
-        setTxt("l_src", d.src);
-        setTxt("saveCardBtn", d.save);
-        setTxt("newPostBtn", d.newPost);
-        setTxt("fixedBackBtn", d.backBtn);
-        setTxt("stepText", d.stepLabel(step));
-        var authEl = byId("authText");
-        if (authEl && (!authEl.dataset.loggedIn || authEl.dataset.loggedIn === "0")) {
-          authEl.textContent = d.unauth;
+      function syncLang() {
+        var dict = texts[state.lang] || texts.ar;
+        document.documentElement.dir = dict.dir;
+        document.documentElement.lang = dict.lang;
+
+        var nodes = document.querySelectorAll("[data-i18n]");
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute("data-i18n");
+          if (key === "guest" && state.loggedIn && state.userLabel) {
+            nodes[i].textContent = state.userLabel;
+          } else if (dict[key]) {
+            nodes[i].textContent = dict[key];
+          }
         }
+        syncStepLabel();
       }
 
-      function onToggleLanguage() {
-        lang = (lang === "ar") ? "en" : "ar";
-        applyLanguage();
-        showNotice(DICT[lang].langToast);
-      }
-
-      function setStep(n, pushHist) {
-        if (pushHist === undefined) pushHist = true;
-        step = Math.min(3, Math.max(1, n));
+      function goToStep(num, push) {
+        if (push === undefined) push = true;
+        state.step = Math.min(3, Math.max(1, num));
         for (var i = 1; i <= 3; i++) {
-          var p = byId("p" + i);
-          var b = byId("b" + i);
-          if (p) {
-            if (i === step) p.classList.add("active");
-            else p.classList.remove("active");
-          }
-          if (b) {
-            if (i <= step) b.classList.add("on");
-            else b.classList.remove("on");
+          var panel = el("p" + i);
+          var bar = el("b" + i);
+          if (panel) panel.classList.toggle("active", i === state.step);
+          if (bar) bar.classList.toggle("on", i <= state.step);
+        }
+        syncStepLabel();
+        if (push) {
+          try { history.pushState({ step: state.step }, "", "#step-" + state.step); } catch (e) {}
+        }
+      }
+
+      function buildDna(txt) {
+        var clean = (txt || "").trim() || (state.imgName || "منشور");
+        var hasNum = /[0-9٪%]/.test(clean);
+        var emo = Math.min(92, Math.max(25, (clean.length * 5 + 24) % 68 + 20));
+        var src = hasNum ? 5 : 2;
+        return {
+          emotion_index: emo,
+          argument_type: hasNum ? "بيانات بلا سياق" : "استنتاج انفعالي غير موثق",
+          source_score: src,
+          reply: "الطرح لافت، لكن قراءته بدقة تحتاج معرفة السياق الكامل والمقايضات قبل الجزم بالنتيجة."
+        };
+      }
+
+      function updateRadar(emo) {
+        var poly = el("radarPoly");
+        if (!poly) return;
+        var sc = Math.min(1, Math.max(0.25, (Number(emo) || 40) / 100));
+        var pts = [
+          "50," + Math.round(50 - 38 * sc),
+          Math.round(50 + 32 * sc) + "," + Math.round(50 - 18 * sc),
+          Math.round(50 + 28 * sc) + "," + Math.round(50 + 24 * sc),
+          "50," + Math.round(50 + 36 * sc),
+          Math.round(50 - 28 * sc) + "," + Math.round(50 + 24 * sc),
+          Math.round(50 - 32 * sc) + "," + Math.round(50 - 18 * sc)
+        ];
+        poly.setAttribute("points", pts.join(" "));
+      }
+
+      async function runAnalyze() {
+        var postInput = el("postInput");
+        var authorInput = el("authorInput");
+        var raw = postInput ? postInput.value.trim() : "";
+        if (!raw && !state.imgUrl) {
+          toast(state.lang === "ar" ? "ارفع صورة أو اكتب نص المنشور" : "Upload an image or enter text");
+          return;
+        }
+
+        state.author = (authorInput && authorInput.value.trim()) ? authorInput.value.trim() : "@post";
+        state.body = raw || (state.imgName || "صورة منشور");
+
+        var modeEl = el("aiMode");
+        var keyEl = el("aiKey");
+        var mode = modeEl ? modeEl.value : "mvp";
+        var apiKey = keyEl ? keyEl.value.trim() : "";
+        var res = buildDna(state.body);
+
+        if (mode === "openai" && apiKey) {
+          try {
+            var r = await fetch("https://api.openai.com/v1/chat/completions", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + apiKey
+              },
+              body: JSON.stringify({
+                model: "gpt-4o-mini",
+                temperature: 0.4,
+                response_format: { type: "json_object" },
+                messages: [{
+                  role: "user",
+                  content: 'Analyze this post and return JSON {"emotion_index":0,"argument_type":"","source_score":0,"reply":""} in Arabic: ' + state.body
+                }]
+              })
+            });
+            var j = await r.json();
+            var parsed = JSON.parse(j.choices[0].message.content);
+            res = {
+              emotion_index: parsed.emotion_index || res.emotion_index,
+              argument_type: parsed.argument_type || res.argument_type,
+              source_score: parsed.source_score || res.source_score,
+              reply: parsed.reply || res.reply
+            };
+          } catch (err) {}
+        }
+
+        state.dna = res;
+        state.reply = res.reply;
+
+        var card = el("smartCardEl");
+        if (card) card.style.backgroundImage = state.imgUrl ? ('url("' + state.imgUrl + '")') : "none";
+        if (el("cardAuthorName")) el("cardAuthorName").textContent = state.author;
+        if (el("cardPostBody")) el("cardPostBody").textContent = state.body;
+        if (el("rEmotion")) el("rEmotion").textContent = res.emotion_index + "%";
+        if (el("rArg")) el("rArg").textContent = res.argument_type;
+        if (el("rSource")) el("rSource").textContent = res.source_score + "/10";
+        if (el("rReply")) el("rReply").textContent = state.reply;
+
+        updateRadar(res.emotion_index);
+        goToStep(3);
+      }
+
+      function drawLines(ctx, text, x, y, maxW, lh) {
+        var words = String(text || "").split(/\s+/);
+        var line = "";
+        var cy = y;
+        for (var i = 0; i < words.length; i++) {
+          var test = line ? line + " " + words[i] : words[i];
+          if (ctx.measureText(test).width > maxW && line) {
+            ctx.fillText(line, x, cy);
+            line = words[i];
+            cy += lh;
+          } else {
+            line = test;
           }
         }
-        setTxt("stepText", DICT[lang].stepLabel(step));
-        if (pushHist) {
-          try { history.pushState({ step: step }, "", "#step-" + step);
+        if (line) {
+          ctx.fillText(line, x, cy);
+          cy += lh;
+        }
+        return cy;
+      }
+
+      function saveCard() {
+        var d = state.dna || buildDna(state.body || "Unfoldr");
+        var c = document.createElement("canvas");
+        c.width = 1080;
+        c.height = 1080;
+        var ctx = c.getContext("2d");
+
+        ctx.fillStyle = "#060913";
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        if (state.imgObj) {
+          ctx.save();
+          ctx.globalAlpha = 0.22;
+          ctx.drawImage(state.imgObj, 0, 0, 1080, 1080);
+          ctx.restore();
+        }
+
+        ctx.fillStyle = "rgba(6, 10, 20, 0.72)";
+        ctx.fillRect(0, 0, 1080, 1080);
+
+        ctx.strokeStyle = "rgba(139, 92, 246, 0.55)";
+        ctx.lineWidth = 4;
+        ctx.strokeRect(36, 36, 1008, 1008);
+
+        ctx.fillStyle = "#e2e8f0";
+        ctx.font = "bold 32px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("UNFOLDR", 540, 96);
+
+        ctx.textAlign = "right";
+        ctx.fillStyle = "rgba(13, 20, 38, 0.92)";
+        ctx.fillRect(72, 130, 936, 220);
+
+        ctx.fillStyle = "#18e2b2";
+        ctx.font = "bold 28px sans-serif";
+        ctx.fillText(state.author || "@post", 972, 178);
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "27px sans-serif";
+        drawLines(ctx, state.body || "-", 972, 226, 870, 40);
+
+        ctx.fillStyle = "rgba(11, 17, 34, 0.94)";
+        ctx.fillRect(72, 385, 936, 610);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 34px sans-serif";
+        ctx.fillText("بصمة المنشور", 972, 442);
+
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "30px sans-serif";
+        ctx.fillText("مؤشر العاطفة: " + d.emotion_index + "%", 972, 520);
+        ctx.fillText("نوع الحجة: " + d.argument_type, 972, 585);
+        ctx.fillText("مقياس المصدرية: " + d.source_score + "/10", 972, 650);
+
+        var cx = 540, cy = 825, r = 135;
+        var sc = Math.min(1, Math.max(0.25, (Number(d.emotion_index) || 40) / 100));
+        ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        for (var k = 0; k < 6; k++) {
+          var ang = (Math.PI / 3) * k - Math.PI / 2;
+          var px = cx + r * Math.cos(ang);
+          var py = cy + r * Math.sin(ang);
+          if (k === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.fillStyle = "rgba(24, 226, 178, 0.35)";
+        ctx.strokeStyle = "#18e2b2";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        for (var m = 0; m < 6; m++) {
+          var ang2 = (Math.PI / 3) * m - Math.PI / 2;
+          var rad = r * (0.35 + 0.65 * sc) * (m % 2 === 0 ? 1 : 0.78);
+          var vx = cx + rad * Math.cos(ang2);
+          var vy = cy + rad * Math.sin(ang2);
+          if (m === 0) ctx.moveTo(vx, vy);
+          else ctx.lineTo(vx, vy);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        var a = document.createElement("a");
+        a.download = "unfoldr-card.png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+        toast(state.lang === "ar" ? "تم حفظ البطاقة في المعرض" : "Saved to gallery");
+      }
+
+      async function copyText() {
+        var txt = state.reply || (el("rReply") ? el("rReply").textContent : "");
+        if (!txt || txt === "-") return;
+        try {
+          await navigator.
