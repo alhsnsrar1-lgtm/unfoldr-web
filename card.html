@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>UNFOLDR - حلل منشور</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:#04070f;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:0}
+  
+  /* ===== الهيدر كأنه تطبيق ===== */
+  .unf-top{position:sticky;top:0;z-index:10;background:rgba(4,7,15,.92);backdrop-filter:blur(10px);padding:14px 16px 12px;border-bottom:1px solid #ffffff14;display:flex;align-items:center;justify-content:space-between}
+  .unf-logo{font-weight:900;letter-spacing:1px;font-size:18px}
+  .unf-logo span{color:#65e8ed}
+  .unf-back{color:#9aa8c0;text-decoration:none;font-size:13px;border:1px solid #ffffff22;padding:7px 12px;border-radius:999px}
+
+  .unf-wrap{max-width:480px;margin:0 auto;padding:16px 16px 40px}
+
+  /* ===== عداد الخطوات ===== */
+  .unf-steps{display:flex;gap:6px;margin:14px 0 18px}
+  .unf-step{flex:1;height:6px;border-radius:999px;background:#ffffff1a;overflow:hidden}
+  .unf-step i{display:block;height:100%;background:#65e8ed;border-radius:999px;transition:.4s}
+  .unf-step-text{font-size:12px;color:#9aa8c0;text-align:center;margin-bottom:12px}
+  .unf-step-text b{color:#fff}
+
+  /* ===== شاشة 1: الرفع ===== */
+  .unf-hero{text-align:center;padding:10px 0 14px}
+  .unf-hero h1{font-size:28px;line-height:1.3;margin:8px 0 8px}
+  .unf-hero p{color:#9aa8c0;font-size:14px;line-height:1.8;margin:0}
+  .unf-hero-icon{width:72px;height:72px;margin:0 auto;background:#122a4a;border:1px solid #65e8ed66;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:32px}
+
+  .unf-upload-btn{display:block;width:100%;background:#65e8ed;color:#07131a;border:0;padding:18px;border-radius:999px;font-weight:900;font-size:17px;margin-top:18px;cursor:pointer}
+  .unf-file{display:none}
+  .unf-hint{font-size:12px;color:#6f7f9c;text-align:center;margin-top:10px;line-height:1.8}
+  .unf-demo{margin-top:16px;background:#0a1424;border:1px dashed #ffffff2a;border-radius:18px;padding:14px;display:flex;gap:12px;align-items:center;text-align:right}
+  .unf-demo img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+  .unf-demo b{font-size:14px}
+  .unf-demo span{font-size:12px;color:#9aa8c0;display:block;line-height:1.6}
+
+  /* ===== شاشة 2: القص ===== */
+  .unf-preview{display:none}
+  .unf-preview-wrap{position:relative;border:1px solid #ffffff22;border-radius:20px;overflow:hidden;touch-action:none;background:#000}
+  .unf-preview-img{width:100%;display:block;pointer-events:none}
+  .unf-crop{position:absolute;width:104px;height:104px;border:3px solid #65e8ed;border-radius:50%;box-shadow:0 0 0 9999px rgba(0,0,0,.55),0 0 22px #65e8ed;top:11%;right:4%;touch-action:none;cursor:grab}
+  .unf-crop:active{cursor:grabbing;border-color:#fff}
+  .unf-crop-tag{position:absolute;top:108%;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;background:#65e8ed;color:#000;padding:6px 10px;border-radius:999px;font-weight:800}
+  .unf-crop-instr{background:#0a1424;border:1px solid #ffffff14;padding:12px;border-radius:14px;font-size:13px;line-height:1.8;text-align:center;margin-top:12px;color:#cbd5e1}
+  .unf-crop-instr b{color:#65e8ed}
+
+  /* ===== شاشة 3: البطاقة ===== */
+  .unf-result{display:none}
+  .unf-card{
+    background:linear-gradient(180deg,#132e55 0%,#0a1a33 100%);
+    border:1px solid #65e8ed55;border-radius:30px;padding:26px 22px 20px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);overflow:hidden;position:relative
+  }
+  .unf-card::before{content:"";position:absolute;top:-40px;left:-40px;width:140px;height:140px;background:#65e8ed22;border-radius:50%;filter:blur(20px)}
+  .unf-card-top{display:flex;align-items:center;justify-content:space-between;position:relative}
+  .unf-card-logo{font-weight:900;letter-spacing:1px;font-size:15px}
+  .unf-card-logo span{color:#65e8ed}
+  .unf-live{font-size:11px;background:#ff3b30;color:#fff;padding:5px 9px;border-radius:999px;font-weight:800}
+  .unf-avatar-row{display:flex;gap:12px;align-items:center;margin:20px 0 16px;position:relative}
+  .unf-avatar{width:68px;height:68px;border-radius:50%;object-fit:cover;border:2px solid #65e8ed;background:#333;flex-shrink:0}
+  .unf-avatar-info b{display:block;font-size:15px}
+  .unf-avatar-info span{font-size:12px;color:#9aa8c0}
+  .unf-verdict{font-size:24px;font-weight:900;line-height:1.7;text-align:center;margin:16px 0 6px;position:relative}
+  .unf-verdict small{display:block;font-size:13px;color:#9aa8c0;font-weight:400;line-height:1.7;margin-top:6px}
+  .unf-meters{margin:18px 0;display:flex;flex-direction:column;gap:12px;position:relative}
+  .unf-meter-row{display:flex;align-items:center;gap:10px;font-size:13px}
+  .unf-meter-row label{width:78px;color:#cbd5e1}
+  .unf-meter{flex:1;height:8px;background:#ffffff1a;border-radius:999px;overflow:hidden}
+  .unf-meter i{display:block;height:100%;background:#65e8ed;border-radius:999px}
+  .unf-meter-row b{width:38px;text-align:left}
+  .unf-divider{height:1px;background:#ffffff14;margin:16px 0}
+  .unf-reply-label{font-size:12px;color:#9aa8c0;margin-bottom:8px}
+  .unf-reply{background:#04070f;border:1px solid #ffffff14;border-radius:16px;padding:14px;font-size:14px;line-height:1.9}
+  .unf-reply b{color:#65e8ed}
+  .unf-actions{margin-top:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+  .unf-btn{width:100%;border:0;padding:16px;border-radius:999px;font-weight:900;font-size:15px;cursor:pointer}
+  .unf-btn-primary{background:#65e8ed;color:#07131a}
+  .unf-btn-ghost{background:#fff;color:#07131a}
+  .unf-btn-dark{background:transparent;color:#fff;border:1px solid #ffffff33}
+  .unf-foot{font-size:11px;color:#6f7f9c;text-align:center;margin-top:14px;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div class="unf-top">
+  <div class="unf-logo">◈ UNFOLDR<span>.</span></div>
+  <a href="index.html" class="unf-back">‹ الرئيسية</a>
+</div>
+
+<div class="unf-wrap">
+
+  <!-- عداد الخطوات -->
+  <div class="unf-steps">
+    <div class="unf-step"><i id="bar1" style="width:100%"></i></div>
+    <div class="unf-step"><i id="bar2" style="width:0%"></i></div>
+    <div class="unf-step"><i id="bar3" style="width:0%"></i></div>
+  </div>
+  <div class="unf-step-text" id="stepText">الخطوة <b>1 من 3</b> - ارفع اللقطة</div>
+
+  <!-- ===== شاشة 1 ===== -->
+  <div id="screen1">
+    <div class="unf-hero">
+      <div class="unf-hero-icon">📸</div>
+      <h1>حلل أي منشور<br>من لقطة شاشة</h1>
+      <p>ارفع لقطة من X، وحدد صورة الحساب، وبتطلع لك البطاقة جاهزة للمشاركة.</p>
+    </div>
+
+    <input type="file" id="unfFile" class="unf-file" accept="image/*">
+    <button class="unf-upload-btn" onclick="document.getElementById('unfFile').click()">📸 اختر لقطة شاشة من الاستوديو</button>
+    <p class="unf-hint">لا يتم رفع صورك لأي سيرفر، كل المعالجة تصير في جوالك.</p>
+
+    <div class="unf-demo">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&q=80" alt="">
+      <div><b>مثال على النتيجة</b><span>الرسالة غير موثوقة وتحتاج إلى تدقيق • رد ذكي جاهز للنسخ</span></div>
+    </div>
+  </div>
+
+  <!-- ===== شاشة 2 ===== -->
+  <div id="screen2" class="unf-preview">
+    <div class="unf-preview-wrap" id="previewWrap">
+      <img id="previewImg" class="unf-preview-img">
+      <div id="cropBox" class="unf-crop"><div class="unf-crop-tag">امسكني وحركيني ✋</div></div>
+    </div>
+    <div class="unf-crop-instr">حط الدائرة <b>على صورة الحساب</b> في اللقطة، مثل صورة ماجد، بعدين اضغط تأكيد.</div>
+    <button class="unf-btn unf-btn-primary" id="confirmBtn" style="margin-top:14px">✓ تأكيد واظهار البطاقة</button>
+    <button class="unf-btn unf-btn-dark" onclick="location.reload()">↺ اختيار صورة ثانية</button>
+  </div>
+
+  <!-- ===== شاشة 3 ===== -->
+  <div id="screen3" class="unf-result">
+    <div class="unf-card" id="unfCard">
+      <div class="unf-card-top">
+        <div class="unf-card-logo">◈ UNFOLDR<span>.</span></div>
+        <div class="unf-live">● تحليل حي</div>
+      </div>
+
+      <div class="unf-avatar-row">
+        <img class="unf-avatar" id="cardAvatar">
+        <div class="unf-avatar-info"><b>تحليل لقطة شاشة</b><span>تم تحليله من الصورة • قبل 2 دقيقة</span></div>
+      </div>
+
+      <div class="unf-verdict">
+        الرسالة غير موثوقة<br>وتحتاج إلى تدقيق
+        <small>هذه الرسالة فيها لغة عاطفية ومصدر غير موثق، لا تنشرها قبل التأكد.</small>
+      </div>
+
+      <div class="unf-meters">
+        <div class="unf-meter-row"><label>العاطفة</label><div class="unf-meter"><i style="width:72%"></i></div><b>72%</b></div>
+        <div class="unf-meter-row"><label>المصدر</label><div class="unf-meter"><i style="width:40%"></i></div><b>4/10</b></div>
+        <div class="unf-meter-row"><label>النية</label><div class="unf-meter"><i style="width:63%"></i></div><b>63%</b></div>
+      </div>
+
+      <div class="unf-divider"></div>
+      <div class="unf-reply-label">الرد الذكي المقترح:</div>
+      <div class="unf-reply" id="replyText">قبل ما ننشر، خلونا نتأكد. <b>وش مصدر هالمعلومة؟</b> لأن الصياغة عاطفية والمصدر مو واضح، والتدقيق أفضل من النشر المستعجل.</div>
+    </div>
+
+    <div class="unf-actions">
+      <button class="unf-btn unf-btn-primary" id="copyBtn">📋 نسخ الرد الذكي</button>
+      <button class="unf-btn unf-btn-ghost" id="downloadBtn">⬇ تحميل البطاقة كصورة</button>
+      <button class="unf-btn unf-btn-dark" onclick="location.reload()">↺ تحليل منشور ثاني</button>
+    </div>
+    <p class="unf-foot">UNFOLDR لا يصنف الأشخاص، يصنف الرسائل فقط.<br>تحقق قبل النشر.</p>
+  </div>
+
+</div>
+
+<canvas id="cropCanvas" style="display:none"></canvas>
+
+<script>
+  const fileInput = document.getElementById("unfFile");
+  const previewImg = document.getElementById("previewImg");
+  const previewWrap = document.getElementById("previewWrap");
+  const cropBox = document.getElementById("cropBox");
+
+  function setStep(n){
+    document.getElementById("bar1").style.width = n>=1 ? "100%" : "0%";
+    document.getElementById("bar2").style.width = n>=2 ? "100%" : "0%";
+    document.getElementById("bar3").style.width = n>=3 ? "100%" : "0%";
+    const texts = ["الخطوة <b>1 من 3</b> - ارفع اللقطة","الخطوة <b>2 من 3</b> - حدد صورة الحساب","الخطوة <b>3 من 3</b> - البطاقة جاهزة"];
+    document.getElementById("stepText").innerHTML = texts[n-1];
+  }
+
+  fileInput.addEventListener("change", function(){
+    if(!fileInput.files[0]) return;
+    previewImg.src = URL.createObjectURL(fileInput.files[0]);
+    previewImg.onload = () => {
+      document.getElementById("screen1").style.display = "none";
+      document.getElementById("screen2").style.display = "block";
+      setStep(2);
+      window.scrollTo({top:0, behavior:"smooth"});
+    };
+  });
+
+  // تحريك الدائرة بيدك
+  let isDragging = false, startX=0, startY=0, startL=0, startT=0;
+  cropBox.addEventListener("touchstart", function(e){
+    isDragging = true;
+    const t = e.touches[0];
+    startX = t.clientX; startY = t.clientY;
+    startL = cropBox.offsetLeft; startT = cropBox.offsetTop;
+    e.preventDefault();
+  }, {passive:false});
+  document.addEventListener("touchmove", function(e){
+    if(!isDragging) return;
+    e.preventDefault();
+    const t = e.touches[0];
+    let nl = startL + (t.clientX - startX);
+    let nt = startT + (t.clientY - startY);
+    nl = Math.max(0, Math.min(nl, previewWrap.clientWidth - cropBox.offsetWidth));
+    nt = Math.max(0, Math.min(nt, previewWrap.clientHeight - cropBox.offsetHeight));
+    cropBox.style.left = nl + "px"; cropBox.style.right = "auto"; cropBox.style.top = nt + "px";
+  }, {passive:false});
+  document.addEventListener("touchend", ()=> isDragging=false);
+  cropBox.addEventListener("mousedown", function(e){
+    isDragging=true; startX=e.clientX; startY=e.clientY; startL=cropBox.offsetLeft; startT=cropBox.offsetTop;
+  });
+  document.addEventListener("mousemove", function(e){
+    if(!isDragging) return;
+    let nl = startL + (e.clientX - startX);
+    let nt = startT + (e.clientY - startY);
+    nl = Math.max(0, Math.min(nl, previewWrap.clientWidth - cropBox.offsetWidth));
+    nt = Math.max(0, Math.min(nt, previewWrap.clientHeight - cropBox.offsetHeight));
+    cropBox.style.left = nl + "px"; cropBox.style.right = "auto"; cropBox.style.top = nt + "px";
+  });
+  document.addEventListener("mouseup", ()=> isDragging=false);
+
+  document.getElementById("confirmBtn").onclick = () => {
+    const canvas = document.getElementById("cropCanvas");
+    canvas.width = 200; canvas.height = 200;
+    const ctx = canvas.getContext("2d");
+    ctx.beginPath(); ctx.arc(100,100,100,0,Math.PI*2); ctx.clip();
+    const rImg = previewImg.getBoundingClientRect();
+    const rBox = cropBox.getBoundingClientRect();
+    const scale = previewImg.naturalWidth / rImg.width;
+    ctx.drawImage(previewImg, (rBox.left - rImg.left)*scale, (rBox.top - rImg.top)*scale, rBox.width*scale, rBox.width*scale, 0,0,200,200);
+    document.getElementById("cardAvatar").src = canvas.toDataURL();
+    document.getElementById("screen2").style.display = "none";
+    document.getElementById("screen3").style.display = "block";
+    setStep(3);
+    window.scrollTo({top:0, behavior:"smooth"});
+  };
+
+  document.getElementById("copyBtn").onclick = async () => {
+    const txt = document.getElementById("replyText").innerText;
+    try{ await navigator.clipboard.writeText(txt); }catch(e){}
+    const b = document.getElementById("copyBtn");
+    b.textContent = "✓ تم النسخ!";
+    setTimeout(()=> b.textContent = "📋 نسخ الرد الذكي", 2000);
+  };
+
+  document.getElementById("downloadBtn").onclick = async () => {
+    const card = document.getElementById("unfCard");
+    const canvas = await html2canvas(card, {backgroundColor:null, scale:2, useCORS:true});
+    const link = document.createElement("a");
+    link.download = "unfoldr-card.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  };
+</script>
+</body>
+</html>
