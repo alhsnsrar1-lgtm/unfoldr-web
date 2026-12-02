@@ -223,6 +223,64 @@ footer{text-align:center;color:#63768d;font:10px 'Space Grotesk';letter-spacing:
   .wide{grid-column:span 1}
   .nav-label{display:none}
 }
+
+
+/* ============================================================
+   UNFOLDR SMART RESULT CARD — APPROVED HOLOGRAPHIC DESIGN
+   ============================================================ */
+.profile-crop{margin-top:14px;padding:14px;border:1px solid #65e8ed55;border-radius:18px;background:linear-gradient(145deg,#102640,#09172b);}
+.crop-title{font-weight:800;color:#e9fbff;font-size:14px;margin-bottom:5px}
+.crop-help{font-size:11px;color:#a8bdd6;line-height:1.8;margin:0 0 10px}
+.crop-stage{height:280px;position:relative;overflow:hidden;border-radius:14px;background:#050d1b;touch-action:pan-y;border:1px solid #8deeff55}
+.crop-stage img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.crop-ring{position:absolute;width:54px;height:54px;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #55edff,0 0 18px #55edff,0 0 0 9999px #0009;touch-action:none;cursor:grab}
+.crop-ring:active{cursor:grabbing}
+.crop-size-row{display:flex;align-items:center;gap:9px;margin:12px 0;color:#b9cce4;font-size:11px}
+.crop-size-row input{padding:0;accent-color:#55edff;direction:ltr;min-width:40px}
+.crop-size-row span{min-width:38px;color:#a7f5ff;direction:ltr}
+.crop-buttons{display:flex;gap:8px}.crop-buttons .btn{flex:1;padding:11px 8px;font-size:12px}
+.crop-status{font-size:11px;color:#9debdc;text-align:center;margin-top:9px}
+.result-area{margin-top:28px}
+.smart-card{position:relative;isolation:isolate;overflow:hidden;padding:23px 19px 19px;border-radius:36px;background:linear-gradient(145deg,rgba(44,83,125,.72),rgba(7,25,53,.96) 38%,rgba(7,20,44,.96) 72%,rgba(42,57,112,.64));border:1px solid rgba(157,229,255,.8);box-shadow:0 0 0 1px #57dfff30,0 0 25px #38caff55,0 0 65px #536dff30,inset 0 1px 1px #fff8,inset 0 -2px 30px #4cbfff20,0 25px 70px #0009;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.smart-card:before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:radial-gradient(ellipse at 10% 12%,#9ad9ff30,transparent 38%),radial-gradient(ellipse at 95% 78%,#9a61ff25,transparent 35%),linear-gradient(120deg,transparent 22%,#fff1 35%,transparent 48%);pointer-events:none}
+.smart-card:after{content:"";position:absolute;z-index:-1;width:240px;height:240px;right:-130px;top:-140px;border-radius:50%;background:#4deaff;filter:blur(75px);opacity:.24}
+.smart-corner{position:absolute;width:55px;height:55px;pointer-events:none;opacity:.9}
+.smart-corner-tl{top:0;left:0;border-top:2px solid #b5faff;border-left:2px solid #b5faff;border-radius:35px 0 0}
+.smart-corner-br{bottom:0;right:0;border-bottom:2px solid #b58aff;border-right:2px solid #b58aff;border-radius:0 0 35px}
+.smart-topline{display:flex;align-items:center;gap:12px;justify-content:center;color:#8bf5ff;font:800 11px 'Space Grotesk',sans-serif;letter-spacing:3px;text-align:center;direction:ltr;white-space:nowrap}
+.smart-topline:before,.smart-topline:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#58eaff)}
+.smart-topline:after{transform:scaleX(-1)}
+.smart-avatar-wrap{width:132px;height:132px;margin:22px auto 18px;padding:5px;border-radius:50%;position:relative;background:conic-gradient(from 15deg,#e6ffff,#44eaff,#a16aff,#f3dfff,#3adfff,#e6ffff);box-shadow:0 0 0 3px #51dfff35,0 0 23px #4ceaffbb,0 0 48px #8a69ff66}
+.smart-avatar-wrap:before{content:"";position:absolute;inset:-9px;border:1px solid #5beeffa8;border-radius:50%;box-shadow:0 0 18px #4ceaff66}
+.smart-avatar-wrap img,.avatar-placeholder{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #142e50;background:radial-gradient(circle at 40% 25%,#6d91b1,#10233e 72%)}
+.avatar-placeholder{display:grid;place-items:center;color:#b3f7ff;font-size:52px}
+.verdict-symbol{width:78px;height:78px;margin:6px auto 6px;filter:drop-shadow(0 0 10px #4ceaff)}
+.verdict-symbol svg{width:100%;height:100%}
+.smart-verdict{text-align:center;font-size:clamp(23px,6vw,34px);line-height:1.55;font-weight:900;color:#f7fbff;text-shadow:0 0 18px #3edfff55;margin:5px 0 22px}
+.smart-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:23px;direction:ltr}
+.smart-metric{min-width:0;text-align:center;padding:13px 7px 12px;border-radius:23px;background:linear-gradient(145deg,rgba(167,207,255,.24),rgba(18,43,78,.55) 55%,rgba(91,126,191,.2));border:1px solid rgba(187,229,255,.52);box-shadow:inset 0 1px 1px #ffffff55,0 9px 24px #0005,0 0 13px #7bcfff25;position:relative;overflow:hidden}
+.smart-metric:before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff2,transparent 38%);pointer-events:none}
+.smart-metric-icon{height:33px;display:grid;place-items:center;color:#64f3ff;font-size:29px;text-shadow:0 0 12px currentColor}
+.source-metric .smart-metric-icon{color:#61f2db}.intent-metric .smart-metric-icon{color:#d18aff}
+.smart-metric-name{font:13px 'Space Grotesk',sans-serif;color:#c7d8f2;margin:5px 0 3px;direction:ltr}
+.smart-metric strong{display:block;font:900 clamp(22px,6vw,30px) 'Space Grotesk',sans-serif;line-height:1.35;color:#f5fbff;text-shadow:0 0 14px #70dfff66;direction:ltr;overflow-wrap:anywhere}
+.emotion-metric strong{color:#72f4ff}.intent-metric strong{color:#e0b0ff}
+.smart-meter{height:7px;background:#07152a;border-radius:20px;margin-top:9px;overflow:hidden;box-shadow:inset 0 1px 4px #0009}
+.smart-meter i{display:block;width:0;height:100%;border-radius:20px;background:linear-gradient(90deg,#39eaff,#468dff);box-shadow:0 0 12px #45edff;transition:width .6s ease}
+.source-metric .smart-meter i{background:linear-gradient(90deg,#42f1d3,#64bfff)}.intent-metric .smart-meter i{background:linear-gradient(90deg,#a76aff,#ed8cff)}
+.smart-reply{position:relative;margin-top:5px;padding:29px 16px 16px;border-radius:27px;background:linear-gradient(145deg,rgba(15,49,83,.82),rgba(7,23,49,.84));border:1px solid #75eaffb5;box-shadow:inset 0 1px 1px #ffffff3b,0 0 23px #46dfff35}
+.smart-reply-label{position:absolute;top:-16px;right:17px;padding:8px 17px;border-radius:30px;background:linear-gradient(100deg,#155f91,#6546a9);border:1px solid #a8f5ff;color:#fff;font-size:13px;font-weight:850;box-shadow:0 0 17px #55eaff99,0 5px 14px #0007}
+.smart-quote{position:absolute;top:12px;left:15px;color:#5ceeff;font:52px Georgia,serif;line-height:1;text-shadow:0 0 13px #42eaff}
+.smart-reply-text{font-size:clamp(16px,4.2vw,21px);font-weight:650;line-height:1.9;text-align:center;margin:15px 0 20px;color:#f3f8ff;white-space:pre-wrap;overflow-wrap:anywhere}
+.smart-copy-btn{display:flex;justify-content:center;align-items:center;gap:15px;width:100%;padding:15px 12px;border-radius:40px;border:1px solid #a5edff;background:linear-gradient(100deg,rgba(24,94,143,.9),rgba(43,51,117,.94),rgba(91,51,139,.9));color:#83f5ff;font-weight:900;font-size:18px;box-shadow:0 0 19px #45dfff88,inset 0 1px 1px #ffffff77;cursor:pointer}
+.smart-copy-btn:active{transform:scale(.985)}
+.copy-symbol{font-size:25px;line-height:1}
+.smart-footer{display:flex;align-items:center;gap:12px;justify-content:center;margin:21px 0 1px;color:#91a9c8;font:9px 'Space Grotesk',sans-serif;letter-spacing:4px;direction:ltr}
+.smart-footer:before,.smart-footer:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#65eaff99)}
+.smart-footer:after{transform:scaleX(-1)}
+.smart-actions{justify-content:center}.smart-actions .btn{max-width:260px;width:100%}
+@media(max-width:420px){.smart-card{padding:21px 13px 17px;border-radius:30px}.smart-metrics{gap:6px}.smart-metric{padding:11px 5px}.smart-metric-name{font-size:11px}.smart-avatar-wrap{width:116px;height:116px}.crop-stage{height:245px}}
+
 </style>
 </head>
 
@@ -311,6 +369,24 @@ footer{text-align:center;color:#63768d;font:10px 'Space Grotesk';letter-spacing:
           <img id="preview" class="hidden" alt="preview">
         </label>
         <input type="file" id="imageInput" accept="image/*" class="hidden">
+        <div id="profileCrop" class="profile-crop hidden">
+          <div class="crop-title" data-i18n="crop_title">حدد صورة صاحب المنشور</div>
+          <p class="crop-help" data-i18n="crop_help">اسحب الدائرة فوق صورة الحساب. الصورة ثابتة؛ الدائرة وحدها تتحرك.</p>
+          <div class="crop-stage" id="cropStage">
+            <img id="cropSource" alt="لقطة المنشور للقص">
+            <div id="cropRing" class="crop-ring" aria-label="إطار قص صورة الحساب"></div>
+          </div>
+          <div class="crop-size-row">
+            <label for="cropSize" data-i18n="crop_size">حجم الدائرة</label>
+            <input id="cropSize" type="range" min="24" max="120" value="54">
+            <span id="cropSizeValue">54px</span>
+          </div>
+          <div class="crop-buttons">
+            <button type="button" class="btn btn-secondary" id="resetCrop" data-i18n="crop_reset">إعادة ضبط</button>
+            <button type="button" class="btn" id="confirmCrop" data-i18n="crop_confirm">اعتماد صورة الحساب</button>
+          </div>
+          <div id="cropStatus" class="crop-status" data-i18n="crop_wait">لم يتم اعتماد صورة الحساب بعد.</div>
+        </div>
         <p class="small-note" data-i18n="image_note">تظهر الصورة الأصلية داخل التقرير حتى يسهل التعرف على المنشور.</p>
       </div>
     </div>
@@ -322,37 +398,34 @@ footer{text-align:center;color:#63768d;font:10px 'Space Grotesk';letter-spacing:
     <div id="analysisStatus" class="status" data-i18n="ready">المختبر جاهز.</div>
   </div>
 
-  <!-- النتائج -->
+  <!-- بطاقة النتيجة الذكية: لا تظهر إلا بعد اكتمال التحليل -->
   <section id="results" class="result-area hidden">
-    <div class="section-head">
-      <h2 data-i18n="report">تقرير المختبر</h2>
-      <span class="kicker">POST INTELLIGENCE</span>
+    <div class="smart-card" id="smartCard">
+      <span class="smart-corner smart-corner-tl"></span>
+      <span class="smart-corner smart-corner-br"></span>
+      <div class="smart-topline">UNFOLDR · POST INTELLIGENCE</div>
+      <div class="smart-avatar-wrap">
+        <img id="resultAvatar" alt="صورة صاحب المنشور" class="hidden">
+        <div id="avatarPlaceholder" class="avatar-placeholder">◉</div>
+      </div>
+      <div class="verdict-symbol" aria-hidden="true">
+        <svg viewBox="0 0 100 100" fill="none"><path d="M50 7L91 80Q95 89 84 91H16Q5 89 9 80L50 7Z" stroke="#68F3FF" stroke-width="4" fill="#143B63" fill-opacity=".55"/><path d="M50 34V59" stroke="#64F4FF" stroke-width="8" stroke-linecap="round"/><circle cx="50" cy="73" r="4.5" fill="#64F4FF"/></svg>
+      </div>
+      <h2 class="smart-verdict" id="smartVerdict">النتيجة تظهر هنا</h2>
+      <div class="smart-metrics">
+        <div class="smart-metric emotion-metric"><div class="smart-metric-icon">♡</div><div class="smart-metric-name">Emotion</div><strong id="resultEmotion">—</strong><div class="smart-meter"><i id="emotionBar"></i></div></div>
+        <div class="smart-metric source-metric"><div class="smart-metric-icon">⬡</div><div class="smart-metric-name">Source</div><strong id="resultSource">—</strong><div class="smart-meter"><i id="sourceBar"></i></div></div>
+        <div class="smart-metric intent-metric"><div class="smart-metric-icon">◎</div><div class="smart-metric-name">Intent</div><strong id="resultIntent">—</strong><div class="smart-meter"><i id="intentBar"></i></div></div>
+      </div>
+      <section class="smart-reply">
+        <div class="smart-reply-label" data-i18n="logical_reply">✦ الرد المنطقي ✦</div>
+        <div class="smart-quote">“</div>
+        <p id="logicalReply" class="smart-reply-text"></p>
+        <button type="button" class="smart-copy-btn" id="copyReply"><span class="copy-symbol">▢</span><span id="copyReplyLabel" data-i18n="copy_reply">نسخ الرد</span></button>
+      </section>
+      <div class="smart-footer">SEE BEYOND THE POST</div>
     </div>
-    <div class="original">
-      <div class="original-head">
-        <span class="original-label">ORIGINAL POST / <span data-i18n="original_post">المنشور الأصلي</span></span>
-        <span id="resultAuthor" class="original-author"></span>
-      </div>
-      <div id="resultText" class="original-text"></div>
-      <img id="resultImage" class="hidden" alt="original">
-    </div>
-    <div class="metrics" id="metrics"></div>
-    <div class="metrics" style="margin-top:13px">
-      <div class="metric wide">
-        <h3>BlindSpot — <span data-i18n="blind_title">النقاط غير الملحوظة</span></h3>
-        <ol class="blind-list" id="blindSpots"></ol>
-      </div>
-      <div class="metric wide">
-        <h3 data-i18n="counter_title">المنظور المضاد</h3>
-        <div id="counterPerspective" class="reply"></div>
-      </div>
-      <div class="metric wide">
-        <h3 data-i18n="reply_title">رد مقترح على X</h3>
-        <div id="replyDraft" class="reply"></div>
-      </div>
-    </div>
-    <div class="actions">
-      <button class="btn btn-secondary" id="exportBtn" data-i18n="export">تصدير التقرير PNG</button>
+    <div class="actions smart-actions">
       <button class="btn btn-secondary" id="newBtn" data-i18n="new_post">تحليل منشور جديد</button>
     </div>
   </section>
@@ -393,6 +466,17 @@ const translations = {
     image_label: "صورة المنشور",
     upload_title: "ارفع صورة المنشور",
     image_note: "تظهر الصورة الأصلية داخل التقرير حتى يسهل التعرف على المنشور.",
+    crop_title: "حدد صورة صاحب المنشور",
+    crop_help: "اسحب الدائرة فوق صورة الحساب. الصورة ثابتة؛ الدائرة وحدها تتحرك.",
+    crop_size: "حجم الدائرة",
+    crop_reset: "إعادة ضبط",
+    crop_confirm: "اعتماد صورة الحساب",
+    crop_wait: "لم يتم اعتماد صورة الحساب بعد.",
+    crop_done: "تم اعتماد صورة الحساب بنجاح.",
+    crop_required: "اعتمد قص صورة صاحب المنشور أولًا، أو أزل الصورة إذا لا تريد استخدامها.",
+    logical_reply: "✦ الرد المنطقي ✦",
+    copy_reply: "نسخ الرد",
+    copied_reply: "تم نسخ الرد ✓",
     analyze: "ابدأ التحليل",
     clear: "مسح البيانات",
     ready: "المختبر جاهز.",
@@ -464,6 +548,17 @@ const translations = {
     image_label: "Post Image",
     upload_title: "Upload Post Image",
     image_note: "The original image appears inside the report to make the post easy to recognize.",
+    crop_title: "Select the post author's profile photo",
+    crop_help: "Drag the circle over the profile photo. The image stays still; only the circle moves.",
+    crop_size: "Circle size",
+    crop_reset: "Reset",
+    crop_confirm: "Use profile photo",
+    crop_wait: "Profile photo has not been confirmed yet.",
+    crop_done: "Profile photo selected successfully.",
+    crop_required: "Confirm the profile-photo crop first, or remove the image if you do not want to use it.",
+    logical_reply: "✦ LOGICAL REPLY ✦",
+    copy_reply: "Copy reply",
+    copied_reply: "Copied ✓",
     analyze: "Start Analysis",
     clear: "Clear Data",
     ready: "Lab is ready.",
@@ -647,19 +742,67 @@ onAuthStateChanged(auth, user => {
 });
 
 // ============================================================
-// القسم 9: رفع الصورة
+// القسم 9: رفع لقطة المنشور وقص صورة صاحب المنشور
 // ============================================================
 
 let imageData = null;
+let croppedProfileData = null;
 const imageInput = document.getElementById("imageInput");
 const preview = document.getElementById("preview");
+const cropPanel = document.getElementById("profileCrop");
+const cropStage = document.getElementById("cropStage");
+const cropSource = document.getElementById("cropSource");
+const cropRing = document.getElementById("cropRing");
+const cropSize = document.getElementById("cropSize");
+const cropSizeValue = document.getElementById("cropSizeValue");
+let cropDiameter = 54;
+let cropDragging = false;
+let cropPointerX = 0, cropPointerY = 0, cropStartLeft = 0, cropStartTop = 0;
+
+function cropImageGeometry(){
+  const sw = cropStage.clientWidth, sh = cropStage.clientHeight;
+  const iw = cropSource.naturalWidth, ih = cropSource.naturalHeight;
+  const scale = Math.min(sw / iw, sh / ih);
+  const width = iw * scale, height = ih * scale;
+  return {scale, left:(sw-width)/2, top:(sh-height)/2, width, height};
+}
+function clampCropRing(){
+  if(!cropSource.naturalWidth) return;
+  const g = cropImageGeometry();
+  const minLeft = g.left, minTop = g.top;
+  const maxLeft = g.left + g.width - cropDiameter;
+  const maxTop = g.top + g.height - cropDiameter;
+  const left = Math.max(minLeft, Math.min(parseFloat(cropRing.style.left)||minLeft, maxLeft));
+  const top = Math.max(minTop, Math.min(parseFloat(cropRing.style.top)||minTop, maxTop));
+  cropRing.style.left = left + "px";
+  cropRing.style.top = top + "px";
+}
+function centerCropRing(){
+  if(!cropSource.naturalWidth) return;
+  const g = cropImageGeometry();
+  cropRing.style.left = (g.left + (g.width-cropDiameter)/2) + "px";
+  cropRing.style.top = (g.top + (g.height-cropDiameter)/2) + "px";
+  cropRing.style.transform = "none";
+}
+function updateCropSize(){
+  const old = cropDiameter;
+  const centerX = (parseFloat(cropRing.style.left)||0) + old/2;
+  const centerY = (parseFloat(cropRing.style.top)||0) + old/2;
+  cropDiameter = Number(cropSize.value);
+  cropRing.style.width = cropDiameter + "px";
+  cropRing.style.height = cropDiameter + "px";
+  cropRing.style.left = (centerX-cropDiameter/2) + "px";
+  cropRing.style.top = (centerY-cropDiameter/2) + "px";
+  cropSizeValue.textContent = cropDiameter + "px";
+  clampCropRing();
+}
 
 imageInput.addEventListener("change", () => {
   const file = imageInput.files?.[0];
   if(!file) return;
-
   if(!file.type.startsWith("image/")){
     alert(t('invalid_image'));
+    imageInput.value = "";
     return;
   }
   if(file.size > 8*1024*1024){
@@ -667,17 +810,67 @@ imageInput.addEventListener("change", () => {
     imageInput.value = "";
     return;
   }
-
   const reader = new FileReader();
   reader.onload = () => {
     imageData = reader.result;
+    croppedProfileData = null;
     preview.src = imageData;
     preview.classList.remove("hidden");
     document.getElementById("uploadIcon").classList.add("hidden");
     document.getElementById("uploadTitle").classList.add("hidden");
     document.getElementById("uploadHint").classList.add("hidden");
+    cropPanel.classList.remove("hidden");
+    document.getElementById("cropStatus").textContent = t('crop_wait');
+    cropSource.onload = () => {
+      cropDiameter = 54;
+      cropSize.value = "54";
+      cropRing.style.width = "54px";
+      cropRing.style.height = "54px";
+      cropSizeValue.textContent = "54px";
+      requestAnimationFrame(centerCropRing);
+    };
+    cropSource.src = imageData;
   };
   reader.readAsDataURL(file);
+});
+
+cropRing.addEventListener("pointerdown", e => {
+  cropDragging = true;
+  cropPointerX = e.clientX;
+  cropPointerY = e.clientY;
+  cropStartLeft = parseFloat(cropRing.style.left)||0;
+  cropStartTop = parseFloat(cropRing.style.top)||0;
+  cropRing.setPointerCapture(e.pointerId);
+  e.preventDefault();
+});
+cropRing.addEventListener("pointermove", e => {
+  if(!cropDragging) return;
+  cropRing.style.left = (cropStartLeft + e.clientX-cropPointerX) + "px";
+  cropRing.style.top = (cropStartTop + e.clientY-cropPointerY) + "px";
+  clampCropRing();
+});
+cropRing.addEventListener("pointerup", () => cropDragging = false);
+cropRing.addEventListener("pointercancel", () => cropDragging = false);
+cropSize.addEventListener("input", updateCropSize);
+document.getElementById("resetCrop").addEventListener("click", () => {
+  cropDiameter = 54; cropSize.value = "54";
+  cropRing.style.width = "54px"; cropRing.style.height = "54px";
+  cropSizeValue.textContent = "54px"; centerCropRing();
+});
+document.getElementById("confirmCrop").addEventListener("click", () => {
+  if(!cropSource.naturalWidth) return;
+  clampCropRing();
+  const g = cropImageGeometry();
+  const x = (parseFloat(cropRing.style.left)-g.left)/g.scale;
+  const y = (parseFloat(cropRing.style.top)-g.top)/g.scale;
+  const side = cropDiameter/g.scale;
+  const canvas = document.createElement("canvas");
+  canvas.width = 400; canvas.height = 400;
+  const ctx = canvas.getContext("2d");
+  ctx.beginPath(); ctx.arc(200,200,200,0,Math.PI*2); ctx.clip();
+  ctx.drawImage(cropSource,x,y,side,side,0,0,400,400);
+  croppedProfileData = canvas.toDataURL("image/png");
+  document.getElementById("cropStatus").textContent = t('crop_done');
 });
 
 // ============================================================
@@ -688,12 +881,12 @@ imageInput.addEventListener("change", () => {
 function getPrompts(){
   if(currentLang === 'en'){
     return {
-      dna: `You are an objective, sharp, independent social media discourse analyst. Analyze the post deeply and extract its PostDNA. Return ONLY valid JSON: {"emotion_index":0,"dominant_tone":"","argument_type":"","source_score":0,"primary_intent":"","one_line_verdict":""} Rules: emotion_index integer 0-100, dominant_tone 1-3 words English, argument_type 1-4 words, source_score 0-10, primary_intent max 5 words, one_line_verdict max 15 words. Do not invent evidence.`,
+      dna: `You are an objective, sharp, independent social media discourse analyst. Analyze the post deeply and extract its PostDNA. Return ONLY valid JSON: {"emotion_index":0,"dominant_tone":"","argument_type":"","source_score":0,"intent_index":0,"primary_intent":"","one_line_verdict":""} Rules: emotion_index integer 0-100, source_score 0-10, intent_index integer 0-100 representing confidence in the inferred primary intent (not certainty about the author's mind), dominant_tone 1-3 words English, argument_type 1-4 words, primary_intent max 5 words, one_line_verdict max 9 words. Do not invent evidence.`,
       blind: `You are a non-partisan critical analyst. Find blind spots. Return ONLY valid JSON: {"blind_spots":["","",""],"counter_perspective":"","reply_draft":""} Rules: Exactly 3 blind spots, each 6-11 words English, counter 10-18 words, reply 12-25 words. Never invent stats.`
     };
   } else {
     return {
-      dna: `You are an objective, sharp, independent social media discourse analyst. Analyze the post deeply and extract its PostDNA. Return ONLY valid JSON: {"emotion_index":0,"dominant_tone":"","argument_type":"","source_score":0,"primary_intent":"","one_line_verdict":""} Rules: emotion_index integer 0-100. dominant_tone natural Arabic 1-3 words. argument_type precise Arabic 1-4 words. source_score 0-10. primary_intent max 5 Arabic words. one_line_verdict max 15 Arabic words. Do not invent evidence.`,
+      dna: `You are an objective, sharp, independent social media discourse analyst. Analyze the post deeply and extract its PostDNA. Return ONLY valid JSON: {"emotion_index":0,"dominant_tone":"","argument_type":"","source_score":0,"intent_index":0,"primary_intent":"","one_line_verdict":""} Rules: emotion_index integer 0-100. source_score 0-10. intent_index integer 0-100 representing confidence in the inferred primary intent (not certainty about the author's mind). dominant_tone natural Arabic 1-3 words. argument_type precise Arabic 1-4 words. primary_intent max 5 Arabic words. one_line_verdict max 9 Arabic words. Do not invent evidence.`,
       blind: `You are a non-partisan critical analyst. Find blind spots. Return ONLY valid JSON: {"blind_spots":["","",""],"counter_perspective":"","reply_draft":""} Rules: Exactly 3 distinct blind spots. Each 6-11 Arabic words. counter_perspective 10-18 words. reply_draft 12-25 words. Never invent statistics.`
     };
   }
@@ -745,53 +938,31 @@ function validate(data){
   return data;
 }
 
-function addMetric(label, value, description){
-  const card = document.createElement("div");
-  card.className = "metric";
-  const small = document.createElement("small");
-  small.textContent = label;
-  const strong = document.createElement("strong");
-  strong.textContent = value ?? "—";
-  const p = document.createElement("p");
-  p.textContent = description;
-  card.append(small, strong, p);
-  document.getElementById("metrics").appendChild(card);
-}
-
 function displayResults(data, author, text){
   const p = data.postdna;
   const b = data.blindspot;
-  document.getElementById("resultAuthor").textContent = author;
-  document.getElementById("resultText").textContent = text;
-
-  const resultImage = document.getElementById("resultImage");
-  if(imageData){
-    resultImage.src = imageData;
-    resultImage.classList.remove("hidden");
+  const verdict = p.one_line_verdict || (currentLang === 'ar' ? 'المنشور يحتاج إلى تدقيق' : 'This post needs review');
+  document.getElementById("smartVerdict").textContent = verdict;
+  document.getElementById("resultEmotion").textContent = p.emotion_index + "%";
+  document.getElementById("resultSource").textContent = p.source_score + "/10";
+  const intentScore = validNum(p.intent_index,0,100) ? Number(p.intent_index) : null;
+  document.getElementById("resultIntent").textContent = intentScore === null ? "—" : intentScore + "%";
+  document.getElementById("emotionBar").style.width = Number(p.emotion_index) + "%";
+  document.getElementById("sourceBar").style.width = (Number(p.source_score)*10) + "%";
+  document.getElementById("intentBar").style.width = (intentScore ?? 0) + "%";
+  const avatar = document.getElementById("resultAvatar");
+  const placeholder = document.getElementById("avatarPlaceholder");
+  if(croppedProfileData){
+    avatar.src = croppedProfileData;
+    avatar.classList.remove("hidden");
+    placeholder.classList.add("hidden");
   } else {
-    resultImage.classList.add("hidden");
+    avatar.removeAttribute("src");
+    avatar.classList.add("hidden");
+    placeholder.classList.remove("hidden");
   }
-
-  const metrics = document.getElementById("metrics");
-  metrics.innerHTML = "";
-
-  addMetric(t('m_emotion'), p.emotion_index + "%", t('m_emotion_d'));
-  addMetric(t('m_tone'), p.dominant_tone, t('m_tone_d'));
-  addMetric(t('m_arg'), p.argument_type, t('m_arg_d'));
-  addMetric(t('m_source'), p.source_score + "/10", t('m_source_d'));
-  addMetric(t('m_intent'), p.primary_intent, t('m_intent_d'));
-  addMetric(t('m_verdict'), p.one_line_verdict, t('m_verdict_d'));
-
-  const list = document.getElementById("blindSpots");
-  list.innerHTML = "";
-  b.blind_spots.forEach(item => {
-    const li = document.createElement("li");
-    li.textContent = item;
-    list.appendChild(li);
-  });
-
-  document.getElementById("counterPerspective").textContent = b.counter_perspective;
-  document.getElementById("replyDraft").textContent = b.reply_draft;
+  document.getElementById("logicalReply").textContent = b.reply_draft || b.counter_perspective || "";
+  document.getElementById("copyReplyLabel").textContent = t('copy_reply');
   document.getElementById("results").classList.remove("hidden");
   document.getElementById("results").scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -812,6 +983,12 @@ document.getElementById("analyzeBtn").onclick = async () => {
     document.getElementById("analysisStatus").textContent = t('enter_text');
     return;
   }
+  if(imageData && !croppedProfileData){
+    document.getElementById("cropStatus").textContent = t('crop_required');
+    cropPanel.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  document.getElementById("results").classList.add("hidden");
 
   const button = document.getElementById("analyzeBtn");
   const status = document.getElementById("analysisStatus");
@@ -838,7 +1015,11 @@ document.getElementById("analyzeBtn").onclick = async () => {
 
 function clearImage(){
   imageData = null;
+  croppedProfileData = null;
   imageInput.value = "";
+  cropPanel.classList.add("hidden");
+  cropSource.removeAttribute("src");
+  document.getElementById("cropStatus").textContent = t('crop_wait');
   preview.src = "";
   preview.classList.add("hidden");
   document.getElementById("uploadIcon").classList.remove("hidden");
@@ -862,69 +1043,21 @@ document.getElementById("newBtn").onclick = () => {
   window.scrollTo({top:0, behavior:"smooth"});
 };
 
-// ============================================================
-// القسم 15: تصدير PNG
-// ============================================================
-
-document.getElementById("exportBtn").onclick = () => {
-  const p = document.getElementById("resultText").textContent;
-  const author = document.getElementById("resultAuthor").textContent;
-  const canvas = document.createElement("canvas");
-  const ctx = canvas.getContext("2d");
-  canvas.width = 1080;
-  canvas.height = 1450;
-  ctx.fillStyle = "#080d17";
-  ctx.fillRect(0, 0, 1080, 1450);
-  ctx.strokeStyle = "#65e8ed";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(25, 25, 1030, 1400);
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#65e8ed";
-  ctx.font = "bold 38px Arial";
-  ctx.fillText("UNFOLDR LAB", 540, 95);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "bold 29px Arial";
-  ctx.fillText("POST INTELLIGENCE REPORT", 540, 145);
-  ctx.fillStyle = "#f1f5f9";
-  ctx.font = "bold 26px Arial";
-  ctx.fillText(author, 540, 225);
-  ctx.font = "24px Arial";
-  const words = p.split(/\s+/);
-  let line = "", y = 285;
-  ctx.textAlign = "right";
-  words.forEach(word => {
-    const test = line ? line + " " + word : word;
-    if(ctx.measureText(test).width > 850){
-      ctx.fillText(line, 970, y);
-      line = word;
-      y += 42;
-    } else line = test;
-  });
-  if(line) ctx.fillText(line, 970, y);
-  y += 100;
-  const values = [...document.querySelectorAll("#metrics .metric")];
-  values.forEach(card => {
-    if(y > 1260) return;
-    ctx.textAlign = "right";
-    ctx.fillStyle = "#65e8ed";
-    ctx.font = "bold 25px Arial";
-    ctx.fillText(card.querySelector("small").textContent, 970, y);
-    y += 35;
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "22px Arial";
-    ctx.fillText(card.querySelector("strong").textContent, 970, y);
-    y += 55;
-  });
-  ctx.textAlign = "center";
-  ctx.fillStyle = "#91a1b7";
-  ctx.font = "18px Arial";
-  ctx.fillText("SEE BEYOND THE POST", 540, 1370);
-  const link = document.createElement("a");
-  link.download = "UNFOLDR-REPORT.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
-};
+document.getElementById("copyReply").addEventListener("click", async () => {
+  const reply = document.getElementById("logicalReply").textContent.trim();
+  if(!reply) return;
+  try{
+    await navigator.clipboard.writeText(reply);
+  }catch(error){
+    const helper = document.createElement("textarea");
+    helper.value = reply; document.body.appendChild(helper); helper.select();
+    document.execCommand("copy"); helper.remove();
+  }
+  const label = document.getElementById("copyReplyLabel");
+  label.textContent = t('copied_reply');
+  setTimeout(() => label.textContent = t('copy_reply'), 1800);
+});
 
 </script>
 </body>
-</html>
+     </html>
