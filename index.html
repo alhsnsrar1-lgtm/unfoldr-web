@@ -612,42 +612,76 @@ const translations = {
 };
 
 // ============================================================
-// القسم 6: نظام اللغة - لا تعدل هنا إلا إذا تعرف وش تسوي
-// يقرأ لغة الجهاز: ar = عربي، غيرها = إنجليزي
+
+// ============================================================
+// القسم 6: نظام اللغة — النسخة المصححة
 // ============================================================
 
-let currentLang = localStorage.getItem('unfoldr_lang') || ((navigator.language || 'ar').startsWith('ar') ? 'ar' : 'en');
+let currentLang = localStorage.getItem('unfoldr_lang') ||
+  ((navigator.language || 'ar').toLowerCase().startsWith('ar') ? 'ar' : 'en');
 
-function t(k){
-  return translations[currentLang][k] || translations['ar'][k] || k;
+function t(k) {
+  return translations[currentLang]?.[k] ??
+         translations.ar[k] ??
+         k;
 }
 
-function applyLang(lang){
+function applyLang(lang) {
+  if (!translations[lang]) return;
+
   currentLang = lang;
-  localStorage.setItem('unfoldr_lang', lang);
+
+  try {
+    localStorage.setItem('unfoldr_lang', lang);
+  } catch (e) {
+    console.warn('Language preference could not be saved.');
+  }
+
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+
   document.body.classList.toggle('en', lang === 'en');
 
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
-    if(translations[lang][key]) el.textContent = translations[lang][key];
+
+    if (translations[lang][key] !== undefined) {
+      el.textContent = translations[lang][key];
+    }
   });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
     const key = el.getAttribute('data-i18n-placeholder');
-    if(translations[lang][key]) el.placeholder = translations[lang][key];
+
+    if (translations[lang][key] !== undefined) {
+      el.placeholder = translations[lang][key];
+    }
   });
 
-  document.getElementById('langBtn').textContent = lang === 'ar' ? 'EN' : 'عربي';
+  const langBtn = document.getElementById('langBtn');
+
+  if (langBtn) {
+    langBtn.textContent = lang === 'ar' ? 'EN' : 'عربي';
+  }
+
+  const navUser = document.getElementById('navUser');
+
+  if (navUser) {
+    navUser.textContent = auth?.currentUser
+      ? t('authorized')
+      : t('secure_access');
+  }
 }
 
-document.getElementById('langBtn').onclick = () => {
-  applyLang(currentLang === 'ar' ? 'en' : 'ar');
-  location.reload();
-};
+// تبديل اللغة بدون إعادة تحميل الصفحة
+document.getElementById('langBtn').addEventListener('click', () => {
+  const newLang = currentLang === 'ar' ? 'en' : 'ar';
+  applyLang(newLang);
+});
 
+// تطبيق اللغة عند فتح التطبيق
 applyLang(currentLang);
+
 
 // ============================================================
 // القسم 7: Firebase - حط مفتاحك الحقيقي هنا فقط
