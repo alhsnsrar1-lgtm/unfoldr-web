@@ -1938,19 +1938,8 @@ document.getElementById("logoutBtn").onclick =
   };
 
 
-try{
-
-  await getRedirectResult(auth);
-
-}catch(error){
-
-  showLogin(
-    authError(error)
-  );
-
-}
-
-
+// ابدأ مراقبة الجلسة المحفوظة فورًا؛ لا تجعل فحص نتيجة التحويل
+// يؤخر فتح التطبيق أو ظهور المستخدم المسجل مسبقًا.
 onAuthStateChanged(
   auth,
   user => {
@@ -1963,6 +1952,18 @@ onAuthStateChanged(
 
   }
 );
+
+// فحص تسجيل الدخول عبر Redirect يستمر في الخلفية دون حجب واجهة التطبيق.
+getRedirectResult(auth).catch(error => {
+
+  // لا تستبدل واجهة المختبر برسالة دخول إذا كانت هناك جلسة صالحة.
+  if(!auth.currentUser){
+    showLogin(
+      authError(error)
+    );
+  }
+
+});
 
 
 // ============================================================
