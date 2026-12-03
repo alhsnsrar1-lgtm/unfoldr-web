@@ -498,6 +498,13 @@ body.en .blind-list{
   font-size:13px;
 }
 .app-menu-link:hover{background:#65e8ed12}
+.app-menu-logout{
+  color:#ffb1c1;
+  font-family:inherit;
+  cursor:pointer;
+}
+.app-menu-logout span:first-child{color:#ff9caf}
+.app-menu-logout:hover{background:#ff8cae12}
 .app-menu-link span:first-child{
   width:22px;
   text-align:center;
@@ -1028,12 +1035,6 @@ footer{
 
 <section id="labScreen" class="hidden">
 
-  <div class="user-bar" style="justify-content:flex-end">
-    <button class="btn btn-danger" id="logoutBtn" data-i18n="logout">
-      تسجيل الخروج
-    </button>
-  </div>
-
   <div class="panel">
 
     <div class="section-head">
@@ -1383,9 +1384,9 @@ footer{
       <span data-i18n="contact_support">تواصل مع الدعم</span>
     </a>
 
-    <button type="button" class="app-menu-link" id="appMenuLogoutBtn" style="color:#ffb1c1">
+    <button type="button" class="app-menu-link app-menu-logout" id="logoutBtn" data-i18n="logout">
       <span>↪</span>
-      <span data-i18n="logout">تسجيل الخروج</span>
+      <span>تسجيل الخروج</span>
     </button>
   </div>
 </div>
@@ -1895,10 +1896,6 @@ document.getElementById("logoutBtn").onclick =
     }
 
   };
-
-// زر تسجيل الخروج في القائمة السفلية يستخدم نفس وظيفة الزر الأصلي.
-document.getElementById("appMenuLogoutBtn").onclick =
-  document.getElementById("logoutBtn").onclick;
 
 
 try{
