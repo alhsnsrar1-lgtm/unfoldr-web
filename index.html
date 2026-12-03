@@ -87,72 +87,6 @@ nav{
   gap:12px
 }
 
-.account-menu-wrap{
-  position:relative;
-}
-
-.account-menu-btn{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  background:#101a2a;
-  border:1px solid var(--line);
-  color:var(--cyan);
-  border-radius:20px;
-  padding:8px 13px;
-  font-size:12px;
-  font-weight:700;
-}
-
-.account-menu-btn .menu-arrow{
-  font-size:10px;
-  transition:transform .2s ease;
-}
-
-.account-menu-btn[aria-expanded="true"] .menu-arrow{
-  transform:rotate(180deg);
-}
-
-.account-dropdown{
-  position:absolute;
-  z-index:50;
-  top:calc(100% + 12px);
-  right:0;
-  width:min(290px, calc(100vw - 32px));
-  padding:16px;
-  border:1px solid rgba(101,232,237,.35);
-  border-radius:18px;
-  background:linear-gradient(145deg,#14243a,#091321);
-  box-shadow:0 18px 50px #0009,0 0 22px #65e8ed16;
-}
-
-body[dir="rtl"] .account-dropdown{right:auto;left:0}
-
-.account-dropdown-label{
-  color:var(--muted);
-  font-size:11px;
-  margin-bottom:9px;
-}
-
-.account-dropdown .user-email{
-  display:block;
-  padding:10px 11px;
-  border:1px solid var(--line);
-  border-radius:11px;
-  background:#07101d;
-  line-height:1.7;
-  margin-bottom:13px;
-}
-
-.account-dropdown .btn{
-  width:100%;
-}
-
-@media(max-width:420px){
-  .account-menu-btn{padding:7px 10px;font-size:11px}
-  .account-dropdown{right:auto;left:0}
-}
-
 .lang-btn{
   background:#101a2a;
   border:1px solid var(--line);
@@ -492,10 +426,86 @@ body.en .blind-list{
   font-size:13px
 }
 
+.user-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:18px;
+  flex-wrap:wrap
+}
+
 .user-email{
   color:var(--cyan);
   font-size:12px;
   overflow-wrap:anywhere
+}
+
+
+/* قائمة التطبيق السفلية */
+.app-menu-wrap{
+  position:fixed;
+  z-index:9999;
+  right:18px;
+  bottom:18px;
+  direction:rtl;
+}
+.app-menu-toggle{
+  width:54px;
+  height:54px;
+  border-radius:50%;
+  border:1px solid #65e8ed88;
+  color:var(--cyan);
+  background:linear-gradient(145deg,#17364d,#101a2a);
+  box-shadow:0 8px 28px #0009,0 0 18px #65e8ed33;
+  font-size:25px;
+}
+.app-menu-panel{
+  display:none;
+  position:absolute;
+  right:0;
+  bottom:64px;
+  width:min(290px,calc(100vw - 36px));
+  padding:15px;
+  border:1px solid var(--line);
+  border-radius:18px;
+  background:linear-gradient(145deg,#14243a,#080f1b);
+  box-shadow:0 18px 55px #000b;
+}
+.app-menu-panel.open{display:block}
+.app-menu-account{
+  padding:8px 5px 13px;
+  margin-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.app-menu-caption{
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:7px;
+}
+.app-menu-link{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  padding:12px 10px;
+  border:0;
+  border-radius:11px;
+  background:transparent;
+  color:var(--white);
+  text-decoration:none;
+  text-align:right;
+  font-size:13px;
+}
+.app-menu-link:hover{background:#65e8ed12}
+.app-menu-link span:first-child{
+  width:22px;
+  text-align:center;
+  color:var(--cyan);
+  font-size:17px;
+}
+@media(min-width:700px){
+  .app-menu-wrap{right:26px;bottom:24px}
 }
 
 footer{
@@ -966,28 +976,6 @@ footer{
   <div class="nav-right">
     <button class="lang-btn" id="langBtn">EN</button>
     <div class="nav-user" id="navUser">SECURE ACCESS</div>
-
-    <div class="account-menu-wrap hidden" id="accountMenuWrap">
-      <button
-        type="button"
-        class="account-menu-btn"
-        id="accountMenuBtn"
-        aria-expanded="false"
-        aria-controls="accountDropdown">
-        <span data-i18n="account_menu">حسابي</span>
-        <span class="menu-arrow">▾</span>
-      </button>
-
-      <div class="account-dropdown hidden" id="accountDropdown">
-        <div class="account-dropdown-label" data-i18n="registered">
-          الحساب المسجل
-        </div>
-        <div class="user-email" id="userEmail"></div>
-        <button class="btn btn-danger" id="logoutBtn" data-i18n="logout">
-          تسجيل الخروج
-        </button>
-      </div>
-    </div>
   </div>
 </nav>
 
@@ -1039,6 +1027,12 @@ footer{
 </section>
 
 <section id="labScreen" class="hidden">
+
+  <div class="user-bar" style="justify-content:flex-end">
+    <button class="btn btn-danger" id="logoutBtn" data-i18n="logout">
+      تسجيل الخروج
+    </button>
+  </div>
 
   <div class="panel">
 
@@ -1367,13 +1361,65 @@ footer{
 
 </section>
 
-<footer>
-  UNFOLDR — SEE BEYOND THE POST
-</footer>
+
+<!-- قائمة التطبيق: البريد هو نفس userEmail المستخدم في Firebase -->
+<div class="app-menu-wrap" id="appMenuWrap">
+  <button type="button" class="app-menu-toggle" id="appMenuToggle"
+          aria-label="فتح القائمة" aria-expanded="false">☰</button>
+
+  <div class="app-menu-panel" id="appMenuPanel">
+    <div class="app-menu-account">
+      <div class="app-menu-caption" data-i18n="registered">الحساب المسجل</div>
+      <div class="user-email" id="userEmail"></div>
+    </div>
+
+    <a class="app-menu-link" id="privacyPolicyLink" href="#">
+      <span>◇</span>
+      <span data-i18n="privacy_policy">سياسة الخصوصية</span>
+    </a>
+
+    <a class="app-menu-link" href="mailto:support@unfoldr.net">
+      <span>✉</span>
+      <span data-i18n="contact_support">تواصل مع الدعم</span>
+    </a>
+  </div>
+</div>
+
+
 
 </div>
 
 <script type="module">
+
+// ============================================================
+// قائمة التطبيق وروابطها
+// عند تجهيز سياسة الخصوصية، ضع الرابط داخل المتغير فقط.
+// ============================================================
+
+const PRIVACY_POLICY_URL = "";
+
+const appMenuToggle = document.getElementById("appMenuToggle");
+const appMenuPanel = document.getElementById("appMenuPanel");
+const privacyPolicyLink = document.getElementById("privacyPolicyLink");
+
+appMenuToggle.addEventListener("click", () => {
+  const isOpen = appMenuPanel.classList.toggle("open");
+  appMenuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+document.addEventListener("click", (event) => {
+  if (!event.target.closest("#appMenuWrap")) {
+    appMenuPanel.classList.remove("open");
+    appMenuToggle.setAttribute("aria-expanded", "false");
+  }
+});
+
+privacyPolicyLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  if (PRIVACY_POLICY_URL.trim()) {
+    window.open(PRIVACY_POLICY_URL, "_blank", "noopener,noreferrer");
+  }
+});
 
 // ============================================================
 // القسم 5: قاموس اللغة
@@ -1390,7 +1436,8 @@ const translations = {
     secure: "اتصال آمن ومصادقة موثوقة",
     no_guest: "لا يوجد دخول كضيف. يجب تسجيل الدخول للوصول إلى خدمات UNFOLDR.",
     registered: "الحساب المسجل",
-    account_menu: "حسابي",
+    privacy_policy: "سياسة الخصوصية",
+    contact_support: "تواصل مع الدعم",
     logout: "تسجيل الخروج",
     lab_title: "مختبر تحليل المنشورات",
     author_label: "صاحب المنشور / الحساب",
@@ -1472,7 +1519,8 @@ const translations = {
     secure: "Secure connection and trusted authentication",
     no_guest: "No guest access. You must login to access UNFOLDR services.",
     registered: "Registered Account",
-    account_menu: "Account",
+    privacy_policy: "Privacy Policy",
+    contact_support: "Contact Support",
     logout: "Logout",
     lab_title: "Post Analysis Lab",
     author_label: "Post Author / Account",
@@ -1741,9 +1789,6 @@ function showLogin(message = ""){
 
   loginScreen.classList.remove("hidden");
   labScreen.classList.add("hidden");
-  document.getElementById("accountMenuWrap").classList.add("hidden");
-  document.getElementById("accountDropdown").classList.add("hidden");
-  document.getElementById("accountMenuBtn").setAttribute("aria-expanded", "false");
 
   document.getElementById("navUser").textContent =
     t("secure_access");
@@ -1756,12 +1801,10 @@ function showLab(user){
 
   loginScreen.classList.add("hidden");
   labScreen.classList.remove("hidden");
-  document.getElementById("accountMenuWrap").classList.remove("hidden");
 
   document.getElementById("navUser").textContent =
     t("authorized");
 
-  // نستخدم نفس عنصر userEmail داخل القائمة؛ لا ننشئ نسخة ثانية.
   document.getElementById("userEmail").textContent =
     user.email || t("verified");
 }
@@ -1825,50 +1868,6 @@ document.getElementById("googleBtn").onclick =
 
 document.getElementById("appleBtn").onclick =
   () => startLogin(appleProvider);
-
-
-const accountMenuBtn =
-  document.getElementById("accountMenuBtn");
-
-const accountDropdown =
-  document.getElementById("accountDropdown");
-
-accountMenuBtn.addEventListener("click", () => {
-
-  const isOpening =
-    accountDropdown.classList.contains("hidden");
-
-  accountDropdown.classList.toggle("hidden", !isOpening);
-  accountMenuBtn.setAttribute(
-    "aria-expanded",
-    isOpening ? "true" : "false"
-  );
-
-});
-
-document.addEventListener("click", event => {
-
-  const menuWrap =
-    document.getElementById("accountMenuWrap");
-
-  if(
-    !menuWrap.contains(event.target) &&
-    !accountDropdown.classList.contains("hidden")
-  ){
-    accountDropdown.classList.add("hidden");
-    accountMenuBtn.setAttribute("aria-expanded", "false");
-  }
-
-});
-
-document.addEventListener("keydown", event => {
-
-  if(event.key === "Escape"){
-    accountDropdown.classList.add("hidden");
-    accountMenuBtn.setAttribute("aria-expanded", "false");
-  }
-
-});
 
 
 document.getElementById("logoutBtn").onclick =
