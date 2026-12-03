@@ -970,10 +970,50 @@ footer{
   .smart-avatar-wrap{width:116px;height:116px}
   .crop-stage{height:245px}
 }
+
+/* شاشة افتتاحية: تختفي تلقائياً عندما يغيّر كود المصادقة الشاشة الظاهرة */
+.startup-splash{
+  position:fixed;
+  inset:0;
+  z-index:20000;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  background:
+    radial-gradient(ellipse at 50% 38%,#19374c 0,transparent 42%),
+    #070b14;
+  color:var(--white);
+}
+.startup-brand{
+  font:700 34px 'Space Grotesk',sans-serif;
+  letter-spacing:4px;
+}
+.startup-brand span{color:var(--cyan)}
+.startup-caption{
+  color:var(--muted);
+  font:10px 'Space Grotesk',sans-serif;
+  letter-spacing:3px;
+}
+.startup-spinner{
+  width:25px;height:25px;margin-top:18px;
+  border:2px solid #65e8ed33;
+  border-top-color:var(--cyan);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+body:has(#loginScreen:not(.hidden)) .startup-splash,
+body:has(#labScreen:not(.hidden)) .startup-splash{display:none}
 </style>
 </head>
 
 <body>
+<div class="startup-splash" aria-label="UNFOLDR loading">
+  <div class="startup-brand">UNFOL<span>DR</span></div>
+  <div class="startup-caption">INTELLIGENCE LAB</div>
+  <div class="startup-spinner" aria-hidden="true"></div>
+</div>
 <div class="shell">
 
 <nav>
@@ -986,7 +1026,7 @@ footer{
   </div>
 </nav>
 
-<section id="loginScreen" class="login-wrap">
+<section id="loginScreen" class="login-wrap hidden">
   <div class="panel">
     <div class="login-logo">U</div>
 
@@ -1051,7 +1091,7 @@ footer{
 
       <div>
 
-        <div class="field hidden">
+        <div class="field">
           <label class="field-label" for="author" data-i18n="author_label">
             صاحب المنشور / الحساب
           </label>
