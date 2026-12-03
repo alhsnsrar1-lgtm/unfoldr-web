@@ -1382,6 +1382,11 @@ footer{
       <span>✉</span>
       <span data-i18n="contact_support">تواصل مع الدعم</span>
     </a>
+
+    <button type="button" class="app-menu-link" id="appMenuLogoutBtn" style="color:#ffb1c1">
+      <span>↪</span>
+      <span data-i18n="logout">تسجيل الخروج</span>
+    </button>
   </div>
 </div>
 
@@ -1890,6 +1895,10 @@ document.getElementById("logoutBtn").onclick =
     }
 
   };
+
+// زر تسجيل الخروج في القائمة السفلية يستخدم نفس وظيفة الزر الأصلي.
+document.getElementById("appMenuLogoutBtn").onclick =
+  document.getElementById("logoutBtn").onclick;
 
 
 try{
