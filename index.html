@@ -87,6 +87,72 @@ nav{
   gap:12px
 }
 
+.account-menu-wrap{
+  position:relative;
+}
+
+.account-menu-btn{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#101a2a;
+  border:1px solid var(--line);
+  color:var(--cyan);
+  border-radius:20px;
+  padding:8px 13px;
+  font-size:12px;
+  font-weight:700;
+}
+
+.account-menu-btn .menu-arrow{
+  font-size:10px;
+  transition:transform .2s ease;
+}
+
+.account-menu-btn[aria-expanded="true"] .menu-arrow{
+  transform:rotate(180deg);
+}
+
+.account-dropdown{
+  position:absolute;
+  z-index:50;
+  top:calc(100% + 12px);
+  right:0;
+  width:min(290px, calc(100vw - 32px));
+  padding:16px;
+  border:1px solid rgba(101,232,237,.35);
+  border-radius:18px;
+  background:linear-gradient(145deg,#14243a,#091321);
+  box-shadow:0 18px 50px #0009,0 0 22px #65e8ed16;
+}
+
+body[dir="rtl"] .account-dropdown{right:auto;left:0}
+
+.account-dropdown-label{
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:9px;
+}
+
+.account-dropdown .user-email{
+  display:block;
+  padding:10px 11px;
+  border:1px solid var(--line);
+  border-radius:11px;
+  background:#07101d;
+  line-height:1.7;
+  margin-bottom:13px;
+}
+
+.account-dropdown .btn{
+  width:100%;
+}
+
+@media(max-width:420px){
+  .account-menu-btn{padding:7px 10px;font-size:11px}
+  .account-dropdown{right:auto;left:0}
+}
+
 .lang-btn{
   background:#101a2a;
   border:1px solid var(--line);
@@ -424,15 +490,6 @@ body.en .blind-list{
   padding:14px;
   border-radius:12px;
   font-size:13px
-}
-
-.user-bar{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-bottom:18px;
-  flex-wrap:wrap
 }
 
 .user-email{
@@ -909,6 +966,28 @@ footer{
   <div class="nav-right">
     <button class="lang-btn" id="langBtn">EN</button>
     <div class="nav-user" id="navUser">SECURE ACCESS</div>
+
+    <div class="account-menu-wrap hidden" id="accountMenuWrap">
+      <button
+        type="button"
+        class="account-menu-btn"
+        id="accountMenuBtn"
+        aria-expanded="false"
+        aria-controls="accountDropdown">
+        <span data-i18n="account_menu">حسابي</span>
+        <span class="menu-arrow">▾</span>
+      </button>
+
+      <div class="account-dropdown hidden" id="accountDropdown">
+        <div class="account-dropdown-label" data-i18n="registered">
+          الحساب المسجل
+        </div>
+        <div class="user-email" id="userEmail"></div>
+        <button class="btn btn-danger" id="logoutBtn" data-i18n="logout">
+          تسجيل الخروج
+        </button>
+      </div>
+    </div>
   </div>
 </nav>
 
@@ -960,20 +1039,6 @@ footer{
 </section>
 
 <section id="labScreen" class="hidden">
-
-  <div class="user-bar">
-    <div>
-      <div style="font-size:12px;color:var(--muted)" data-i18n="registered">
-        الحساب المسجل
-      </div>
-
-      <div class="user-email" id="userEmail"></div>
-    </div>
-
-    <button class="btn btn-danger" id="logoutBtn" data-i18n="logout">
-      تسجيل الخروج
-    </button>
-  </div>
 
   <div class="panel">
 
@@ -1325,6 +1390,7 @@ const translations = {
     secure: "اتصال آمن ومصادقة موثوقة",
     no_guest: "لا يوجد دخول كضيف. يجب تسجيل الدخول للوصول إلى خدمات UNFOLDR.",
     registered: "الحساب المسجل",
+    account_menu: "حسابي",
     logout: "تسجيل الخروج",
     lab_title: "مختبر تحليل المنشورات",
     author_label: "صاحب المنشور / الحساب",
@@ -1406,6 +1472,7 @@ const translations = {
     secure: "Secure connection and trusted authentication",
     no_guest: "No guest access. You must login to access UNFOLDR services.",
     registered: "Registered Account",
+    account_menu: "Account",
     logout: "Logout",
     lab_title: "Post Analysis Lab",
     author_label: "Post Author / Account",
@@ -1674,6 +1741,9 @@ function showLogin(message = ""){
 
   loginScreen.classList.remove("hidden");
   labScreen.classList.add("hidden");
+  document.getElementById("accountMenuWrap").classList.add("hidden");
+  document.getElementById("accountDropdown").classList.add("hidden");
+  document.getElementById("accountMenuBtn").setAttribute("aria-expanded", "false");
 
   document.getElementById("navUser").textContent =
     t("secure_access");
@@ -1686,10 +1756,12 @@ function showLab(user){
 
   loginScreen.classList.add("hidden");
   labScreen.classList.remove("hidden");
+  document.getElementById("accountMenuWrap").classList.remove("hidden");
 
   document.getElementById("navUser").textContent =
     t("authorized");
 
+  // نستخدم نفس عنصر userEmail داخل القائمة؛ لا ننشئ نسخة ثانية.
   document.getElementById("userEmail").textContent =
     user.email || t("verified");
 }
@@ -1753,6 +1825,50 @@ document.getElementById("googleBtn").onclick =
 
 document.getElementById("appleBtn").onclick =
   () => startLogin(appleProvider);
+
+
+const accountMenuBtn =
+  document.getElementById("accountMenuBtn");
+
+const accountDropdown =
+  document.getElementById("accountDropdown");
+
+accountMenuBtn.addEventListener("click", () => {
+
+  const isOpening =
+    accountDropdown.classList.contains("hidden");
+
+  accountDropdown.classList.toggle("hidden", !isOpening);
+  accountMenuBtn.setAttribute(
+    "aria-expanded",
+    isOpening ? "true" : "false"
+  );
+
+});
+
+document.addEventListener("click", event => {
+
+  const menuWrap =
+    document.getElementById("accountMenuWrap");
+
+  if(
+    !menuWrap.contains(event.target) &&
+    !accountDropdown.classList.contains("hidden")
+  ){
+    accountDropdown.classList.add("hidden");
+    accountMenuBtn.setAttribute("aria-expanded", "false");
+  }
+
+});
+
+document.addEventListener("keydown", event => {
+
+  if(event.key === "Escape"){
+    accountDropdown.classList.add("hidden");
+    accountMenuBtn.setAttribute("aria-expanded", "false");
+  }
+
+});
 
 
 document.getElementById("logoutBtn").onclick =
