@@ -104,6 +104,62 @@ nav{
   padding:25px;
   box-shadow:0 24px 80px #0005;
 }
+  /* UNFOLDR DAILY USAGE */
+.usage-card{
+  margin:0 0 22px;
+  padding:16px;
+  border:1px solid #65e8ed44;
+  border-radius:17px;
+  background:linear-gradient(120deg,#10283b,#101a2a);
+}
+
+.usage-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:13px;
+}
+
+.usage-title{
+  font-size:13px;
+  font-weight:800;
+  color:#eafaff;
+}
+
+.usage-count{
+  color:var(--cyan);
+  font:700 13px 'Space Grotesk';
+  direction:ltr;
+}
+
+.usage-bar{
+  height:8px;
+  border-radius:20px;
+  overflow:hidden;
+  background:#07111f;
+}
+
+.usage-bar-fill{
+  height:100%;
+  width:0%;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--cyan),var(--mint));
+  transition:width .4s ease;
+}
+
+.usage-bottom{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:11px;
+  font-size:11px;
+  color:var(--muted);
+}
+
+.usage-bottom strong{
+  color:var(--mint);
+}
 
 .login-wrap{
   max-width:510px;
@@ -1074,6 +1130,44 @@ body:has(#labScreen:not(.hidden)) .startup-splash{display:none}
 </section>
 
 <section id="labScreen" class="hidden">
+  <div class="section-head">
+    <div class="usage-card" id="usageCard">
+
+  <div class="usage-top">
+    <span class="usage-title" data-i18n="usage_title">
+      استهلاكك اليومي
+    </span>
+
+    <span class="usage-count" id="usageCount">
+      0 / 5
+    </span>
+  </div>
+
+  <div class="usage-bar">
+    <div
+      class="usage-bar-fill"
+      id="usageBarFill">
+    </div>
+  </div>
+
+  <div class="usage-bottom">
+    <span>
+      <span data-i18n="usage_remaining">المتبقي</span>:
+      <strong id="usageRemaining">5</strong>
+    </span>
+
+    <span data-i18n="usage_daily">
+      تحليلات مجانية يومياً
+    </span>
+  </div>
+
+  <div
+    id="usageStatus"
+    class="small-note"
+    style="margin-top:8px">
+  </div>
+
+    </div>
 
   <div class="panel">
 
@@ -1554,6 +1648,11 @@ const translations = {
     err_cred: "تعذر التحقق من بيانات الدخول.",
     err_net: "تحقق من اتصال الإنترنت.",
     err_generic: "تعذر تسجيل الدخول: "
+    usage_title: "استهلاكك اليومي",
+usage_remaining: "المتبقي",
+usage_daily: "تحليلات مجانية يومياً",
+usage_loading: "جارٍ تحديث الاستخدام...",
+usage_error: "تعذر تحديث عداد الاستخدام.",
   },
 
   en: {
@@ -1637,6 +1736,11 @@ const translations = {
     err_cred: "Could not verify login credentials.",
     err_net: "Check your internet connection.",
     err_generic: "Could not login: "
+  usage_title: "Daily Usage",
+usage_remaining: "Remaining",
+usage_daily: "Free analyses per day",
+usage_loading: "Updating usage...",
+usage_error: "Could not update usage.",
   }
 };
 
@@ -1842,6 +1946,90 @@ function showLogin(message = ""){
   loginStatus.textContent = message;
 }
 
+  // ============================================================
+// UNFOLDR DAILY USAGE COUNTER
+// ============================================================
+
+function updateUsage(usage){
+
+  if(!usage) return;
+
+  const limit = Number(usage.free_limit);
+  const used = Number(usage.free_used);
+  const remaining = Number(usage.free_remaining);
+
+  if(
+    !Number.isFinite(limit) ||
+    !Number.isFinite(used) ||
+    !Number.isFinite(remaining)
+  ) return;
+
+  const safeLimit = Math.max(0, limit);
+  const safeUsed = Math.max(0, used);
+  const safeRemaining = Math.max(0, remaining);
+
+  document.getElementById("usageCount").textContent =
+    safeUsed + " / " + safeLimit;
+
+  document.getElementById("usageRemaining").textContent =
+    safeRemaining;
+
+  const percentage = safeLimit > 0
+    ? Math.min(100, (safeUsed / safeLimit) * 100)
+    : 100;
+
+  document.getElementById("usageBarFill").style.width =
+    percentage + "%";
+
+  document.getElementById("usageStatus").textContent = "";
+}
+
+
+async function refreshUsage(){
+
+  if(!auth.currentUser) return;
+
+  const status =
+    document.getElementById("usageStatus");
+
+  status.textContent = t("usage_loading");
+
+  try{
+
+    const token =
+      await auth.currentUser.getIdToken();
+
+    const response = await fetch(
+      "https://api.unfoldr.net/api/usage",
+      {
+        method:"GET",
+        headers:{
+          "Authorization":"Bearer " + token
+        }
+      }
+    );
+
+    if(!response.ok){
+      throw new Error("Usage request failed");
+    }
+
+    const data = await response.json();
+
+    if(!data.success || !data.usage){
+      throw new Error("Invalid usage response");
+    }
+
+    updateUsage(data.usage);
+
+  }catch(error){
+
+    status.textContent = t("usage_error");
+
+    console.error("UNFOLDR usage:", error);
+
+  }
+
+}
 
 function showLab(user){
 
@@ -1853,6 +2041,7 @@ function showLab(user){
 
   document.getElementById("userEmail").textContent =
     user.email || t("verified");
+  refreshUsage();
 }
 
 
@@ -2956,6 +3145,15 @@ document.getElementById(
         await runAnalysis(
           text,
           author
+          if(result.usage){
+
+  updateUsage(result.usage);
+
+}else{
+
+  await refreshUsage();
+
+      }
         );
 
 
