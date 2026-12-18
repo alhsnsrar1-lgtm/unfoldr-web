@@ -107,11 +107,32 @@ nav{
 }
   /* UNFOLDR DAILY USAGE */
 .usage-card{
-  margin:0 0 22px;
-  padding:16px;
+  display:grid;
+  grid-template-columns:auto auto;
+  align-items:center;
+  gap:5px 8px;
+  width:130px;
+  min-width:0;
+  margin:0;
+  padding:7px 9px;
   border:1px solid #65e8ed44;
-  border-radius:17px;
+  border-radius:12px;
   background:linear-gradient(120deg,#10283b,#101a2a);
+  box-sizing:border-box;
+}
+
+.usage-count{
+  font-size:11px;
+}
+
+.usage-remaining{
+  font-size:10px;
+  white-space:nowrap;
+}
+
+.usage-bar{
+  grid-column:1 / -1;
+  height:4px;
 }
 
 .usage-top{
