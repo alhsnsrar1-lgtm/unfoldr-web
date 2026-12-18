@@ -3138,26 +3138,17 @@ document.getElementById(
       t("analyzing2");
 
 
-    try{
+    try {
 
-      const result =
-        await runAnalysis(
-          text,
-          author
-          if(result.usage){
+  const result = await runAnalysis(text, author);
 
-  updateUsage(result.usage);
+  if (result.usage) {
+    updateUsage(result.usage);
+  } else {
+    await refreshUsage();
+  }
 
-}else{
-
-  await refreshUsage();
-
-      }
-        );
-
-
-      const data =
-        validate(result);
+  const data = validate(result);
 
 
       displayResults(
