@@ -1077,9 +1077,22 @@ body:has(#labScreen:not(.hidden)) .startup-splash{display:none}
   <div class="nav-label">NEXT GENERATION INTELLIGENCE</div>
 
   <div class="nav-right">
-    <button class="lang-btn" id="langBtn">EN</button>
-    <div class="nav-user" id="navUser">SECURE ACCESS</div>
+
+  <div class="usage-card" id="usageCard">
+    <span class="usage-count" id="usageCount">0 / 5</span>
+    <span class="usage-remaining">
+      <span data-i18n="usage_remaining">المتبقي</span>:
+      <strong id="usageRemaining">5</strong>
+    </span>
+    <div class="usage-bar">
+      <div class="usage-bar-fill" id="usageBarFill"></div>
+    </div>
   </div>
+
+  <button class="lang-btn" id="langBtn">EN</button>
+  <div class="nav-user" id="navUser">SECURE ACCESS</div>
+
+</div>
 </nav>
 
 <section id="loginScreen" class="hidden">
